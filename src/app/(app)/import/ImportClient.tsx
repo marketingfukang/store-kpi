@@ -33,9 +33,9 @@ export function ImportClient(props: {
   const { month, stores, bonusItems, uploads } = props;
   const router = useRouter();
   const cards: { kind: Kind; title: string; desc: string }[] = [
-    { kind: "pos", title: "POS 收銀員報表", desc: "門市毛利、個人跨店毛利" },
-    { kind: "traffic", title: "門市來客數報表", desc: "總來客數（加購率分母）" },
-    { kind: "addon", title: "加購交易明細", desc: "店號＋發票編號，自動去重" },
+    { kind: "pos", title: "2B個人績效統計", desc: "門市毛利、個人跨店毛利" },
+    { kind: "traffic", title: "2B營業收入統計", desc: "總來客數（加購率分母）" },
+    { kind: "addon", title: "2B有加價購的銷售明細", desc: "店號＋發票編號，自動去重" },
     ...bonusItems.map((b) => ({ kind: `bonus:${b.id}` as Kind, title: b.label, desc: "經理提供的獎金檔（工號＋金額）" })),
   ];
   const [kind, setKind] = useState<Kind>((cards.find((c) => c.kind === props.initialKind)?.kind) ?? "pos");

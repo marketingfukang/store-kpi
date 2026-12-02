@@ -20,9 +20,9 @@ export async function bonusContext(month: string) {
   const pos = figs.uploads.pos_cashier;
   const checks: Check[] = [];
   checks.push(
-    !pos ? { state: "todo", title: `${Number(month.slice(5))} 月 POS 報表`, detail: "尚未匯入", link: { href: `/import?month=${month}&kind=pos`, label: "前往匯入" } }
-    : pos.as_of !== lastDay ? { state: "warn", title: `${Number(month.slice(5))} 月 POS 報表`, detail: `目前截至 ${Number(pos.as_of!.slice(5, 7))}/${Number(pos.as_of!.slice(8))}，月底請再匯入一次`, link: { href: `/import?month=${month}&kind=pos`, label: "前往匯入" } }
-    : { state: "done", title: `${Number(month.slice(5))} 月 POS 報表`, detail: `已匯入（截至 ${Number(lastDay.slice(5, 7))}/${Number(lastDay.slice(8))}）` },
+    !pos ? { state: "todo", title: `${Number(month.slice(5))} 月 2B個人績效統計`, detail: "尚未匯入", link: { href: `/import?month=${month}&kind=pos`, label: "前往匯入" } }
+    : pos.as_of !== lastDay ? { state: "warn", title: `${Number(month.slice(5))} 月 2B個人績效統計`, detail: `目前截至 ${Number(pos.as_of!.slice(5, 7))}/${Number(pos.as_of!.slice(8))}，月底請再匯入一次`, link: { href: `/import?month=${month}&kind=pos`, label: "前往匯入" } }
+    : { state: "done", title: `${Number(month.slice(5))} 月 2B個人績效統計`, detail: `已匯入（截至 ${Number(lastDay.slice(5, 7))}/${Number(lastDay.slice(8))}）` },
   );
   const kpiStores = figs.stores.filter((s) => s.kpi);
   const kpiPending = kpiStores.filter((s) => !s.kpi!.complete);

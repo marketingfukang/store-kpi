@@ -84,7 +84,7 @@ async function KpiItems() {
             <label className="row small" style={{ gap: 4 }}><input type="checkbox" name="is_percent" defaultChecked={i.is_percent} />百分比</label>
             <label className="row small" style={{ gap: 4 }}><input type="checkbox" name="counts_for_adjust" defaultChecked={i.counts_for_adjust} />計入 KPI 加減</label>
             <label className="row small" style={{ gap: 4 }}><input type="checkbox" name="is_active" defaultChecked={i.is_active} />使用中</label>
-            {i.auto === "addon_rate" && <span className="tag gray">由加購明細自動計算</span>}
+            {i.auto === "addon_rate" && <span className="tag gray">由 2B有加價購的銷售明細 自動計算</span>}
             <button className="btn sm" type="submit">儲存</button>
           </ActionForm>
         ))}

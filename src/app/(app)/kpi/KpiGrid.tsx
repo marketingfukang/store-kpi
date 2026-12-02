@@ -103,7 +103,7 @@ export function KpiGrid({ month, mode, items, stores }: { month: string; mode: M
         <button className="btn primary" disabled={!n || busy} onClick={save}>{busy ? "儲存中…" : n ? `儲存 ${n} 格修改` : "儲存"}</button>
       </div>
       {mode === "target" && <div className="muted small">目標可以填數字，或填「已達標」（例如 Google 評論已超過累計目標）。加購率填 4 或 4% 都可以。下個月會自動沿用這個月的目標。</div>}
-      {mode !== "target" && <div className="legend small"><span><BadIcon size={14} />紅底＝有數字且未達目標</span><span><OkIcon size={14} />已達目標</span><span>加購率由匯入的加購明細自動計算</span></div>}
+      {mode !== "target" && <div className="legend small"><span><BadIcon size={14} />紅底＝有數字且未達目標</span><span><OkIcon size={14} />已達目標</span><span>加購率由匯入的 2B有加價購的銷售明細 自動計算</span></div>}
 
       <div className="table-wrap">
         <table style={{ minWidth: 980 }}>

@@ -90,7 +90,7 @@ export async function importPos(month: string, asOf: string, fileName: string, r
     });
     revalidatePath("/", "layout");
     const extra = created.length ? `；名冊新增 ${created.length} 人（待補資料）` : "";
-    return { ok: true, message: `已匯入 POS 收銀員報表 ${rows.length} 列（截至 ${asOf.slice(5).replace("-", "/")}）${extra}` };
+    return { ok: true, message: `已匯入 2B個人績效統計 ${rows.length} 列（截至 ${asOf.slice(5).replace("-", "/")}）${extra}` };
   } catch (e) {
     console.error(e);
     return { ok: false, error: (e as Error).message || "匯入失敗" };
@@ -142,7 +142,7 @@ export async function importAddon(month: string, asOf: string, fileName: string,
       await tx`insert into addon_rows ${tx(data, "upload_id", "store_id", "invoices")}`;
     });
     revalidatePath("/", "layout");
-    return { ok: true, message: `已匯入加購明細：${totalRows.toLocaleString()} 列，去重後 ${unique.toLocaleString()} 張發票` };
+    return { ok: true, message: `已匯入 2B有加價購的銷售明細：${totalRows.toLocaleString()} 列，去重後 ${unique.toLocaleString()} 張發票` };
   } catch (e) {
     console.error(e);
     return { ok: false, error: (e as Error).message || "匯入失敗" };

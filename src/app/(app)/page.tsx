@@ -38,7 +38,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
   const days = rows.find((s) => s.days)?.days;
   const source = asOf
     ? `POS 資料截至 ${Number(asOf.slice(5, 7))}/${Number(asOf.slice(8, 10))}（${days} 天）`
-    : withData.length ? "歷史資料（由原試算表轉入）" : "尚未匯入 POS 報表";
+    : withData.length ? "歷史資料（由原試算表轉入）" : "尚未匯入 2B個人績效統計";
 
   const maxScale = Math.max(...rows.map((s) => Math.max(s.dailyActual ?? 0, (s.dailyTarget ?? 0) + 4000)), 1);
   const scale = Math.ceil(maxScale / 5000) * 5000;
@@ -63,7 +63,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/mascot.webp" alt="" />
           <b>{monthLabel(month)} 還沒有業績資料</b>
-          <span>匯入 POS 收銀員報表後，這裡會自動算出各店日均毛利、檻數與獎金。</span>
+          <span>匯入 2B個人績效統計後，這裡會自動算出各店日均毛利、檻數與獎金。</span>
           <Link className="btn primary" href={`/import?month=${month}`}>前往匯入</Link>
         </div>
       )}
@@ -107,7 +107,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
               ) : (
                 <>
                   <span className="value pending">尚未匯入</span>
-                  <span className="meta">需要加購交易明細＋門市來客數報表</span>
+                  <span className="meta">需要 2B有加價購的銷售明細＋2B營業收入統計</span>
                 </>
               )}
             </div>

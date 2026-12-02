@@ -112,7 +112,7 @@ export function parsePosCashier(grid: Grid): PosParse {
     { store: ["門市別", "門市"], code: ["收銀代號", "收銀員代號", "員編"], gp: ["毛利"] },
     { name: ["收銀員姓名", "姓名"], tx: ["交易次數"], sales: ["銷售金額"] },
   );
-  if (!h) throw new Error("找不到標題列：需要「門市別」「收銀代號」「毛利」欄位，請確認貼上的是 POS 收銀員報表");
+  if (!h) throw new Error("找不到標題列：需要「門市別」「收銀代號」「毛利」欄位，請確認是 2B個人績效統計");
   // 「毛利」會同時符合「毛利」「毛利佔比」「毛利率」，取完全等於「毛利」的那一欄
   const header = grid[h.row].map(norm);
   const gpCol = header.findIndex((c) => c === "毛利");
@@ -152,7 +152,7 @@ export function parseStoreTraffic(grid: Grid): TrafficParse {
     { store: ["門市"], customers: ["總來客數", "來客數"] },
     { sales: ["總金額"], gp: ["毛利"], period: ["日期區間"] },
   );
-  if (!h) throw new Error("找不到標題列：需要「門市」「總來客數」欄位，請確認是門市來客數報表");
+  if (!h) throw new Error("找不到標題列：需要「門市」「總來客數」欄位，請確認是 2B營業收入統計");
   const header = grid[h.row].map(norm);
   const gpCol = header.findIndex((c) => c === "毛利");
   if (gpCol >= 0) h.col.gp = gpCol; else delete h.col.gp;
@@ -184,7 +184,7 @@ export type AddonParse = { counts: Record<string, number>; totalRows: number; un
 /** 依「店號＋發票編號」去重，算出每店加購發票數 */
 export function parseAddon(grid: Grid): AddonParse {
   const h = findHeader(grid, { store: ["門市代號", "門市", "店號"], invoice: ["發票"] });
-  if (!h) throw new Error("找不到標題列：需要「門市代號」「發票統編」欄位，請確認是加購交易明細");
+  if (!h) throw new Error("找不到標題列：需要「門市代號」「發票編號」欄位，請確認是 2B有加價購的銷售明細");
   const seen = new Set<string>();
   const out: AddonParse = { counts: {}, totalRows: 0, uniqueInvoices: 0, errors: [], skipped: 0 };
   for (let i = h.row + 1; i < grid.length; i++) {

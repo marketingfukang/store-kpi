@@ -29,7 +29,7 @@ export default async function RosterPage({ searchParams }: { searchParams: Promi
         people={people}
         alerts={alerts}
         supportCheck={supportCheck}
-        posInfo={pos ? `已匯入 POS 報表（截至 ${Number(pos.as_of!.slice(5, 7))}/${Number(pos.as_of!.slice(8, 10))}）後自動檢查` : "匯入本月 POS 報表後會自動檢查"}
+        posInfo={pos ? `已匯入 2B個人績效統計（截至 ${Number(pos.as_of!.slice(5, 7))}/${Number(pos.as_of!.slice(8, 10))}）後自動檢查` : "匯入本月 2B個人績效統計後會自動檢查"}
         hasPos={!!pos}
       />
     </>
