@@ -9,6 +9,11 @@ function createClient() {
   return postgres(process.env.DATABASE_URL ?? "", {
     // Supabase transaction pooler 不支援 prepared statements
     prepare: false,
+    // Supabase transaction pooler（Supavisor）遇到同一條連線上同時送出多個查詢（pipelining）會卡住不回應，
+    // 或把答案對錯查詢，所以一條連線一次只送一個查詢
+    max_pipeline: 1,
+    // 萬一連線池沒回應，20 秒就放棄並重新連線，不要讓頁面卡到 Vercel 的 300 秒上限
+    query_timeout: 20,
     max: 5,
     idle_timeout: 20,
     types: { numeric: toNumber, date: keepDate },
