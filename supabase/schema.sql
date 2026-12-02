@@ -191,7 +191,7 @@ insert into settings (key, value) values ('rules', '{
 insert into bonus_items (name, label_template, source, active_months, sort_order) values
   ('美妝／單品獎金', '{M}月美妝／{P}月單品', 'upload', null, 10),
   ('團購獎金', '{P}月團購', 'manual', null, 20),
-  ('滿額單品獎金', '{P}月滿額單品', 'both', '{11,12,1,5,6,7}', 30)
+  ('滿額單品獎金', '{P}月滿額單品', 'manual', '{11,12,1,5,6,7}', 30)
 on conflict (name) do nothing;
 
 -- 開啟 RLS 且不建立 policy：Supabase 公開 API 讀不到任何資料，只有本系統後端能存取
