@@ -1,0 +1,8932 @@
+{
+ "stores": [
+  {
+   "code": "0011",
+   "name": "小港",
+   "kpi_adjust": false
+  },
+  {
+   "code": "0046",
+   "name": "鳳杉",
+   "kpi_adjust": false
+  },
+  {
+   "code": "0054",
+   "name": "永華",
+   "kpi_adjust": true
+  },
+  {
+   "code": "0055",
+   "name": "芊億",
+   "kpi_adjust": true
+  },
+  {
+   "code": "0056",
+   "name": "鞍中",
+   "kpi_adjust": true
+  },
+  {
+   "code": "0057",
+   "name": "苳門",
+   "kpi_adjust": true
+  },
+  {
+   "code": "0058",
+   "name": "中鏵",
+   "kpi_adjust": true
+  },
+  {
+   "code": "0059",
+   "name": "崇明",
+   "kpi_adjust": true
+  },
+  {
+   "code": "0060",
+   "name": "建恭",
+   "kpi_adjust": true
+  },
+  {
+   "code": "0061",
+   "name": "正言",
+   "kpi_adjust": true
+  },
+  {
+   "code": "0062",
+   "name": "廣東",
+   "kpi_adjust": true
+  },
+  {
+   "code": "0063",
+   "name": "芊美",
+   "kpi_adjust": true
+  }
+ ],
+ "store_months": [
+  {
+   "month": "2026-06",
+   "code": "0011",
+   "days": 30,
+   "daily_target": 19000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 413550,
+   "customers": 2525
+  },
+  {
+   "month": "2026-06",
+   "code": "0046",
+   "days": 30,
+   "daily_target": 12500,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 383970,
+   "customers": 4297
+  },
+  {
+   "month": "2026-06",
+   "code": "0054",
+   "days": 30,
+   "daily_target": 14000,
+   "chronic_target": 100,
+   "chronic_actual": null,
+   "gross_profit": 386370,
+   "customers": 3352
+  },
+  {
+   "month": "2026-06",
+   "code": "0055",
+   "days": 30,
+   "daily_target": 13000,
+   "chronic_target": 100,
+   "chronic_actual": null,
+   "gross_profit": 332700,
+   "customers": 3700
+  },
+  {
+   "month": "2026-06",
+   "code": "0056",
+   "days": 30,
+   "daily_target": 12000,
+   "chronic_target": 100,
+   "chronic_actual": null,
+   "gross_profit": 358800,
+   "customers": 2438
+  },
+  {
+   "month": "2026-06",
+   "code": "0057",
+   "days": 30,
+   "daily_target": 10000,
+   "chronic_target": 100,
+   "chronic_actual": null,
+   "gross_profit": 281010,
+   "customers": 1881
+  },
+  {
+   "month": "2026-06",
+   "code": "0058",
+   "days": 30,
+   "daily_target": 9000,
+   "chronic_target": 100,
+   "chronic_actual": null,
+   "gross_profit": 259320,
+   "customers": 2300
+  },
+  {
+   "month": "2026-06",
+   "code": "0059",
+   "days": 30,
+   "daily_target": 8000,
+   "chronic_target": 100,
+   "chronic_actual": null,
+   "gross_profit": 204180,
+   "customers": 2635
+  },
+  {
+   "month": "2026-06",
+   "code": "0060",
+   "days": 30,
+   "daily_target": 12000,
+   "chronic_target": 100,
+   "chronic_actual": null,
+   "gross_profit": 465510,
+   "customers": 3699
+  },
+  {
+   "month": "2026-06",
+   "code": "0061",
+   "days": 30,
+   "daily_target": 6000,
+   "chronic_target": 100,
+   "chronic_actual": null,
+   "gross_profit": 175770,
+   "customers": 2222
+  },
+  {
+   "month": "2026-06",
+   "code": "0062",
+   "days": 30,
+   "daily_target": 9000,
+   "chronic_target": 100,
+   "chronic_actual": null,
+   "gross_profit": 201630,
+   "customers": 1898
+  },
+  {
+   "month": "2026-06",
+   "code": "0063",
+   "days": 30,
+   "daily_target": 9000,
+   "chronic_target": 100,
+   "chronic_actual": null,
+   "gross_profit": 350370,
+   "customers": 3142
+  },
+  {
+   "month": "2026-07",
+   "code": "0011",
+   "days": 31,
+   "daily_target": 16500,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 529449,
+   "customers": 4566
+  },
+  {
+   "month": "2026-07",
+   "code": "0046",
+   "days": 31,
+   "daily_target": 11000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 372899,
+   "customers": 2598
+  },
+  {
+   "month": "2026-07",
+   "code": "0054",
+   "days": 31,
+   "daily_target": 14000,
+   "chronic_target": 100,
+   "chronic_actual": null,
+   "gross_profit": 508989,
+   "customers": 4001
+  },
+  {
+   "month": "2026-07",
+   "code": "0055",
+   "days": 31,
+   "daily_target": 13000,
+   "chronic_target": 100,
+   "chronic_actual": null,
+   "gross_profit": 461342,
+   "customers": 4231
+  },
+  {
+   "month": "2026-07",
+   "code": "0056",
+   "days": 31,
+   "daily_target": 12000,
+   "chronic_target": 100,
+   "chronic_actual": null,
+   "gross_profit": 389484,
+   "customers": 2579
+  },
+  {
+   "month": "2026-07",
+   "code": "0057",
+   "days": 31,
+   "daily_target": 10000,
+   "chronic_target": 100,
+   "chronic_actual": null,
+   "gross_profit": 244497,
+   "customers": 1979
+  },
+  {
+   "month": "2026-07",
+   "code": "0058",
+   "days": 31,
+   "daily_target": 9000,
+   "chronic_target": 100,
+   "chronic_actual": null,
+   "gross_profit": 312635,
+   "customers": 2791
+  },
+  {
+   "month": "2026-07",
+   "code": "0059",
+   "days": 31,
+   "daily_target": 8000,
+   "chronic_target": 100,
+   "chronic_actual": null,
+   "gross_profit": 342488,
+   "customers": 3017
+  },
+  {
+   "month": "2026-07",
+   "code": "0060",
+   "days": 31,
+   "daily_target": 12000,
+   "chronic_target": 100,
+   "chronic_actual": null,
+   "gross_profit": 419213,
+   "customers": 3420
+  },
+  {
+   "month": "2026-07",
+   "code": "0061",
+   "days": 31,
+   "daily_target": 6000,
+   "chronic_target": 100,
+   "chronic_actual": null,
+   "gross_profit": 166935,
+   "customers": 2076
+  },
+  {
+   "month": "2026-07",
+   "code": "0062",
+   "days": 31,
+   "daily_target": 9000,
+   "chronic_target": 100,
+   "chronic_actual": null,
+   "gross_profit": 223913,
+   "customers": 1818
+  },
+  {
+   "month": "2026-07",
+   "code": "0063",
+   "days": 31,
+   "daily_target": 9000,
+   "chronic_target": 100,
+   "chronic_actual": null,
+   "gross_profit": 357678,
+   "customers": 3218
+  },
+  {
+   "month": "2026-08",
+   "code": "0011",
+   "days": 31,
+   "daily_target": 16500,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 515065,
+   "customers": 4463
+  },
+  {
+   "month": "2026-08",
+   "code": "0046",
+   "days": 31,
+   "daily_target": 11000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 389360,
+   "customers": 2390
+  },
+  {
+   "month": "2026-08",
+   "code": "0054",
+   "days": 31,
+   "daily_target": 14000,
+   "chronic_target": 100,
+   "chronic_actual": null,
+   "gross_profit": 623720,
+   "customers": 4440
+  },
+  {
+   "month": "2026-08",
+   "code": "0055",
+   "days": 31,
+   "daily_target": 13000,
+   "chronic_target": 100,
+   "chronic_actual": null,
+   "gross_profit": 465217,
+   "customers": 4297
+  },
+  {
+   "month": "2026-08",
+   "code": "0056",
+   "days": 31,
+   "daily_target": 12000,
+   "chronic_target": 100,
+   "chronic_actual": null,
+   "gross_profit": 466209,
+   "customers": 2631
+  },
+  {
+   "month": "2026-08",
+   "code": "0057",
+   "days": 31,
+   "daily_target": 8000,
+   "chronic_target": 100,
+   "chronic_actual": null,
+   "gross_profit": 257579,
+   "customers": 2271
+  },
+  {
+   "month": "2026-08",
+   "code": "0058",
+   "days": 31,
+   "daily_target": 9000,
+   "chronic_target": 100,
+   "chronic_actual": null,
+   "gross_profit": 359135,
+   "customers": 2766
+  },
+  {
+   "month": "2026-08",
+   "code": "0059",
+   "days": 31,
+   "daily_target": 9000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 279432,
+   "customers": 2255
+  },
+  {
+   "month": "2026-08",
+   "code": "0060",
+   "days": 31,
+   "daily_target": 12000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 483441,
+   "customers": 3445
+  },
+  {
+   "month": "2026-08",
+   "code": "0061",
+   "days": 31,
+   "daily_target": 6000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 222797,
+   "customers": 1976
+  },
+  {
+   "month": "2026-08",
+   "code": "0062",
+   "days": 31,
+   "daily_target": 8000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 232314,
+   "customers": 1887
+  },
+  {
+   "month": "2026-08",
+   "code": "0063",
+   "days": 31,
+   "daily_target": 10000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 404147,
+   "customers": 3382
+  },
+  {
+   "month": "2026-09",
+   "code": "0011",
+   "days": 30,
+   "daily_target": 16500,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 503686,
+   "customers": 4712
+  },
+  {
+   "month": "2026-09",
+   "code": "0046",
+   "days": 30,
+   "daily_target": 11000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 358926,
+   "customers": 2645
+  },
+  {
+   "month": "2026-09",
+   "code": "0054",
+   "days": 30,
+   "daily_target": 16000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 713310,
+   "customers": 4655
+  },
+  {
+   "month": "2026-09",
+   "code": "0055",
+   "days": 30,
+   "daily_target": 14000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 557850,
+   "customers": 4635
+  },
+  {
+   "month": "2026-09",
+   "code": "0056",
+   "days": 30,
+   "daily_target": 13000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 515640,
+   "customers": 2820
+  },
+  {
+   "month": "2026-09",
+   "code": "0057",
+   "days": 30,
+   "daily_target": 9000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 299220,
+   "customers": 2601
+  },
+  {
+   "month": "2026-09",
+   "code": "0058",
+   "days": 30,
+   "daily_target": 10000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 368850,
+   "customers": 2941
+  },
+  {
+   "month": "2026-09",
+   "code": "0059",
+   "days": 30,
+   "daily_target": 9000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 292710,
+   "customers": 2310
+  },
+  {
+   "month": "2026-09",
+   "code": "0060",
+   "days": 30,
+   "daily_target": 14000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 494910,
+   "customers": 3659
+  },
+  {
+   "month": "2026-09",
+   "code": "0061",
+   "days": 30,
+   "daily_target": 7000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 190800,
+   "customers": 2118
+  },
+  {
+   "month": "2026-09",
+   "code": "0062",
+   "days": 30,
+   "daily_target": 8000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 282810,
+   "customers": 2100
+  },
+  {
+   "month": "2026-09",
+   "code": "0063",
+   "days": 30,
+   "daily_target": 10000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 403476,
+   "customers": 3610
+  },
+  {
+   "month": "2026-10",
+   "code": "0011",
+   "days": 31,
+   "daily_target": 19500,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 644800,
+   "customers": 4798
+  },
+  {
+   "month": "2026-10",
+   "code": "0046",
+   "days": 31,
+   "daily_target": 13000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 382794,
+   "customers": 2635
+  },
+  {
+   "month": "2026-10",
+   "code": "0054",
+   "days": 31,
+   "daily_target": 18000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 767544,
+   "customers": 5234
+  },
+  {
+   "month": "2026-10",
+   "code": "0055",
+   "days": 31,
+   "daily_target": 15000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 423444,
+   "customers": 3615
+  },
+  {
+   "month": "2026-10",
+   "code": "0056",
+   "days": 31,
+   "daily_target": 15000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 505498,
+   "customers": 2756
+  },
+  {
+   "month": "2026-10",
+   "code": "0057",
+   "days": 31,
+   "daily_target": 8500,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 237932,
+   "customers": 1565
+  },
+  {
+   "month": "2026-10",
+   "code": "0058",
+   "days": 31,
+   "daily_target": 11000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 437799,
+   "customers": 3194
+  },
+  {
+   "month": "2026-10",
+   "code": "0059",
+   "days": 31,
+   "daily_target": 10000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 322045,
+   "customers": 2522
+  },
+  {
+   "month": "2026-10",
+   "code": "0060",
+   "days": 31,
+   "daily_target": 15000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 564105,
+   "customers": 3870
+  },
+  {
+   "month": "2026-10",
+   "code": "0061",
+   "days": 31,
+   "daily_target": 7000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 196598,
+   "customers": 2079
+  },
+  {
+   "month": "2026-10",
+   "code": "0062",
+   "days": 31,
+   "daily_target": 9000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 260701,
+   "customers": 1914
+  },
+  {
+   "month": "2026-10",
+   "code": "0063",
+   "days": 31,
+   "daily_target": 11000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": 347375,
+   "customers": 2722
+  },
+  {
+   "month": "2026-11",
+   "code": "0011",
+   "days": null,
+   "daily_target": 19500,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": null,
+   "customers": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0046",
+   "days": null,
+   "daily_target": 13000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": null,
+   "customers": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0054",
+   "days": null,
+   "daily_target": 20000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": null,
+   "customers": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0055",
+   "days": null,
+   "daily_target": 15000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": null,
+   "customers": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0056",
+   "days": null,
+   "daily_target": 15000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": null,
+   "customers": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0057",
+   "days": null,
+   "daily_target": 8500,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": null,
+   "customers": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0058",
+   "days": null,
+   "daily_target": 12000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": null,
+   "customers": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0059",
+   "days": null,
+   "daily_target": 10000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": null,
+   "customers": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0060",
+   "days": null,
+   "daily_target": 16000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": null,
+   "customers": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0061",
+   "days": null,
+   "daily_target": 7000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": null,
+   "customers": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0062",
+   "days": null,
+   "daily_target": 9000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": null,
+   "customers": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0063",
+   "days": null,
+   "daily_target": 11000,
+   "chronic_target": null,
+   "chronic_actual": null,
+   "gross_profit": null,
+   "customers": null
+  }
+ ],
+ "kpi_items": [
+  {
+   "name": "Moraz",
+   "unit": "件",
+   "is_percent": false,
+   "counts_for_adjust": true
+  },
+  {
+   "name": "Kamedis",
+   "unit": "件",
+   "is_percent": false,
+   "counts_for_adjust": true
+  },
+  {
+   "name": "團購",
+   "unit": "盒",
+   "is_percent": false,
+   "counts_for_adjust": true
+  },
+  {
+   "name": "Google評論總數",
+   "unit": "則",
+   "is_percent": false,
+   "counts_for_adjust": true
+  },
+  {
+   "name": "社群總人數",
+   "unit": "人",
+   "is_percent": false,
+   "counts_for_adjust": true
+  },
+  {
+   "name": "固元素三重蛋白（箱）",
+   "unit": "箱",
+   "is_percent": false,
+   "counts_for_adjust": true
+  },
+  {
+   "name": "固元素糖尿病（箱）",
+   "unit": "箱",
+   "is_percent": false,
+   "counts_for_adjust": true
+  },
+  {
+   "name": "ID尿布",
+   "unit": "數量",
+   "is_percent": false,
+   "counts_for_adjust": false
+  },
+  {
+   "name": "外泌體",
+   "unit": "件",
+   "is_percent": false,
+   "counts_for_adjust": false
+  },
+  {
+   "name": "加購率",
+   "unit": "%",
+   "is_percent": true,
+   "counts_for_adjust": false,
+   "auto": "addon_rate"
+  }
+ ],
+ "kpi_entries": [
+  {
+   "month": "2026-07",
+   "code": "0011",
+   "item": "Moraz",
+   "target": 77,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 12,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0011",
+   "item": "Kamedis",
+   "target": 40,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 5,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0011",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 48,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0011",
+   "item": "Google評論總數",
+   "target": 500,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 796,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0011",
+   "item": "社群總人數",
+   "target": 750,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 743,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0011",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 9,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0011",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0011",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0011",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0011",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.062,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0046",
+   "item": "Moraz",
+   "target": 60,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 7,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0046",
+   "item": "Kamedis",
+   "target": 35,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0046",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 22,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0046",
+   "item": "Google評論總數",
+   "target": 500,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1340,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0046",
+   "item": "社群總人數",
+   "target": 750,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1555,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0046",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 10,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0046",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0046",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 5,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0046",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 4,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0046",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.108,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0054",
+   "item": "Moraz",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 16,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0054",
+   "item": "Kamedis",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0054",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0054",
+   "item": "Google評論總數",
+   "target": 200,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 169,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0054",
+   "item": "社群總人數",
+   "target": 200,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 277,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0054",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 6,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0054",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0054",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0054",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 5,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0054",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.057,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0055",
+   "item": "Moraz",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 15,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0055",
+   "item": "Kamedis",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0055",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0055",
+   "item": "Google評論總數",
+   "target": 200,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 72,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0055",
+   "item": "社群總人數",
+   "target": 200,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 167,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0055",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 9,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0055",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0055",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0055",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0055",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.029,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0056",
+   "item": "Moraz",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 9,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0056",
+   "item": "Kamedis",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0056",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 16,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0056",
+   "item": "Google評論總數",
+   "target": 200,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 238,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0056",
+   "item": "社群總人數",
+   "target": 200,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 396,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0056",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0056",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0056",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 5,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0056",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0056",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.035,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0057",
+   "item": "Moraz",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 6,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0057",
+   "item": "Kamedis",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0057",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 12,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0057",
+   "item": "Google評論總數",
+   "target": 200,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0057",
+   "item": "社群總人數",
+   "target": 200,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 158,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0057",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0057",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0057",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0057",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0057",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.031,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0058",
+   "item": "Moraz",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0058",
+   "item": "Kamedis",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0058",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0058",
+   "item": "Google評論總數",
+   "target": 200,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 150,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0058",
+   "item": "社群總人數",
+   "target": 200,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 172,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0058",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 4,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0058",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0058",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0058",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0058",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.041,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0059",
+   "item": "Moraz",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0059",
+   "item": "Kamedis",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0059",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 6,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0059",
+   "item": "Google評論總數",
+   "target": 200,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 106,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0059",
+   "item": "社群總人數",
+   "target": 200,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 163,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0059",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 6,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0059",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0059",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0059",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0059",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.056,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0060",
+   "item": "Moraz",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 5,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0060",
+   "item": "Kamedis",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0060",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0060",
+   "item": "Google評論總數",
+   "target": 200,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 198,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0060",
+   "item": "社群總人數",
+   "target": 200,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 263,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0060",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0060",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0060",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0060",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 4,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0060",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.031,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0061",
+   "item": "Moraz",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 4,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0061",
+   "item": "Kamedis",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0061",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0061",
+   "item": "Google評論總數",
+   "target": 200,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 154,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0061",
+   "item": "社群總人數",
+   "target": 200,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 181,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0061",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0061",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0061",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0061",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0061",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.073,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0062",
+   "item": "Moraz",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 12,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0062",
+   "item": "Kamedis",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0062",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0062",
+   "item": "Google評論總數",
+   "target": 200,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 275,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0062",
+   "item": "社群總人數",
+   "target": 200,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 502,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0062",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0062",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0062",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0062",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0062",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.042,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0063",
+   "item": "Moraz",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 10,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0063",
+   "item": "Kamedis",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0063",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0063",
+   "item": "Google評論總數",
+   "target": 200,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 288,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0063",
+   "item": "社群總人數",
+   "target": 200,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 226,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0063",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0063",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0063",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0063",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-07",
+   "code": "0063",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.094,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0011",
+   "item": "Moraz",
+   "target": 77,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 13,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0011",
+   "item": "Kamedis",
+   "target": 40,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 7,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0011",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 14,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0011",
+   "item": "Google評論總數",
+   "target": 600,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 797,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0011",
+   "item": "社群總人數",
+   "target": 750,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 736,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0011",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0011",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0011",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0011",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0011",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.075,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0046",
+   "item": "Moraz",
+   "target": 60,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 19,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0046",
+   "item": "Kamedis",
+   "target": 35,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 8,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0046",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 8,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0046",
+   "item": "Google評論總數",
+   "target": 600,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1360,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0046",
+   "item": "社群總人數",
+   "target": 750,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1563,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0046",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0046",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0046",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 23,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0046",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0046",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.124,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0054",
+   "item": "Moraz",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 14,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0054",
+   "item": "Kamedis",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0054",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0054",
+   "item": "Google評論總數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 216,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0054",
+   "item": "社群總人數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 330,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0054",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0054",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0054",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0054",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0054",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.058,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0055",
+   "item": "Moraz",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 12,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0055",
+   "item": "Kamedis",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0055",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 4,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0055",
+   "item": "Google評論總數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 103,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0055",
+   "item": "社群總人數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 177,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0055",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0055",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0055",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0055",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0055",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.028,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0056",
+   "item": "Moraz",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 7,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0056",
+   "item": "Kamedis",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0056",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 4,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0056",
+   "item": "Google評論總數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 307,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0056",
+   "item": "社群總人數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 409,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0056",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0056",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0056",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 7,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0056",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0056",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.048,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0057",
+   "item": "Moraz",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 5,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0057",
+   "item": "Kamedis",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0057",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0057",
+   "item": "Google評論總數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 37,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0057",
+   "item": "社群總人數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 164,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0057",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0057",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0057",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0057",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0057",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.032,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0058",
+   "item": "Moraz",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 11,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0058",
+   "item": "Kamedis",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0058",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0058",
+   "item": "Google評論總數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 170,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0058",
+   "item": "社群總人數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 186,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0058",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0058",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0058",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0058",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0058",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.028,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0059",
+   "item": "Moraz",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 6,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0059",
+   "item": "Kamedis",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0059",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0059",
+   "item": "Google評論總數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 121,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0059",
+   "item": "社群總人數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 181,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0059",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0059",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0059",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0059",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0059",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.044,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0060",
+   "item": "Moraz",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 22,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0060",
+   "item": "Kamedis",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0060",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 16,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0060",
+   "item": "Google評論總數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 225,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0060",
+   "item": "社群總人數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 274,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0060",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0060",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0060",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0060",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0060",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.05,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0061",
+   "item": "Moraz",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0061",
+   "item": "Kamedis",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0061",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0061",
+   "item": "Google評論總數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 157,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0061",
+   "item": "社群總人數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 182,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0061",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0061",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0061",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0061",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0061",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.076,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0062",
+   "item": "Moraz",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 9,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0062",
+   "item": "Kamedis",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0062",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 6,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0062",
+   "item": "Google評論總數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 324,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0062",
+   "item": "社群總人數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 538,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0062",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0062",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0062",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0062",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0062",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.08,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0063",
+   "item": "Moraz",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 16,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0063",
+   "item": "Kamedis",
+   "target": 15,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 5,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0063",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 16,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0063",
+   "item": "Google評論總數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 333,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0063",
+   "item": "社群總人數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 272,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0063",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0063",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0063",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0063",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-08",
+   "code": "0063",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.077,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0011",
+   "item": "Moraz",
+   "target": 77,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 21,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0011",
+   "item": "Kamedis",
+   "target": 40,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0011",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 38,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0011",
+   "item": "Google評論總數",
+   "target": 600,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 802,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0011",
+   "item": "社群總人數",
+   "target": 750,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 727,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0011",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 11,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0011",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0011",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0011",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0011",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.078,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0046",
+   "item": "Moraz",
+   "target": 60,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 28,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0046",
+   "item": "Kamedis",
+   "target": 35,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 10,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0046",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 104,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0046",
+   "item": "Google評論總數",
+   "target": 600,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1371,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0046",
+   "item": "社群總人數",
+   "target": 750,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1552,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0046",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 8,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0046",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0046",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0046",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0046",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.133,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0054",
+   "item": "Moraz",
+   "target": 60,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 14,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0054",
+   "item": "Kamedis",
+   "target": 35,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 37,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0054",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 20,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0054",
+   "item": "Google評論總數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 396,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0054",
+   "item": "社群總人數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 499,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0054",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 4,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0054",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0054",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0054",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0054",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.047,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0055",
+   "item": "Moraz",
+   "target": 60,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 17,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0055",
+   "item": "Kamedis",
+   "target": 35,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0055",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 10,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0055",
+   "item": "Google評論總數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 182,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0055",
+   "item": "社群總人數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 219,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0055",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 15,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0055",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 6,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0055",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0055",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0055",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.033,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0056",
+   "item": "Moraz",
+   "target": 60,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 8,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0056",
+   "item": "Kamedis",
+   "target": 35,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 9,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0056",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 10,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0056",
+   "item": "Google評論總數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 508,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0056",
+   "item": "社群總人數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 600,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0056",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0056",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0056",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 6,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0056",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0056",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.047,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0057",
+   "item": "Moraz",
+   "target": 60,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 6,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0057",
+   "item": "Kamedis",
+   "target": 35,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0057",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0057",
+   "item": "Google評論總數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 216,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0057",
+   "item": "社群總人數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 276,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0057",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0057",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0057",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0057",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0057",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.029,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0058",
+   "item": "Moraz",
+   "target": 60,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 5,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0058",
+   "item": "Kamedis",
+   "target": 35,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0058",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0058",
+   "item": "Google評論總數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 321,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0058",
+   "item": "社群總人數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 281,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0058",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0058",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 4,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0058",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0058",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0058",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.032,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0059",
+   "item": "Moraz",
+   "target": 60,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 4,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0059",
+   "item": "Kamedis",
+   "target": 35,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 12,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0059",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0059",
+   "item": "Google評論總數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 246,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0059",
+   "item": "社群總人數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 276,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0059",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 14,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0059",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0059",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0059",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0059",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.043,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0060",
+   "item": "Moraz",
+   "target": 60,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 4,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0060",
+   "item": "Kamedis",
+   "target": 35,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 13,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0060",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0060",
+   "item": "Google評論總數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 263,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0060",
+   "item": "社群總人數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 288,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0060",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0060",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0060",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0060",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0060",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.041,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0061",
+   "item": "Moraz",
+   "target": 60,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0061",
+   "item": "Kamedis",
+   "target": 35,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0061",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0061",
+   "item": "Google評論總數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 190,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0061",
+   "item": "社群總人數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 218,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0061",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0061",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0061",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0061",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 10,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0061",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.081,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0062",
+   "item": "Moraz",
+   "target": 60,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 13,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0062",
+   "item": "Kamedis",
+   "target": 35,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 7,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0062",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 14,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0062",
+   "item": "Google評論總數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 372,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0062",
+   "item": "社群總人數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 552,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0062",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 4,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0062",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0062",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0062",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0062",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.088,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0063",
+   "item": "Moraz",
+   "target": 60,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 19,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0063",
+   "item": "Kamedis",
+   "target": 35,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0063",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0063",
+   "item": "Google評論總數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 493,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0063",
+   "item": "社群總人數",
+   "target": 300,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 401,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0063",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0063",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0063",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0063",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-09",
+   "code": "0063",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.056,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0011",
+   "item": "Moraz",
+   "target": 77,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 27,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0011",
+   "item": "Kamedis",
+   "target": 40,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 10,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0011",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 10,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0011",
+   "item": "Google評論總數",
+   "target": 500,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 815,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0011",
+   "item": "社群總人數",
+   "target": 750,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 751,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0011",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 16,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0011",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 8,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0011",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0011",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0011",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.082,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0046",
+   "item": "Moraz",
+   "target": 60,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 20,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0046",
+   "item": "Kamedis",
+   "target": 35,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0046",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 40,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0046",
+   "item": "Google評論總數",
+   "target": 500,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1387,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0046",
+   "item": "社群總人數",
+   "target": 750,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1532,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0046",
+   "item": "固元素三重蛋白（箱）",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 10,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0046",
+   "item": "固元素糖尿病（箱）",
+   "target": 0,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 4,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0046",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0046",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 8,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0046",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.146,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0054",
+   "item": "Moraz",
+   "target": 40,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 13,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0054",
+   "item": "Kamedis",
+   "target": 25,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 6,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0054",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0054",
+   "item": "Google評論總數",
+   "target": 496,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 452,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0054",
+   "item": "社群總人數",
+   "target": null,
+   "target_met": true,
+   "a10": null,
+   "a20": null,
+   "end": 534,
+   "note": "已達標（原目標為文字，數字待補）"
+  },
+  {
+   "month": "2026-10",
+   "code": "0054",
+   "item": "固元素三重蛋白（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0054",
+   "item": "固元素糖尿病（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0054",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0054",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0054",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.042,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0055",
+   "item": "Moraz",
+   "target": 40,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 12,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0055",
+   "item": "Kamedis",
+   "target": 25,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 4,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0055",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0055",
+   "item": "Google評論總數",
+   "target": 282,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 294,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0055",
+   "item": "社群總人數",
+   "target": 319,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 278,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0055",
+   "item": "固元素三重蛋白（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 16,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0055",
+   "item": "固元素糖尿病（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 7,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0055",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0055",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0055",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.035,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0056",
+   "item": "Moraz",
+   "target": 40,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 4,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0056",
+   "item": "Kamedis",
+   "target": 25,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 6,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0056",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0056",
+   "item": "Google評論總數",
+   "target": null,
+   "target_met": true,
+   "a10": null,
+   "a20": null,
+   "end": 653,
+   "note": "已達標（原目標為文字，數字待補）"
+  },
+  {
+   "month": "2026-10",
+   "code": "0056",
+   "item": "社群總人數",
+   "target": null,
+   "target_met": true,
+   "a10": null,
+   "a20": null,
+   "end": 759,
+   "note": "已達標（原目標為文字，數字待補）"
+  },
+  {
+   "month": "2026-10",
+   "code": "0056",
+   "item": "固元素三重蛋白（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 4,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0056",
+   "item": "固元素糖尿病（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0056",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 15,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0056",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0056",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.053,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0057",
+   "item": "Moraz",
+   "target": 40,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 7,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0057",
+   "item": "Kamedis",
+   "target": 25,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0057",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0057",
+   "item": "Google評論總數",
+   "target": 316,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 248,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0057",
+   "item": "社群總人數",
+   "target": 376,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 309,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0057",
+   "item": "固元素三重蛋白（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0057",
+   "item": "固元素糖尿病（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0057",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0057",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0057",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.059,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0058",
+   "item": "Moraz",
+   "target": 40,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0058",
+   "item": "Kamedis",
+   "target": 25,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0058",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0058",
+   "item": "Google評論總數",
+   "target": 421,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 368,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0058",
+   "item": "社群總人數",
+   "target": 381,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 323,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0058",
+   "item": "固元素三重蛋白（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 5,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0058",
+   "item": "固元素糖尿病（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0058",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0058",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0058",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.028,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0059",
+   "item": "Moraz",
+   "target": 40,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0059",
+   "item": "Kamedis",
+   "target": 25,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 10,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0059",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0059",
+   "item": "Google評論總數",
+   "target": 346,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 311,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0059",
+   "item": "社群總人數",
+   "target": 376,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 365,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0059",
+   "item": "固元素三重蛋白（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 4,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0059",
+   "item": "固元素糖尿病（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0059",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0059",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0059",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.048,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0060",
+   "item": "Moraz",
+   "target": 40,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 20,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0060",
+   "item": "Kamedis",
+   "target": 25,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 10,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0060",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 10,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0060",
+   "item": "Google評論總數",
+   "target": 363,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 363,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0060",
+   "item": "社群總人數",
+   "target": 388,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 388,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0060",
+   "item": "固元素三重蛋白（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 4,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0060",
+   "item": "固元素糖尿病（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0060",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0060",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 6,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0060",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.041,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0061",
+   "item": "Moraz",
+   "target": 40,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 4,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0061",
+   "item": "Kamedis",
+   "target": 25,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0061",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 10,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0061",
+   "item": "Google評論總數",
+   "target": 290,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 217,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0061",
+   "item": "社群總人數",
+   "target": 318,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 239,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0061",
+   "item": "固元素三重蛋白（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0061",
+   "item": "固元素糖尿病（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0061",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0061",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0061",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.092,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0062",
+   "item": "Moraz",
+   "target": 40,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 20,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0062",
+   "item": "Kamedis",
+   "target": 25,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 5,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0062",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0062",
+   "item": "Google評論總數",
+   "target": 472,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 417,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0062",
+   "item": "社群總人數",
+   "target": null,
+   "target_met": true,
+   "a10": null,
+   "a20": null,
+   "end": 574,
+   "note": "已達標（原目標為文字，數字待補）"
+  },
+  {
+   "month": "2026-10",
+   "code": "0062",
+   "item": "固元素三重蛋白（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0062",
+   "item": "固元素糖尿病（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0062",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0062",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 3,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0062",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.106,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0063",
+   "item": "Moraz",
+   "target": 40,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 12,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0063",
+   "item": "Kamedis",
+   "target": 25,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 4,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0063",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0063",
+   "item": "Google評論總數",
+   "target": 593,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 577,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0063",
+   "item": "社群總人數",
+   "target": 501,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 450,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0063",
+   "item": "固元素三重蛋白（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 1,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0063",
+   "item": "固元素糖尿病（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0063",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 4,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0063",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 2,
+   "note": null
+  },
+  {
+   "month": "2026-10",
+   "code": "0063",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": 0.074,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0011",
+   "item": "Moraz",
+   "target": 77,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0011",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0011",
+   "item": "Google評論總數",
+   "target": 800,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0011",
+   "item": "社群總人數",
+   "target": 750,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0011",
+   "item": "固元素三重蛋白（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0011",
+   "item": "固元素糖尿病（箱）",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0011",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0011",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0011",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0046",
+   "item": "Moraz",
+   "target": 60,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0046",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0046",
+   "item": "Google評論總數",
+   "target": 800,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0046",
+   "item": "社群總人數",
+   "target": 750,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0046",
+   "item": "固元素三重蛋白（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0046",
+   "item": "固元素糖尿病（箱）",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0046",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0046",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0046",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0054",
+   "item": "Moraz",
+   "target": 20,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0054",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0054",
+   "item": "Google評論總數",
+   "target": 552,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0054",
+   "item": "社群總人數",
+   "target": null,
+   "target_met": true,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": "已達標"
+  },
+  {
+   "month": "2026-11",
+   "code": "0054",
+   "item": "固元素三重蛋白（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0054",
+   "item": "固元素糖尿病（箱）",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0054",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0054",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0054",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0055",
+   "item": "Moraz",
+   "target": 20,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0055",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0055",
+   "item": "Google評論總數",
+   "target": 394,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0055",
+   "item": "社群總人數",
+   "target": 378,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0055",
+   "item": "固元素三重蛋白（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0055",
+   "item": "固元素糖尿病（箱）",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0055",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0055",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0055",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0056",
+   "item": "Moraz",
+   "target": 20,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0056",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0056",
+   "item": "Google評論總數",
+   "target": null,
+   "target_met": true,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": "已達標"
+  },
+  {
+   "month": "2026-11",
+   "code": "0056",
+   "item": "社群總人數",
+   "target": null,
+   "target_met": true,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": "已達標"
+  },
+  {
+   "month": "2026-11",
+   "code": "0056",
+   "item": "固元素三重蛋白（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0056",
+   "item": "固元素糖尿病（箱）",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0056",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0056",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0056",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0057",
+   "item": "Moraz",
+   "target": 20,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0057",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0057",
+   "item": "Google評論總數",
+   "target": 348,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0057",
+   "item": "社群總人數",
+   "target": 409,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0057",
+   "item": "固元素三重蛋白（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0057",
+   "item": "固元素糖尿病（箱）",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0057",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0057",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0057",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0058",
+   "item": "Moraz",
+   "target": 20,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0058",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0058",
+   "item": "Google評論總數",
+   "target": 468,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0058",
+   "item": "社群總人數",
+   "target": 423,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0058",
+   "item": "固元素三重蛋白（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0058",
+   "item": "固元素糖尿病（箱）",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0058",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0058",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0058",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0059",
+   "item": "Moraz",
+   "target": 20,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0059",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0059",
+   "item": "Google評論總數",
+   "target": 411,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0059",
+   "item": "社群總人數",
+   "target": 465,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0059",
+   "item": "固元素三重蛋白（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0059",
+   "item": "固元素糖尿病（箱）",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0059",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0059",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0059",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0060",
+   "item": "Moraz",
+   "target": 20,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0060",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0060",
+   "item": "Google評論總數",
+   "target": 461,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0060",
+   "item": "社群總人數",
+   "target": 488,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0060",
+   "item": "固元素三重蛋白（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0060",
+   "item": "固元素糖尿病（箱）",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0060",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0060",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0060",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0061",
+   "item": "Moraz",
+   "target": 20,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0061",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0061",
+   "item": "Google評論總數",
+   "target": 317,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0061",
+   "item": "社群總人數",
+   "target": 339,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0061",
+   "item": "固元素三重蛋白（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0061",
+   "item": "固元素糖尿病（箱）",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0061",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0061",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0061",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0062",
+   "item": "Moraz",
+   "target": 20,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0062",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0062",
+   "item": "Google評論總數",
+   "target": 517,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0062",
+   "item": "社群總人數",
+   "target": null,
+   "target_met": true,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": "已達標"
+  },
+  {
+   "month": "2026-11",
+   "code": "0062",
+   "item": "固元素三重蛋白（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0062",
+   "item": "固元素糖尿病（箱）",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0062",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0062",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0062",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0063",
+   "item": "Moraz",
+   "target": 20,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0063",
+   "item": "團購",
+   "target": 10,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0063",
+   "item": "Google評論總數",
+   "target": 677,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0063",
+   "item": "社群總人數",
+   "target": 550,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0063",
+   "item": "固元素三重蛋白（箱）",
+   "target": 8,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0063",
+   "item": "固元素糖尿病（箱）",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0063",
+   "item": "ID尿布",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0063",
+   "item": "外泌體",
+   "target": 5,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  },
+  {
+   "month": "2026-11",
+   "code": "0063",
+   "item": "加購率",
+   "target": 0.04,
+   "target_met": false,
+   "a10": null,
+   "a20": null,
+   "end": null,
+   "note": null
+  }
+ ],
+ "employees": [
+  {
+   "code": "FK1141",
+   "name": "洪姿綸",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1142",
+   "name": "陳怡妙",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1144",
+   "name": "呂幸如",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1151",
+   "name": "劉淑瑜",
+   "level": 0,
+   "show": true
+  },
+  {
+   "code": "FK1154",
+   "name": "郭士俞",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1157",
+   "name": "胡彙琳",
+   "level": 3,
+   "show": true
+  },
+  {
+   "code": "FK1158",
+   "name": "劉壹蕎",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1159",
+   "name": "龍甄婷",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1160",
+   "name": "林妤芳",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1161",
+   "name": "莊雅如",
+   "level": 3,
+   "show": true
+  },
+  {
+   "code": "FK1162",
+   "name": "陳聖哲",
+   "level": 2,
+   "show": true
+  },
+  {
+   "code": "FK1164",
+   "name": "陳妍希",
+   "level": 2,
+   "show": true
+  },
+  {
+   "code": "FK1165",
+   "name": "邱珮瑜",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1166",
+   "name": "李美緣",
+   "level": 2,
+   "show": true
+  },
+  {
+   "code": "FK1173",
+   "name": "陳映潔",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1174",
+   "name": "陳怡君",
+   "level": 2,
+   "show": true
+  },
+  {
+   "code": "FK1176",
+   "name": "陳誼瑄",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1177",
+   "name": "蕭靖樺",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1178",
+   "name": "黃意文",
+   "level": 3,
+   "show": true
+  },
+  {
+   "code": "FK1179",
+   "name": "陳裕庭",
+   "level": 0,
+   "show": true
+  },
+  {
+   "code": "FK1182",
+   "name": "李朝揚",
+   "level": 2,
+   "show": true
+  },
+  {
+   "code": "FK1190",
+   "name": "曾瑋婷",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1191",
+   "name": "王橧漩",
+   "level": 1,
+   "show": true,
+   "left_on": "2026-10-31"
+  },
+  {
+   "code": "FK1194",
+   "name": "張詠暄",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1196",
+   "name": "傅如媖",
+   "level": 2,
+   "show": true
+  },
+  {
+   "code": "FK1197",
+   "name": "黃柏勳",
+   "level": 2,
+   "show": false
+  },
+  {
+   "code": "FK1198",
+   "name": "邱歈紋",
+   "level": 2,
+   "show": true
+  },
+  {
+   "code": "FK1199",
+   "name": "吳佳芳",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1200",
+   "name": "陳宥羽",
+   "level": 2,
+   "show": true
+  },
+  {
+   "code": "FK1201",
+   "name": "莊若君",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1202",
+   "name": "張峻豪",
+   "level": 2,
+   "show": true
+  },
+  {
+   "code": "FK1203",
+   "name": "林淑芬",
+   "level": 2,
+   "show": true
+  },
+  {
+   "code": "FK1206",
+   "name": "蔡沛諭",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1209",
+   "name": "陳秀微",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1213",
+   "name": "蔡郁萱",
+   "level": 3,
+   "show": true
+  },
+  {
+   "code": "FK1222",
+   "name": "莫怡瑩",
+   "level": 3,
+   "show": true
+  },
+  {
+   "code": "FK1226",
+   "name": "黃妘欣",
+   "level": 2,
+   "show": true
+  },
+  {
+   "code": "FK1230",
+   "name": "黃麗君",
+   "level": 3,
+   "show": true
+  },
+  {
+   "code": "FK1235",
+   "name": "王書婷",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1238",
+   "name": "黃梓言",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1242",
+   "name": "黃綠模",
+   "level": 0,
+   "show": true
+  },
+  {
+   "code": "FK1245",
+   "name": "黃筱筑",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1246",
+   "name": "謝采彤",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1248",
+   "name": "簡宥心",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1249",
+   "name": "黃國銓",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1251",
+   "name": "陳曉蓉",
+   "level": 0,
+   "show": true
+  },
+  {
+   "code": "FK1257",
+   "name": "顏俊儒",
+   "level": 0,
+   "show": true
+  },
+  {
+   "code": "FK1265",
+   "name": "李宗憲",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1266",
+   "name": "陳盈臻",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1277",
+   "name": "林耘嫣",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK1286",
+   "name": "陳沛妤",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FKPT073",
+   "name": "童沛婕",
+   "level": 1,
+   "show": false
+  },
+  {
+   "code": "FKPT094",
+   "name": "黃昭儒",
+   "level": 1,
+   "show": false
+  },
+  {
+   "code": "FK1292",
+   "name": "蔡雅婷",
+   "level": 0,
+   "show": true
+  },
+  {
+   "code": "FK1293",
+   "name": "胡仕杰",
+   "level": 0,
+   "show": true
+  },
+  {
+   "code": "FK0304",
+   "name": "劉家妃",
+   "level": 3,
+   "show": true
+  },
+  {
+   "code": "FK1156",
+   "name": "趙翎軒",
+   "level": 0,
+   "show": false
+  },
+  {
+   "code": "FK0188",
+   "name": "吳侑容",
+   "level": 3,
+   "show": false
+  },
+  {
+   "code": "FK1136",
+   "name": "黃淳宜",
+   "level": 2,
+   "show": true
+  },
+  {
+   "code": "FKPT086",
+   "name": "朱平",
+   "level": 1,
+   "show": false
+  },
+  {
+   "code": "FK0129",
+   "name": "葉宸延",
+   "level": 3,
+   "show": false
+  },
+  {
+   "code": "FK0129A1",
+   "name": "葉宸延督導",
+   "level": 3,
+   "show": false
+  },
+  {
+   "code": "FK0484",
+   "name": "吳岱盈",
+   "level": 3,
+   "show": true
+  },
+  {
+   "code": "FK1129",
+   "name": "葉怡伶",
+   "level": 2,
+   "show": true
+  },
+  {
+   "code": "FK0882",
+   "name": "吳怡萱",
+   "level": 3,
+   "show": false
+  },
+  {
+   "code": "FKF04604",
+   "name": "施美吟",
+   "level": 1,
+   "show": true
+  },
+  {
+   "code": "FK0001",
+   "name": "蘇崑彰",
+   "level": 3,
+   "show": false
+  },
+  {
+   "code": "FK0910",
+   "name": "鄭琳",
+   "level": 3,
+   "show": true
+  },
+  {
+   "code": "FK0922",
+   "name": "李佳臻",
+   "level": 1,
+   "show": false
+  },
+  {
+   "code": "FK0658",
+   "name": "施博涵",
+   "level": 3,
+   "show": false
+  },
+  {
+   "code": "FK04602",
+   "name": "洪藝庭",
+   "level": 3,
+   "show": true
+  },
+  {
+   "code": "FKF04601",
+   "name": "蘇桂瑢",
+   "level": 3,
+   "show": true
+  },
+  {
+   "code": "FKF04602",
+   "name": "洪藝庭",
+   "level": 3,
+   "show": true
+  },
+  {
+   "code": "FKPT093",
+   "name": "劉瓊月",
+   "level": 0,
+   "show": false
+  },
+  {
+   "code": "FK0409",
+   "name": "林琬淳",
+   "level": 3,
+   "show": false
+  },
+  {
+   "code": "FKPT101",
+   "name": "林琬淳",
+   "level": 0,
+   "show": false
+  },
+  {
+   "code": "FK1297",
+   "name": "陳庭宇",
+   "level": 0,
+   "show": false
+  }
+ ],
+ "employee_months": [
+  {
+   "code": "FK1141",
+   "month": "2026-11",
+   "store": "0058",
+   "target": 66000,
+   "eligible": true
+  },
+  {
+   "code": "FK1142",
+   "month": "2026-11",
+   "store": "0054",
+   "target": 80000,
+   "eligible": true
+  },
+  {
+   "code": "FK1144",
+   "month": "2026-11",
+   "store": "0058",
+   "target": 70000,
+   "eligible": true
+  },
+  {
+   "code": "FK1151",
+   "month": "2026-11",
+   "store": "0057",
+   "target": 80000,
+   "eligible": true
+  },
+  {
+   "code": "FK1154",
+   "month": "2026-11",
+   "store": "0058",
+   "target": 66000,
+   "eligible": true
+  },
+  {
+   "code": "FK1157",
+   "month": "2026-11",
+   "store": "0054",
+   "target": 90000,
+   "eligible": true
+  },
+  {
+   "code": "FK1158",
+   "month": "2026-11",
+   "store": "0054",
+   "target": 80000,
+   "eligible": true
+  },
+  {
+   "code": "FK1159",
+   "month": "2026-11",
+   "store": "0054",
+   "target": 80000,
+   "eligible": true
+  },
+  {
+   "code": "FK1160",
+   "month": "2026-11",
+   "store": "0054",
+   "target": 80000,
+   "eligible": true
+  },
+  {
+   "code": "FK1161",
+   "month": "2026-11",
+   "store": "0054",
+   "target": 80000,
+   "eligible": true
+  },
+  {
+   "code": "FK1162",
+   "month": "2026-11",
+   "store": "0054",
+   "target": 80000,
+   "eligible": true
+  },
+  {
+   "code": "FK1164",
+   "month": "2026-11",
+   "store": "0062",
+   "target": 67000,
+   "eligible": true
+  },
+  {
+   "code": "FK1165",
+   "month": "2026-11",
+   "store": "0062",
+   "target": 67000,
+   "eligible": true
+  },
+  {
+   "code": "FK1166",
+   "month": "2026-11",
+   "store": "0062",
+   "target": 77000,
+   "eligible": true
+  },
+  {
+   "code": "FK1173",
+   "month": "2026-11",
+   "store": "0061",
+   "target": 80000,
+   "eligible": true
+  },
+  {
+   "code": "FK1174",
+   "month": "2026-11",
+   "store": "0060",
+   "target": 82000,
+   "eligible": true
+  },
+  {
+   "code": "FK1176",
+   "month": "2026-11",
+   "store": "0060",
+   "target": 82000,
+   "eligible": true
+  },
+  {
+   "code": "FK1177",
+   "month": "2026-11",
+   "store": "0060",
+   "target": 82000,
+   "eligible": true
+  },
+  {
+   "code": "FK1178",
+   "month": "2026-11",
+   "store": "0060",
+   "target": 92000,
+   "eligible": true
+  },
+  {
+   "code": "FK1179",
+   "month": "2026-11",
+   "store": "0061",
+   "target": 80000,
+   "eligible": true
+  },
+  {
+   "code": "FK1182",
+   "month": "2026-11",
+   "store": "0057",
+   "target": 80000,
+   "eligible": true
+  },
+  {
+   "code": "FK1190",
+   "month": "2026-11",
+   "store": "0063",
+   "target": 120000,
+   "eligible": true
+  },
+  {
+   "code": "FK1194",
+   "month": "2026-11",
+   "store": "0063",
+   "target": 110000,
+   "eligible": true
+  },
+  {
+   "code": "FK1196",
+   "month": "2026-11",
+   "store": "0059",
+   "target": 100000,
+   "eligible": true
+  },
+  {
+   "code": "FK1197",
+   "month": "2026-11",
+   "store": null,
+   "target": null,
+   "eligible": false
+  },
+  {
+   "code": "FK1198",
+   "month": "2026-11",
+   "store": "0055",
+   "target": 98000,
+   "eligible": true
+  },
+  {
+   "code": "FK1199",
+   "month": "2026-11",
+   "store": "0058",
+   "target": 70000,
+   "eligible": true
+  },
+  {
+   "code": "FK1200",
+   "month": "2026-11",
+   "store": "0055",
+   "target": 98000,
+   "eligible": true
+  },
+  {
+   "code": "FK1201",
+   "month": "2026-11",
+   "store": "0058",
+   "target": 66000,
+   "eligible": true
+  },
+  {
+   "code": "FK1202",
+   "month": "2026-11",
+   "store": "0056",
+   "target": 90000,
+   "eligible": true
+  },
+  {
+   "code": "FK1203",
+   "month": "2026-11",
+   "store": "0056",
+   "target": 100000,
+   "eligible": true
+  },
+  {
+   "code": "FK1206",
+   "month": "2026-11",
+   "store": "0056",
+   "target": 90000,
+   "eligible": true
+  },
+  {
+   "code": "FK1209",
+   "month": "2026-11",
+   "store": "0062",
+   "target": 67000,
+   "eligible": true
+  },
+  {
+   "code": "FK1213",
+   "month": "2026-11",
+   "store": "0056",
+   "target": 90000,
+   "eligible": true
+  },
+  {
+   "code": "FK1222",
+   "month": "2026-11",
+   "store": "0063",
+   "target": 110000,
+   "eligible": true
+  },
+  {
+   "code": "FK1226",
+   "month": "2026-11",
+   "store": "0055",
+   "target": 98000,
+   "eligible": true
+  },
+  {
+   "code": "FK1230",
+   "month": "2026-11",
+   "store": "0059",
+   "target": 100000,
+   "eligible": true
+  },
+  {
+   "code": "FK1235",
+   "month": "2026-11",
+   "store": "0058",
+   "target": 60000,
+   "eligible": true
+  },
+  {
+   "code": "FK1238",
+   "month": "2026-11",
+   "store": "0060",
+   "target": 60000,
+   "eligible": true
+  },
+  {
+   "code": "FK1242",
+   "month": "2026-11",
+   "store": "0059",
+   "target": 100000,
+   "eligible": true
+  },
+  {
+   "code": "FK1245",
+   "month": "2026-11",
+   "store": "0061",
+   "target": 80000,
+   "eligible": true
+  },
+  {
+   "code": "FK1246",
+   "month": "2026-11",
+   "store": "0060",
+   "target": 60000,
+   "eligible": true
+  },
+  {
+   "code": "FK1248",
+   "month": "2026-11",
+   "store": "0056",
+   "target": 60000,
+   "eligible": true
+  },
+  {
+   "code": "FK1249",
+   "month": "2026-11",
+   "store": "0056",
+   "target": 60000,
+   "eligible": true
+  },
+  {
+   "code": "FK1251",
+   "month": "2026-11",
+   "store": "0057",
+   "target": 60000,
+   "eligible": true
+  },
+  {
+   "code": "FK1257",
+   "month": "2026-11",
+   "store": "0057",
+   "target": 80000,
+   "eligible": true
+  },
+  {
+   "code": "FK1265",
+   "month": "2026-11",
+   "store": "0055",
+   "target": 60000,
+   "eligible": true
+  },
+  {
+   "code": "FK1266",
+   "month": "2026-11",
+   "store": "0060",
+   "target": 60000,
+   "eligible": true
+  },
+  {
+   "code": "FK1277",
+   "month": "2026-11",
+   "store": "0054",
+   "target": 60000,
+   "eligible": true
+  },
+  {
+   "code": "FK1286",
+   "month": "2026-11",
+   "store": "0057",
+   "target": 30000,
+   "eligible": true
+  },
+  {
+   "code": "FKPT073",
+   "month": "2026-11",
+   "store": "0058",
+   "target": null,
+   "eligible": false
+  },
+  {
+   "code": "FKPT094",
+   "month": "2026-11",
+   "store": "0058",
+   "target": null,
+   "eligible": false
+  },
+  {
+   "code": "FK1292",
+   "month": "2026-11",
+   "store": "0058",
+   "target": 30000,
+   "eligible": true
+  },
+  {
+   "code": "FK1293",
+   "month": "2026-11",
+   "store": "0062",
+   "target": 30000,
+   "eligible": true
+  },
+  {
+   "code": "FK0304",
+   "month": "2026-11",
+   "store": "0011",
+   "target": 90000,
+   "eligible": true
+  },
+  {
+   "code": "FK1156",
+   "month": "2026-11",
+   "store": null,
+   "target": null,
+   "eligible": false
+  },
+  {
+   "code": "FK0188",
+   "month": "2026-11",
+   "store": null,
+   "target": null,
+   "eligible": false
+  },
+  {
+   "code": "FK1136",
+   "month": "2026-11",
+   "store": "0011",
+   "target": 90000,
+   "eligible": true
+  },
+  {
+   "code": "FKPT086",
+   "month": "2026-11",
+   "store": "0011",
+   "target": null,
+   "eligible": false
+  },
+  {
+   "code": "FK0129",
+   "month": "2026-11",
+   "store": null,
+   "target": null,
+   "eligible": false
+  },
+  {
+   "code": "FK0129A1",
+   "month": "2026-11",
+   "store": null,
+   "target": null,
+   "eligible": false
+  },
+  {
+   "code": "FK0484",
+   "month": "2026-11",
+   "store": "0011",
+   "target": 90000,
+   "eligible": true
+  },
+  {
+   "code": "FK1129",
+   "month": "2026-11",
+   "store": "0011",
+   "target": 90000,
+   "eligible": true
+  },
+  {
+   "code": "FK0882",
+   "month": "2026-11",
+   "store": null,
+   "target": null,
+   "eligible": false
+  },
+  {
+   "code": "FKF04604",
+   "month": "2026-11",
+   "store": "0046",
+   "target": 90000,
+   "eligible": true
+  },
+  {
+   "code": "FK0001",
+   "month": "2026-11",
+   "store": null,
+   "target": null,
+   "eligible": false
+  },
+  {
+   "code": "FK0910",
+   "month": "2026-11",
+   "store": "0011",
+   "target": 90000,
+   "eligible": true
+  },
+  {
+   "code": "FK0922",
+   "month": "2026-11",
+   "store": null,
+   "target": null,
+   "eligible": false
+  },
+  {
+   "code": "FK0658",
+   "month": "2026-11",
+   "store": null,
+   "target": null,
+   "eligible": false
+  },
+  {
+   "code": "FK04602",
+   "month": "2026-11",
+   "store": "0046",
+   "target": 90000,
+   "eligible": true
+  },
+  {
+   "code": "FKF04601",
+   "month": "2026-11",
+   "store": "0046",
+   "target": 90000,
+   "eligible": true
+  },
+  {
+   "code": "FKF04602",
+   "month": "2026-11",
+   "store": "0046",
+   "target": 90000,
+   "eligible": true
+  },
+  {
+   "code": "FKPT093",
+   "month": "2026-11",
+   "store": "0058",
+   "target": null,
+   "eligible": false
+  },
+  {
+   "code": "FK0409",
+   "month": "2026-11",
+   "store": null,
+   "target": null,
+   "eligible": false
+  },
+  {
+   "code": "FKPT101",
+   "month": "2026-11",
+   "store": null,
+   "target": null,
+   "eligible": false
+  },
+  {
+   "code": "FK1297",
+   "month": "2026-11",
+   "store": null,
+   "target": null,
+   "eligible": false
+  }
+ ],
+ "nov_reference": {
+  "store_gp": {
+   "0011": 504026,
+   "0046": 410065,
+   "0054": 720540,
+   "0055": 419808,
+   "0056": 500280,
+   "0057": 266532,
+   "0058": 445873,
+   "0059": 318519,
+   "0060": 553849,
+   "0061": 180458,
+   "0062": 221380,
+   "0063": 343803
+  },
+  "person": [
+   {
+    "code": "FK1141",
+    "cross_store_gp": 66316,
+    "target": 66000,
+    "team_bonus": 2567
+   },
+   {
+    "code": "FK1142",
+    "cross_store_gp": 91738.77,
+    "target": 80000,
+    "team_bonus": 3667
+   },
+   {
+    "code": "FK1144",
+    "cross_store_gp": 70350.66,
+    "target": 70000,
+    "team_bonus": 2567
+   },
+   {
+    "code": "FK1151",
+    "cross_store_gp": 79306.65,
+    "target": 80000,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK1154",
+    "cross_store_gp": 66725.9,
+    "target": 66000,
+    "team_bonus": 2567
+   },
+   {
+    "code": "FK1157",
+    "cross_store_gp": 109153.5,
+    "target": 90000,
+    "team_bonus": 11000
+   },
+   {
+    "code": "FK1158",
+    "cross_store_gp": 85857.53,
+    "target": 80000,
+    "team_bonus": 3667
+   },
+   {
+    "code": "FK1159",
+    "cross_store_gp": 90378.58,
+    "target": 80000,
+    "team_bonus": 3667
+   },
+   {
+    "code": "FK1160",
+    "cross_store_gp": 48913.39,
+    "target": 80000,
+    "team_bonus": 2242
+   },
+   {
+    "code": "FK1161",
+    "cross_store_gp": 103176.24,
+    "target": 80000,
+    "team_bonus": 11000
+   },
+   {
+    "code": "FK1162",
+    "cross_store_gp": 104656.66,
+    "target": 80000,
+    "team_bonus": 7333
+   },
+   {
+    "code": "FK1164",
+    "cross_store_gp": 45871.53,
+    "target": 67000,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK1165",
+    "cross_store_gp": 33994.78,
+    "target": 67000,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK1166",
+    "cross_store_gp": 72922.63,
+    "target": 77000,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK1173",
+    "cross_store_gp": 56212.31,
+    "target": 80000,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK1174",
+    "cross_store_gp": 75645.56,
+    "target": 82000,
+    "team_bonus": 4736
+   },
+   {
+    "code": "FK1176",
+    "cross_store_gp": 53277.98,
+    "target": 82000,
+    "team_bonus": 1668
+   },
+   {
+    "code": "FK1177",
+    "cross_store_gp": 97991.94,
+    "target": 82000,
+    "team_bonus": 2567
+   },
+   {
+    "code": "FK1178",
+    "cross_store_gp": 122569.68,
+    "target": 92000,
+    "team_bonus": 7700
+   },
+   {
+    "code": "FK1179",
+    "cross_store_gp": 9788.95,
+    "target": 80000,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK1182",
+    "cross_store_gp": 91614.91,
+    "target": 80000,
+    "team_bonus": 1600
+   },
+   {
+    "code": "FK1190",
+    "cross_store_gp": 113324.69,
+    "target": 120000,
+    "team_bonus": 1133
+   },
+   {
+    "code": "FK1191",
+    "cross_store_gp": 0,
+    "target": null,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK1194",
+    "cross_store_gp": 107531.58,
+    "target": 110000,
+    "team_bonus": 1173
+   },
+   {
+    "code": "FK1196",
+    "cross_store_gp": 50995.82,
+    "target": 100000,
+    "team_bonus": 816
+   },
+   {
+    "code": "FK1197",
+    "cross_store_gp": 0,
+    "target": null,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK1198",
+    "cross_store_gp": 76926.86,
+    "target": 98000,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK1199",
+    "cross_store_gp": 77884.52,
+    "target": 70000,
+    "team_bonus": 2567
+   },
+   {
+    "code": "FK1200",
+    "cross_store_gp": 124013.42,
+    "target": 98000,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK1201",
+    "cross_store_gp": 78506.11,
+    "target": 66000,
+    "team_bonus": 2567
+   },
+   {
+    "code": "FK1202",
+    "cross_store_gp": 67691.75,
+    "target": 90000,
+    "team_bonus": 2507
+   },
+   {
+    "code": "FK1203",
+    "cross_store_gp": 141594.38,
+    "target": 100000,
+    "team_bonus": 3333
+   },
+   {
+    "code": "FK1206",
+    "cross_store_gp": 98924.8,
+    "target": 90000,
+    "team_bonus": 1667
+   },
+   {
+    "code": "FK1209",
+    "cross_store_gp": 43279.39,
+    "target": 67000,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK1213",
+    "cross_store_gp": 137852.74,
+    "target": 90000,
+    "team_bonus": 5000
+   },
+   {
+    "code": "FK1222",
+    "cross_store_gp": 120887.04,
+    "target": 110000,
+    "team_bonus": 3600
+   },
+   {
+    "code": "FK1226",
+    "cross_store_gp": 84224.02,
+    "target": 98000,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK1230",
+    "cross_store_gp": 100197.9,
+    "target": 100000,
+    "team_bonus": 2400
+   },
+   {
+    "code": "FK1235",
+    "cross_store_gp": 85612.8,
+    "target": 60000,
+    "team_bonus": 2567
+   },
+   {
+    "code": "FK1238",
+    "cross_store_gp": 54252.76,
+    "target": 60000,
+    "team_bonus": 2321
+   },
+   {
+    "code": "FK1242",
+    "cross_store_gp": 101859.41,
+    "target": 100000,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK1245",
+    "cross_store_gp": 76669.43,
+    "target": 80000,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK1246",
+    "cross_store_gp": 113443.82,
+    "target": 60000,
+    "team_bonus": 2567
+   },
+   {
+    "code": "FK1248",
+    "cross_store_gp": 68563.85,
+    "target": 60000,
+    "team_bonus": 1667
+   },
+   {
+    "code": "FK1249",
+    "cross_store_gp": 26948.15,
+    "target": 60000,
+    "team_bonus": 749
+   },
+   {
+    "code": "FK1251",
+    "cross_store_gp": 45088.87,
+    "target": 60000,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK1257",
+    "cross_store_gp": 36436.26,
+    "target": 80000,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK1265",
+    "cross_store_gp": 80280.52,
+    "target": 60000,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK1266",
+    "cross_store_gp": 80516.46,
+    "target": 60000,
+    "team_bonus": 2567
+   },
+   {
+    "code": "FK1277",
+    "cross_store_gp": 113597.28,
+    "target": 60000,
+    "team_bonus": 3667
+   },
+   {
+    "code": "FK1286",
+    "cross_store_gp": 56645.38,
+    "target": 30000,
+    "team_bonus": 800
+   },
+   {
+    "code": "FKPT073",
+    "cross_store_gp": 26577.73,
+    "target": null,
+    "team_bonus": 0
+   },
+   {
+    "code": "FKPT094",
+    "cross_store_gp": 2196.02,
+    "target": null,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK1292",
+    "cross_store_gp": 43640.58,
+    "target": 30000,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK1293",
+    "cross_store_gp": 17779,
+    "target": 30000,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK0304",
+    "cross_store_gp": 93800.76,
+    "target": 90000,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK1156",
+    "cross_store_gp": 0,
+    "target": null,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK0188",
+    "cross_store_gp": -18001.85,
+    "target": null,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK1136",
+    "cross_store_gp": 90227.86,
+    "target": 90000,
+    "team_bonus": 0
+   },
+   {
+    "code": "FKPT086",
+    "cross_store_gp": 25088.54,
+    "target": null,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK0129",
+    "cross_store_gp": -74464.72,
+    "target": null,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK0129A1",
+    "cross_store_gp": 0,
+    "target": null,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK0484",
+    "cross_store_gp": 90353.09,
+    "target": 90000,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK1129",
+    "cross_store_gp": 96182.38,
+    "target": 90000,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK0882",
+    "cross_store_gp": 0,
+    "target": null,
+    "team_bonus": 0
+   },
+   {
+    "code": "FKF04604",
+    "cross_store_gp": 77919.97,
+    "target": 90000,
+    "team_bonus": 866
+   },
+   {
+    "code": "FK0001",
+    "cross_store_gp": -385.55,
+    "target": null,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK0910",
+    "cross_store_gp": 96563.97,
+    "target": 90000,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK0922",
+    "cross_store_gp": 20330.07,
+    "target": null,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK0658",
+    "cross_store_gp": 0,
+    "target": null,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK04602",
+    "cross_store_gp": -227.83,
+    "target": 90000,
+    "team_bonus": 0
+   },
+   {
+    "code": "FKF04601",
+    "cross_store_gp": 226193.12,
+    "target": 90000,
+    "team_bonus": 3000
+   },
+   {
+    "code": "FKF04602",
+    "cross_store_gp": 103446.1,
+    "target": 90000,
+    "team_bonus": 3000
+   },
+   {
+    "code": "FKPT093",
+    "cross_store_gp": 0,
+    "target": null,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK0409",
+    "cross_store_gp": 74.82,
+    "target": null,
+    "team_bonus": 0
+   },
+   {
+    "code": "FKPT101",
+    "cross_store_gp": 7458.11,
+    "target": null,
+    "team_bonus": 0
+   },
+   {
+    "code": "FK1297",
+    "cross_store_gp": 2424.75,
+    "target": null,
+    "team_bonus": 0
+   }
+  ],
+  "kpi_end": {
+   "0011": {
+    "Moraz": 18,
+    "團購": 67,
+    "Google評論總數": 825,
+    "社群總人數": 755,
+    "固元素三重蛋白（箱）": 7,
+    "固元素糖尿病（箱）": 12,
+    "ID尿布": 4,
+    "外泌體": 74,
+    "加購率": 0.074
+   },
+   "0046": {
+    "Moraz": 42,
+    "團購": 251,
+    "Google評論總數": 1411,
+    "社群總人數": 1533,
+    "固元素三重蛋白（箱）": 5,
+    "固元素糖尿病（箱）": 0,
+    "ID尿布": 3,
+    "外泌體": 273,
+    "加購率": 0.137
+   },
+   "0054": {
+    "Moraz": 30,
+    "團購": 41,
+    "Google評論總數": 561,
+    "社群總人數": 623,
+    "固元素三重蛋白（箱）": 7,
+    "固元素糖尿病（箱）": 4,
+    "ID尿布": 6,
+    "外泌體": 58,
+    "加購率": 0.05
+   },
+   "0055": {
+    "Moraz": 19,
+    "團購": 14,
+    "Google評論總數": 306,
+    "社群總人數": 279,
+    "固元素三重蛋白（箱）": 14,
+    "固元素糖尿病（箱）": 11,
+    "ID尿布": 4,
+    "外泌體": 16,
+    "加購率": 0.044
+   },
+   "0056": {
+    "Moraz": 8,
+    "團購": 32,
+    "Google評論總數": 778,
+    "社群總人數": 869,
+    "固元素三重蛋白（箱）": 2,
+    "固元素糖尿病（箱）": 2,
+    "ID尿布": 37,
+    "外泌體": 38,
+    "加購率": 0.062
+   },
+   "0057": {
+    "Moraz": 14,
+    "團購": 24,
+    "Google評論總數": 277,
+    "社群總人數": 318,
+    "固元素三重蛋白（箱）": 2,
+    "固元素糖尿病（箱）": 0,
+    "ID尿布": 0,
+    "外泌體": 31,
+    "加購率": 0.054
+   },
+   "0058": {
+    "Moraz": 23,
+    "團購": 46,
+    "Google評論總數": 479,
+    "社群總人數": 395,
+    "固元素三重蛋白（箱）": 3,
+    "固元素糖尿病（箱）": 13,
+    "ID尿布": 3,
+    "外泌體": 50,
+    "加購率": 0.044
+   },
+   "0059": {
+    "Moraz": 5,
+    "團購": 25,
+    "Google評論總數": 362,
+    "社群總人數": 419,
+    "固元素三重蛋白（箱）": 3,
+    "固元素糖尿病（箱）": 1,
+    "ID尿布": 0,
+    "外泌體": 28,
+    "加購率": 0.05
+   },
+   "0060": {
+    "Moraz": 26,
+    "團購": 26,
+    "Google評論總數": 493,
+    "社群總人數": 491,
+    "固元素三重蛋白（箱）": 6,
+    "固元素糖尿病（箱）": 0,
+    "ID尿布": 5,
+    "外泌體": 30,
+    "加購率": 0.036
+   },
+   "0061": {
+    "Moraz": 0,
+    "團購": 0,
+    "Google評論總數": 285,
+    "社群總人數": 298,
+    "固元素三重蛋白（箱）": 4,
+    "固元素糖尿病（箱）": 3,
+    "ID尿布": 2,
+    "外泌體": 12,
+    "加購率": 0.068
+   },
+   "0062": {
+    "Moraz": 19,
+    "團購": 24,
+    "Google評論總數": 489,
+    "社群總人數": 298,
+    "固元素三重蛋白（箱）": 4,
+    "固元素糖尿病（箱）": 3,
+    "ID尿布": 1,
+    "外泌體": 12,
+    "加購率": 0.068
+   },
+   "0063": {
+    "Moraz": 30,
+    "團購": 42,
+    "Google評論總數": 767,
+    "社群總人數": 584,
+    "固元素三重蛋白（箱）": 9,
+    "固元素糖尿病（箱）": 1,
+    "ID尿布": 7,
+    "外泌體": 48,
+    "加購率": 0.057
+   }
+  }
+ }
+}

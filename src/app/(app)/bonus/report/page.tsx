@@ -1,0 +1,65 @@
+import Link from "next/link";
+import { requireUser } from "@/lib/auth";
+import { sql } from "@/lib/db";
+import { availableMonths, defaultMonth, ensureMonth, listKpiItems } from "@/lib/data";
+import { bonusContext } from "@/lib/bonus";
+import { isMonth, monthStart, todayTW } from "@/lib/dates";
+import { MonthSelect } from "@/components/MonthSelect";
+import { StoreSelect } from "@/components/StoreSelect";
+import { ReportCard, type ReportKpi } from "./ReportCard";
+import { DownloadButtons } from "./DownloadButtons";
+
+export default async function ReportPage({ searchParams }: { searchParams: Promise<{ month?: string; store?: string }> }) {
+  await requireUser();
+  const sp = await searchParams;
+  const month = isMonth(sp.month) ? sp.month : await defaultMonth();
+  await ensureMonth(month);
+  const [months, ctx, items, entries] = await Promise.all([
+    availableMonths(), bonusContext(month), listKpiItems(),
+    sql<{ store_id: number; item_id: number; target: number | null; target_met: boolean; a_end: number | null }[]>`
+      select store_id, item_id, target, target_met, a_end from kpi_entries where month = ${monthStart(month)}`,
+  ]);
+  const stores = ctx.figs.stores.filter((s) => s.is_active);
+  const store = stores.find((s) => s.code === sp.store) ?? stores[0];
+  const generated = todayTW().slice(5).replace("-", "/");
+
+  const cardFor = (s: (typeof stores)[number], id: string) => {
+    const kpis: ReportKpi[] = items.filter((i) => i.is_active && i.counts_for_adjust).map((i) => {
+      const e = entries.find((x) => x.store_id === s.id && x.item_id === i.id);
+      return { name: i.name, target: e?.target ?? null, targetMet: e?.target_met ?? false, actual: e?.a_end ?? null, pct: i.is_percent, counts: true };
+    });
+    const staff = ctx.people.filter((p) => p.storeId === s.id && (!p.needsReview || p.total > 0)).sort((a, b) => Number(b.eligible) - Number(a.eligible) || a.code.localeCompare(b.code));
+    return (
+      <ReportCard id={id} month={month} store={s} staff={staff} kpis={kpis} items={ctx.items.map((i) => ({ id: i.id, label: i.label }))}
+        rules={ctx.rules} payDate={ctx.payDate} draft={ctx.draftReasons} generated={generated} />
+    );
+  };
+
+  return (
+    <>
+      <div className="head">
+        <div>
+          <h1>{Number(month.slice(5))} 月門市獎金報表</h1>
+          <p className="sub">選門市後下載圖片，直接傳到門市的 LINE 群組。{ctx.draftReasons.length > 0 && `目前為草稿（${ctx.draftReasons.join("、")}尚未加入）。`}</p>
+        </div>
+      </div>
+      <div className="tabs">
+        <Link href={`/bonus?month=${month}`}>各店獎金</Link>
+        <Link href={`/bonus/report?month=${month}`} aria-current="page">門市報表（傳給門市）</Link>
+      </div>
+      <div className="row">
+        <MonthSelect month={month} months={months} suffix="業績獎金" />
+        <StoreSelect code={store?.code ?? ""} stores={stores.map((s) => ({ code: s.code, name: s.name }))} param="store" />
+        <span className="spacer" />
+        {store && <DownloadButtons month={month} current={{ id: "report-current", file: `${store.code}-${store.name}` }} all={stores.map((s) => ({ id: `report-all-${s.code}`, file: `${s.code}-${s.name}` }))} />}
+      </div>
+      <div style={{ overflowX: "auto" }}>
+        {store ? cardFor(store, "report-current") : <div className="card empty">還沒有門市</div>}
+      </div>
+      {/* 一次下載全部用：畫面外預先排好每家的報表 */}
+      <div aria-hidden style={{ position: "fixed", left: -20000, top: 0, display: "grid", gap: 20 }}>
+        {stores.map((s) => <div key={s.code}>{cardFor(s, `report-all-${s.code}`)}</div>)}
+      </div>
+    </>
+  );
+}

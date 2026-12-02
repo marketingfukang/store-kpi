@@ -1,0 +1,347 @@
+import "server-only";
+import { cache } from "react";
+import { sql } from "./db";
+import { addMonths, currentMonth, daysInMonth, monthStart } from "./dates";
+import { ratio } from "./format";
+import {
+  DEFAULT_RULES, bonusItemActive, bonusLabel, kpiAdjust, personBonus, teamBase, tierOf,
+  type KpiAdjust, type Rules, type TierResult,
+} from "./rules";
+
+// ---------------------------------------------------------------- 基本資料
+
+export const getRules = cache(async (): Promise<Rules> => {
+  const [row] = await sql<{ value: Partial<Rules> }[]>`select value from settings where key = 'rules'`;
+  return { ...DEFAULT_RULES, ...(row?.value ?? {}) };
+});
+
+export type Store = { id: number; code: string; name: string; kpi_adjust: boolean; is_active: boolean };
+
+export const listStores = cache(async () =>
+  sql<Store[]>`select id, code, name, kpi_adjust, is_active from stores order by code`);
+
+export type KpiItem = { id: number; name: string; unit: string | null; is_percent: boolean; counts_for_adjust: boolean; auto: string | null; sort_order: number; is_active: boolean };
+
+export const listKpiItems = cache(async () =>
+  sql<KpiItem[]>`select * from kpi_items order by sort_order, id`);
+
+export type BonusItem = { id: number; name: string; label_template: string; source: "upload" | "manual" | "both"; active_months: number[] | null; sort_order: number; is_active: boolean };
+
+export const listBonusItems = cache(async () =>
+  sql<BonusItem[]>`select * from bonus_items order by sort_order, id`);
+
+/** 這個業績月份要出現的其他獎金欄位（含欄名） */
+export async function activeBonusItems(month: string) {
+  const items = await listBonusItems();
+  return items
+    .filter((i) => i.is_active && bonusItemActive(i.active_months, month))
+    .map((i) => ({ ...i, label: bonusLabel(i.label_template, month) }));
+}
+
+/** 有資料的月份（最新在前），再加上本月與下個月 */
+export async function availableMonths(): Promise<string[]> {
+  const rows = await sql<{ ym: string }[]>`
+    select distinct to_char(month, 'YYYY-MM') as ym from (
+      select month from store_months union select month from uploads union select month from employee_months
+    ) m order by ym desc`;
+  const set = new Set(rows.map((r) => r.ym));
+  set.add(currentMonth());
+  set.add(addMonths(currentMonth(), 1));
+  return [...set].sort().reverse();
+}
+
+/** 預設月份：有 POS 或手填實績的最新月份，否則本月 */
+export async function defaultMonth(): Promise<string> {
+  const [r] = await sql<{ ym: string | null }[]>`
+    select to_char(max(month), 'YYYY-MM') as ym from (
+      select month from uploads where kind = 'pos_cashier'
+      union select month from store_months where gross_profit_manual is not null
+    ) m`;
+  return r?.ym ?? currentMonth();
+}
+
+// ---------------------------------------------------------------- 新月份自動沿用上月
+
+/**
+ * 某月份還沒有設定時，從最近一個有資料的月份複製：
+ * 門市日均目標／慢箋目標、KPI 目標、人員名冊（本店、職稱、班別、階數、個人目標、計獎）。
+ * 只處理到「下個月」為止，避免亂翻月份產生一堆資料。
+ */
+export async function ensureMonth(month: string) {
+  if (month > addMonths(currentMonth(), 1)) return;
+  const m = monthStart(month);
+  await sql.begin(async (tx) => {
+    const [s] = await tx<{ n: number }[]>`select count(*)::int as n from store_months where month = ${m}`;
+    if (s.n === 0) {
+      await tx`
+        insert into store_months (store_id, month, daily_target, chronic_target)
+        select sm.store_id, ${m}::date, sm.daily_target, sm.chronic_target
+        from store_months sm join stores st on st.id = sm.store_id and st.is_active
+        where sm.month = (select max(month) from store_months where month < ${m} and daily_target is not null)
+        on conflict do nothing`;
+    }
+    const [k] = await tx<{ n: number }[]>`select count(*)::int as n from kpi_entries where month = ${m}`;
+    if (k.n === 0) {
+      await tx`
+        insert into kpi_entries (month, store_id, item_id, target, target_met)
+        select ${m}::date, e.store_id, e.item_id, e.target, e.target_met
+        from kpi_entries e join kpi_items i on i.id = e.item_id and i.is_active
+        where e.month = (select max(month) from kpi_entries where month < ${m})
+        on conflict do nothing`;
+    }
+    const [e] = await tx<{ n: number }[]>`select count(*)::int as n from employee_months where month = ${m}`;
+    if (e.n === 0) {
+      await tx`
+        insert into employee_months (employee_id, month, store_id, title, shift, level, ratio_override, target, eligible, note)
+        select em.employee_id, ${m}::date, em.store_id, em.title, em.shift, em.level, em.ratio_override, em.target, em.eligible, null
+        from employee_months em join employees emp on emp.id = em.employee_id
+        where em.month = (select max(month) from employee_months where month < ${m})
+          and (emp.left_on is null or emp.left_on >= ${m}::date)
+        on conflict do nothing`;
+    }
+  });
+}
+
+// ---------------------------------------------------------------- 上傳
+
+export type UploadInfo = { id: number; kind: string; as_of: string | null; file_name: string | null; created_at: Date; row_count: number };
+
+/** 某月各種報表「最新截止日」的那一份 */
+export async function latestUploads(month: string) {
+  const rows = await sql<UploadInfo[]>`
+    select distinct on (kind) id, kind, as_of, file_name, created_at, row_count
+    from uploads where month = ${monthStart(month)} and kind in ('pos_cashier', 'store_traffic', 'addon')
+    order by kind, as_of desc nulls last, id desc`;
+  return Object.fromEntries(rows.map((r) => [r.kind, r])) as Partial<Record<"pos_cashier" | "store_traffic" | "addon", UploadInfo>>;
+}
+
+// ---------------------------------------------------------------- 門市數字
+
+export type StoreFig = Store & {
+  dailyTarget: number | null;
+  days: number | null;
+  daysAuto: boolean;
+  gp: number | null;
+  gpSource: "pos" | "manual" | null;
+  dailyActual: number | null;
+  achievement: number | null;
+  tier: TierResult | null;
+  customers: number | null;
+  customersSource: "traffic" | "manual" | "pos" | null;
+  dailyCustomers: number | null;
+  trafficGp: number | null;      // 門市來客數報表上的毛利（交叉核對用）
+  gpMismatch: number | null;     // 收銀員加總 − 來客數報表，差超過 1 元才記
+  addonInvoices: number | null;
+  addonRate: number | null;
+  addonTarget: number | null;
+  kpi: KpiAdjust | null;
+  base: number | null;           // KPI 後基數
+  chronicTarget: number | null;
+  chronicActual: number | null;
+};
+
+export type MonthFigures = {
+  month: string;
+  asOf: string | null;          // POS 收銀員報表截止日
+  uploads: Awaited<ReturnType<typeof latestUploads>>;
+  stores: StoreFig[];
+};
+
+async function computeStoreFigures(month: string, rules: Rules): Promise<MonthFigures> {
+  const m = monthStart(month);
+  const [stores, uploads, items] = await Promise.all([listStores(), latestUploads(month), listKpiItems()]);
+  const pos = uploads.pos_cashier, traffic = uploads.store_traffic, addon = uploads.addon;
+
+  const [sm, posSum, trafficRows, addonRows, kpiRows] = await Promise.all([
+    sql<{ store_id: number; daily_target: number | null; days_override: number | null; chronic_target: number | null; chronic_actual: number | null; gross_profit_manual: number | null; customers_manual: number | null }[]>`
+      select store_id, daily_target, days_override, chronic_target, chronic_actual, gross_profit_manual, customers_manual
+      from store_months where month = ${m}`,
+    pos ? sql<{ store_id: number; gp: number; tx: number }[]>`
+      select store_id, sum(gross_profit) as gp, sum(transactions)::int as tx from pos_cashier_rows where upload_id = ${pos.id} group by store_id` : [],
+    traffic ? sql<{ store_id: number; customers: number | null; gross_profit: number | null }[]>`
+      select store_id, sum(customers)::int as customers, sum(gross_profit) as gross_profit from store_traffic_rows where upload_id = ${traffic.id} group by store_id` : [],
+    addon ? sql<{ store_id: number; invoices: number }[]>`
+      select store_id, sum(invoices)::int as invoices from addon_rows where upload_id = ${addon.id} group by store_id` : [],
+    sql<{ store_id: number; item_id: number; target: number | null; target_met: boolean; a_end: number | null }[]>`
+      select store_id, item_id, target, target_met, a_end from kpi_entries where month = ${m}`,
+  ]);
+
+  const smBy = new Map(sm.map((r) => [r.store_id, r]));
+  const posBy = new Map(posSum.map((r) => [r.store_id, r]));
+  const trBy = new Map(trafficRows.map((r) => [r.store_id, r]));
+  const adBy = new Map(addonRows.map((r) => [r.store_id, r.invoices]));
+  const adjustItems = items.filter((i) => i.is_active && i.counts_for_adjust);
+  const addonItem = items.find((i) => i.auto === "addon_rate");
+  const asOfDay = pos?.as_of ? Math.min(Number(pos.as_of.slice(8, 10)), daysInMonth(month)) : null;
+
+  const out: StoreFig[] = [];
+  for (const st of stores) {
+    const s = smBy.get(st.id);
+    const p = posBy.get(st.id);
+    const tr = trBy.get(st.id);
+    const hasPos = !!pos && !!p;
+    if (!st.is_active && !s && !p) continue;
+
+    const days = s?.days_override ?? asOfDay ?? null;
+    const gp = hasPos ? p!.gp : (s?.gross_profit_manual ?? null);
+    const gpSource = hasPos ? "pos" : s?.gross_profit_manual != null ? "manual" : null;
+    const customers = tr?.customers ?? s?.customers_manual ?? (hasPos ? p!.tx : null);
+    const customersSource = tr?.customers != null ? "traffic" : s?.customers_manual != null ? "manual" : hasPos ? "pos" : null;
+    const dailyActual = gp != null && days ? gp / days : null;
+    const dailyTarget = s?.daily_target ?? null;
+    const tier = tierOf(gp, days, dailyTarget, rules);
+    const invoices = adBy.get(st.id) ?? null;
+    const addonRate = invoices != null && customers ? invoices / customers : null;
+
+    const checks = adjustItems.map((it) => {
+      const e = kpiRows.find((k) => k.store_id === st.id && k.item_id === it.id);
+      return { name: it.name, target: e?.target ?? null, targetMet: e?.target_met ?? false, actual: e?.a_end ?? null };
+    });
+    const kpi = month >= (rules.kpi_adjust_from || "0000-00") ? kpiAdjust(checks, st.kpi_adjust, rules) : null;
+    const base = tier ? teamBase(tier.bonus, kpi?.adjust ?? 0) : null;
+    const gpMismatch = hasPos && tr?.gross_profit != null && Math.abs(p!.gp - tr.gross_profit) > 1 ? p!.gp - tr.gross_profit : null;
+
+    out.push({
+      ...st, dailyTarget, days, daysAuto: s?.days_override == null && days != null,
+      gp, gpSource, dailyActual, achievement: ratio(dailyActual, dailyTarget), tier,
+      customers, customersSource, dailyCustomers: customers != null && days ? customers / days : null,
+      trafficGp: tr?.gross_profit ?? null, gpMismatch,
+      addonInvoices: invoices, addonRate,
+      addonTarget: addonItem ? kpiRows.find((k) => k.store_id === st.id && k.item_id === addonItem.id)?.target ?? null : null,
+      kpi, base,
+      chronicTarget: s?.chronic_target ?? null, chronicActual: s?.chronic_actual ?? null,
+    });
+  }
+  return { month, asOf: pos?.as_of ?? null, uploads, stores: out };
+}
+
+export const storeFigures = cache(async (month: string) => computeStoreFigures(month, await getRules()));
+
+// ---------------------------------------------------------------- 人員數字
+
+export type PersonFig = {
+  id: number;
+  code: string;
+  name: string;
+  aliases: string[];
+  leftOn: string | null;
+  storeId: number | null;
+  title: string | null;
+  shift: string | null;
+  level: number;
+  ratioOverride: number | null;
+  target: number | null;
+  eligible: boolean;
+  needsReview: boolean;
+  note: string | null;
+  crossGp: number;
+  hasPos: boolean;
+  byStore: { storeId: number; gp: number }[];   // 各店毛利（大到小）
+  achievement: number | null;
+  rate: number | null;
+  ratio: number;
+  teamBonus: number;
+  extras: Record<number, number>;   // 其他獎金：item_id → 金額
+  total: number;
+};
+
+export const peopleFigures = cache(async (month: string): Promise<PersonFig[]> => {
+  const m = monthStart(month);
+  const [rules, figs] = await Promise.all([getRules(), storeFigures(month)]);
+  const pos = figs.uploads.pos_cashier;
+
+  const [rows, aliases, gpRows, extras] = await Promise.all([
+    sql<{ id: number; code: string; name: string; left_on: string | null; store_id: number | null; title: string | null; shift: string | null; level: number; ratio_override: number | null; target: number | null; eligible: boolean; needs_review: boolean; note: string | null }[]>`
+      select e.id, e.code, e.name, e.left_on, em.store_id, em.title, em.shift, em.level, em.ratio_override, em.target, em.eligible, em.needs_review, em.note
+      from employee_months em join employees e on e.id = em.employee_id
+      where em.month = ${m}`,
+    sql<{ alias_code: string; employee_id: number }[]>`select alias_code, employee_id from employee_aliases`,
+    pos ? sql<{ employee_id: number; store_id: number; gp: number }[]>`
+      select coalesce(e.id, a.employee_id) as employee_id, r.store_id, sum(r.gross_profit) as gp
+      from pos_cashier_rows r
+      left join employees e on e.code = r.emp_code
+      left join employee_aliases a on a.alias_code = r.emp_code
+      where r.upload_id = ${pos.id} and coalesce(e.id, a.employee_id) is not null
+      group by 1, 2` : [],
+    sql<{ employee_id: number; item_id: number; amount: number }[]>`
+      select employee_id, item_id, amount from bonus_amounts where month = ${m}`,
+  ]);
+
+  const baseBy = new Map(figs.stores.map((s) => [s.id, s.base]));
+  const aliasBy = new Map<number, string[]>();
+  for (const a of aliases) aliasBy.set(a.employee_id, [...(aliasBy.get(a.employee_id) ?? []), a.alias_code]);
+
+  // 有其他獎金或 POS 毛利、但這個月沒有名冊資料的人，也要出現（歸在督導及支援）
+  const ids = new Set(rows.map((r) => r.id));
+  const missing = [...new Set([...gpRows.map((g) => g.employee_id), ...extras.map((x) => x.employee_id)])].filter((id) => !ids.has(id));
+  if (missing.length) {
+    const more = await sql<{ id: number; code: string; name: string; left_on: string | null }[]>`
+      select id, code, name, left_on from employees where id = any(${missing})`;
+    for (const e of more) rows.push({ ...e, store_id: null, title: null, shift: null, level: 0, ratio_override: null, target: null, eligible: false, needs_review: false, note: null });
+  }
+
+  return rows.map((r) => {
+    const mine = gpRows.filter((g) => g.employee_id === r.id).sort((a, b) => b.gp - a.gp);
+    const crossGp = mine.reduce((a, g) => a + g.gp, 0);
+    const base = r.store_id ? baseBy.get(r.store_id) ?? null : null;
+    const pb = personBonus(base, crossGp, r.target, r.level, r.ratio_override, r.eligible && r.store_id != null, rules);
+    const ex: Record<number, number> = {};
+    for (const x of extras) if (x.employee_id === r.id) ex[x.item_id] = x.amount;
+    const total = pb.bonus + Object.values(ex).reduce((a, v) => a + v, 0);
+    return {
+      id: r.id, code: r.code, name: r.name, aliases: aliasBy.get(r.id) ?? [], leftOn: r.left_on,
+      storeId: r.store_id, title: r.title, shift: r.shift, level: r.level, ratioOverride: r.ratio_override,
+      target: r.target, eligible: r.eligible, needsReview: r.needs_review, note: r.note,
+      crossGp, hasPos: mine.length > 0, byStore: mine.map((g) => ({ storeId: g.store_id, gp: g.gp })),
+      achievement: pb.achievement, rate: pb.rate, ratio: pb.ratio, teamBonus: pb.bonus, extras: ex, total,
+    };
+  });
+});
+
+// ---------------------------------------------------------------- 名冊提醒
+
+export type Alert =
+  | { key: string; type: "duplicate"; name: string; people: { id: number; code: string; gp: number; store: string | null }[] }
+  | { key: string; type: "new"; person: PersonFig }
+  | { key: string; type: "nopos"; person: PersonFig }
+  | { key: string; type: "notarget"; person: PersonFig }
+  | { key: string; type: "support"; person: PersonFig; home: { name: string; gp: number }; other: { name: string; gp: number } };
+
+export async function rosterAlerts(month: string): Promise<{ alerts: Alert[]; supportCheck: number }> {
+  const [people, stores, dismissed, figs] = await Promise.all([
+    peopleFigures(month), listStores(),
+    sql<{ alert_key: string }[]>`select alert_key from alert_dismissals where month = ${monthStart(month)}`,
+    storeFigures(month),
+  ]);
+  const hasPos = !!figs.uploads.pos_cashier;
+  const done = new Set(dismissed.map((d) => d.alert_key));
+  const storeName = (id: number | null) => stores.find((s) => s.id === id)?.name ?? null;
+  const alerts: Alert[] = [];
+
+  const byName = new Map<string, PersonFig[]>();
+  for (const p of people) {
+    const n = p.name.replace(/\s+/g, "");
+    byName.set(n, [...(byName.get(n) ?? []), p]);
+  }
+  for (const [name, list] of byName) {
+    if (list.length < 2) continue;
+    const key = `dup:${list.map((p) => p.id).sort((a, b) => a - b).join(",")}`;
+    if (!done.has(key)) alerts.push({ key, type: "duplicate", name, people: list.map((p) => ({ id: p.id, code: p.code, gp: p.crossGp, store: storeName(p.storeId) })) });
+  }
+  let supportCheck = 0;
+  for (const p of people) {
+    if (p.needsReview && !done.has(`new:${p.id}`)) alerts.push({ key: `new:${p.id}`, type: "new", person: p });
+    if (!hasPos) continue;
+    if (p.eligible && p.storeId && !p.hasPos && !done.has(`nopos:${p.id}`)) alerts.push({ key: `nopos:${p.id}`, type: "nopos", person: p });
+    if (p.eligible && !p.needsReview && p.storeId && p.hasPos && !p.target && !done.has(`notarget:${p.id}`)) alerts.push({ key: `notarget:${p.id}`, type: "notarget", person: p });
+    if (p.storeId && p.byStore.length > 1) {
+      supportCheck++;
+      const home = p.byStore.find((b) => b.storeId === p.storeId)?.gp ?? 0;
+      const top = p.byStore[0];
+      if (top.storeId !== p.storeId && top.gp > home && !done.has(`support:${p.id}`)) {
+        alerts.push({ key: `support:${p.id}`, type: "support", person: p, home: { name: storeName(p.storeId)!, gp: home }, other: { name: storeName(top.storeId)!, gp: top.gp } });
+      }
+    }
+  }
+  return { alerts, supportCheck };
+}

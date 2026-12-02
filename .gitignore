@@ -1,0 +1,10 @@
+node_modules
+.next
+.env
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+# 含真實員工與業績資料的測試檔，不進版控
+test-fixtures/
+seed/raw/
