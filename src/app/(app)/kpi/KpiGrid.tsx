@@ -33,8 +33,23 @@ function show(v: number | null | undefined, pct: boolean) {
 
 const cellKey = (storeId: number, key: string) => `${storeId}|${key}`;
 
-function Input({ dirty, onSet, s, keyName, original, pct, placeholder, width = 76 }: {
-  dirty: Record<string, string>; onSet: (storeId: number, key: string, value: string, original: string) => void;
+/** 畫面上某一格的輸入框（沒有輸入框的格子，例如自動計算的加購率，回傳 null） */
+const cellInput = (storeId: number, key: string) =>
+  document.querySelector<HTMLInputElement>(`input[data-cell="${cellKey(storeId, key)}"]`);
+
+/** Excel 複製的內容：一列一行、欄位用 Tab 分開，最後通常多一個換行 */
+function pastedGrid(raw: string): string[][] {
+  return raw.replace(/\r/g, "").replace(/\n+$/, "").split("\n").map((line) => line.split("\t"));
+}
+
+type Handlers = {
+  onSet: (storeId: number, key: string, value: string, original: string) => void;
+  onNext: (storeId: number, key: string, step: 1 | -1, from: HTMLInputElement) => void;
+  onPaste: (storeId: number, key: string, raw: string) => void;
+};
+
+function Input({ dirty, h, s, keyName, original, pct, placeholder, width = 76 }: {
+  dirty: Record<string, string>; h: Handlers;
   s: GridStore; keyName: string; original: string; pct?: boolean; placeholder?: string; width?: number;
 }) {
   const id = cellKey(s.id, keyName);
@@ -44,10 +59,25 @@ function Input({ dirty, onSet, s, keyName, original, pct, placeholder, width = 7
       style={{ width }}
       defaultValue={original}
       key={`${id}-${original}`}
+      data-cell={id}
+      data-original={original}
       placeholder={placeholder ?? (pct ? "%" : "")}
       inputMode={pct ? "decimal" : "numeric"}
-      onChange={(e) => onSet(s.id, keyName, e.target.value, original)}
-      onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }}
+      onFocus={(e) => e.currentTarget.select()}
+      onChange={(e) => h.onSet(s.id, keyName, e.target.value, original)}
+      // Enter 跳到下一間店的同一欄，Shift+Enter 回上一間店（跟 Excel 一樣）
+      onKeyDown={(e) => {
+        if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
+        e.preventDefault();
+        h.onNext(s.id, keyName, e.shiftKey ? -1 : 1, e.currentTarget);
+      }}
+      // 從 Excel 複製多格（一整欄或一整塊）：從這一格開始往下、往右依序填入
+      onPaste={(e) => {
+        const raw = e.clipboardData.getData("text/plain");
+        if (!/[\t\n\r]/.test(raw)) return;
+        e.preventDefault();
+        h.onPaste(s.id, keyName, raw);
+      }}
     />
   );
 }
@@ -87,6 +117,40 @@ export function KpiGrid({ month, mode, items, stores }: { month: string; mode: M
 
   const field = mode === "target" ? "target" : mode;
 
+  // 表格的欄位順序（貼上時往右對應用），跟畫面上的欄一致
+  const colKeys = [
+    ...(mode === "target" ? ["store:daily_target"] : []),
+    ...items.map((i) => `item:${i.id}:${field}`),
+    ...(mode === "target" ? ["store:chronic_target"] : mode === "a_end" ? ["store:chronic_actual"] : []),
+  ];
+
+  const onNext: Handlers["onNext"] = (storeId, key, step, from) => {
+    for (let r = stores.findIndex((s) => s.id === storeId) + step; r >= 0 && r < stores.length; r += step) {
+      const el = cellInput(stores[r].id, key);
+      if (el) { el.focus(); return; }
+    }
+    from.blur();
+  };
+
+  const onPaste: Handlers["onPaste"] = (storeId, key, raw) => {
+    const grid = pastedGrid(raw);
+    const r0 = stores.findIndex((s) => s.id === storeId);
+    const c0 = colKeys.indexOf(key);
+    let filled = 0, outside = 0;
+    grid.forEach((line, i) => line.forEach((value, j) => {
+      const s = stores[r0 + i], k = colKeys[c0 + j];
+      if (!s || !k) { if (value.trim() !== "") outside++; return; }
+      const el = cellInput(s.id, k);
+      if (!el) return;   // 自動計算的格子不能填
+      el.value = value.trim();
+      set(s.id, k, el.value, el.dataset.original ?? "");
+      filled++;
+    }));
+    setMsg({ ok: outside === 0, text: `已貼上 ${filled} 格${outside ? `，另有 ${outside} 格超出表格沒有貼上` : ""}，確認後請按「儲存」` });
+  };
+
+  const h: Handlers = { onSet: set, onNext, onPaste };
+
   return (
     <section className="card stack">
       <div className="row">
@@ -104,6 +168,7 @@ export function KpiGrid({ month, mode, items, stores }: { month: string; mode: M
       </div>
       {mode === "target" && <div className="muted small">目標可以填數字，或填「已達標」（例如 Google 評論已超過累計目標）。加購率填 4 或 4% 都可以。下個月會自動沿用這個月的目標。</div>}
       {mode !== "target" && <div className="legend small"><span><BadIcon size={14} />紅底＝有數字且未達目標</span><span><OkIcon size={14} />已達目標</span><span>加購率由匯入的 2B有加價購的銷售明細 自動計算</span></div>}
+      <div className="muted small">💡 按 Enter 跳到下一間店的同一欄（Shift+Enter 回上一間）。從 Excel 複製一整欄，點第一間店的格子按 Ctrl+V，會依上面門市的順序往下填；複製多欄也會往右填。貼上後確認沒錯再按「儲存」。</div>
 
       <div className="table-wrap">
         <table style={{ minWidth: 980 }}>
@@ -127,7 +192,7 @@ export function KpiGrid({ month, mode, items, stores }: { month: string; mode: M
                 <td className="store-cell" style={{ position: "sticky", left: 0, background: "#fff", zIndex: 1 }}><span>{s.code}</span><b>{s.name}</b></td>
                 <td className="r">
                   {mode === "target"
-                    ? <Input dirty={dirty} onSet={set} s={s} keyName="store:daily_target" original={s.dailyTarget == null ? "" : String(s.dailyTarget)} width={90} />
+                    ? <Input dirty={dirty} h={h} s={s} keyName="store:daily_target" original={s.dailyTarget == null ? "" : String(s.dailyTarget)} width={90} />
                     : <span className="num">{fmtInt(s.dailyActual)}<div className="faint" style={{ fontSize: 11.5 }}>目標 {fmtInt(s.dailyTarget)}</div></span>}
                 </td>
                 {items.map((i) => {
@@ -135,7 +200,7 @@ export function KpiGrid({ month, mode, items, stores }: { month: string; mode: M
                   const key = `item:${i.id}:${field}`;
                   if (mode === "target") {
                     const orig = e?.target_met ? "已達標" : show(e?.target, i.is_percent);
-                    return <td key={i.id} className="r"><Input dirty={dirty} onSet={set} s={s} keyName={key} original={orig} pct={i.is_percent} /></td>;
+                    return <td key={i.id} className="r"><Input dirty={dirty} h={h} s={s} keyName={key} original={orig} pct={i.is_percent} /></td>;
                   }
                   const targetText = e?.target_met ? "已達標" : e?.target != null ? show(e.target, i.is_percent) : "未設";
                   if (i.auto === "addon_rate" && mode === "a_end" && s.addonRate != null) {
@@ -154,7 +219,7 @@ export function KpiGrid({ month, mode, items, stores }: { month: string; mode: M
                     <td key={i.id} className="r" style={bad ? { background: "#FBEDEA" } : undefined}>
                       <div className="row" style={{ gap: 4, justifyContent: "flex-end", flexWrap: "nowrap" }}>
                         {good && <OkIcon size={13} />}
-                        <Input dirty={dirty} onSet={set} s={s} keyName={key} original={show(actual, i.is_percent)} pct={i.is_percent} width={70} />
+                        <Input dirty={dirty} h={h} s={s} keyName={key} original={show(actual, i.is_percent)} pct={i.is_percent} width={70} />
                       </div>
                       <div className="faint" style={{ fontSize: 11.5 }}>目標 {targetText}</div>
                     </td>
@@ -162,9 +227,9 @@ export function KpiGrid({ month, mode, items, stores }: { month: string; mode: M
                 })}
                 <td className="r">
                   {mode === "target"
-                    ? <Input dirty={dirty} onSet={set} s={s} keyName="store:chronic_target" original={s.chronicTarget == null ? "" : String(s.chronicTarget)} />
+                    ? <Input dirty={dirty} h={h} s={s} keyName="store:chronic_target" original={s.chronicTarget == null ? "" : String(s.chronicTarget)} />
                     : mode === "a_end"
-                      ? <Input dirty={dirty} onSet={set} s={s} keyName="store:chronic_actual" original={s.chronicActual == null ? "" : String(s.chronicActual)} />
+                      ? <Input dirty={dirty} h={h} s={s} keyName="store:chronic_actual" original={s.chronicActual == null ? "" : String(s.chronicActual)} />
                       : <span className="faint">—</span>}
                 </td>
                 {mode === "a_end" && (
