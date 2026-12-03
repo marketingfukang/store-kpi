@@ -2,8 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { sql } from "@/lib/db";
-import { availableMonths, defaultMonth, ensureMonth, listKpiItems, listStores, peopleFigures, storeFigures } from "@/lib/data";
-import { addMonths, isMonth, monthLabel, monthStart } from "@/lib/dates";
+import { addonRateByPoint, availableMonths, defaultMonth, ensureMonth, getRules, listKpiItems, listStores, peopleFigures, storeFigures } from "@/lib/data";
+import { addMonths, daysInMonth, isMonth, monthLabel, monthStart, todayTW } from "@/lib/dates";
+import { CARRY_TARGET, isCarryItem } from "@/lib/rules";
+import { DownloadButtons } from "@/components/DownloadButtons";
+import { TargetCard, type TargetCardData } from "./TargetCard";
 import { fmtInt, fmtPct, ratio } from "@/lib/format";
 import { MonthSelect } from "@/components/MonthSelect";
 import { StoreSelect } from "@/components/StoreSelect";
@@ -34,6 +37,53 @@ export default async function StorePage({ params, searchParams }: { params: Prom
     ...recent.map((m) => storeFigures(m)),
   ]);
   const rows = recent.map((m, i) => ({ month: m, s: hist[i].stores.find((x) => x.id === store.id) ?? null }));
+
+  // ---- 月初目標圖（全部門市都先排好，才能一次下載）
+  const prevMonth = addMonths(month, -1);
+  type E = { store_id: number; item_id: number; target: number | null; target_met: boolean; a_end: number | null };
+  const [curFigs, prevFigs, prevPeople, curAll, prevAll, addonNow, addonPrev, rules] = await Promise.all([
+    storeFigures(month), storeFigures(prevMonth), peopleFigures(prevMonth),
+    sql<E[]>`select store_id, item_id, target, target_met, a_end from kpi_entries where month = ${monthStart(month)}`,
+    sql<E[]>`select store_id, item_id, target, target_met, a_end from kpi_entries where month = ${monthStart(prevMonth)}`,
+    addonRateByPoint(month), addonRateByPoint(prevMonth), getRules(),
+  ]);
+  const activeStores = stores.filter((s) => s.is_active);
+  const activeItems = items.filter((i) => i.is_active);
+  const carryOn = month >= CARRY_TARGET.from;
+  const targetData = (st: (typeof stores)[number]): TargetCardData => {
+    const cf = curFigs.stores.find((x) => x.id === st.id), pf = prevFigs.stores.find((x) => x.id === st.id);
+    return {
+      code: st.code, name: st.name, kpiAdjust: st.kpi_adjust,
+      dailyTarget: cf?.dailyTarget ?? null, days: daysInMonth(month),
+      prev: pf ? { dailyTarget: pf.dailyTarget, dailyActual: pf.dailyActual, tier: pf.tier?.tier ?? null } : null,
+      kpis: activeItems.map((i) => {
+        const e = curAll.find((x) => x.store_id === st.id && x.item_id === i.id);
+        const pe = prevAll.find((x) => x.store_id === st.id && x.item_id === i.id);
+        const prevActual = (i.auto === "addon_rate" ? addonPrev.get(st.id)?.a_end : undefined) ?? pe?.a_end ?? null;
+        const auto = carryOn && isCarryItem(i.name) && pe?.a_end != null
+          ? (pe.a_end >= CARRY_TARGET.metAt ? `上月底 ${fmtInt(pe.a_end)} 已超過 ${CARRY_TARGET.metAt}` : `上月底 ${fmtInt(pe.a_end)} ＋${CARRY_TARGET.step}`)
+          : null;
+        return {
+          name: i.name, unit: i.unit, pct: i.is_percent, counts: i.counts_for_adjust, auto,
+          target: e?.target ?? null, targetMet: !!e?.target_met,
+          prevTarget: pe?.target ?? null, prevMet: !!pe?.target_met, prevActual,
+        };
+      }),
+      staff: people.filter((p) => p.storeId === st.id && (p.eligible || p.target != null))
+        .sort((a, b) => Number(b.eligible) - Number(a.eligible) || a.code.localeCompare(b.code))
+        .map((p) => {
+          const q = prevPeople.find((x) => x.id === p.id);
+          return {
+            id: p.id, code: p.code, name: p.name, title: p.title, eligible: p.eligible, target: p.target,
+            prevTarget: q?.target ?? null, prevActual: q?.hasPos ? q.crossGp : null, prevAch: q?.achievement ?? null,
+          };
+        }),
+    };
+  };
+  const generated = todayTW().slice(5).replace("-", "/");
+  const targetCard = (st: (typeof stores)[number], id: string) => (
+    <TargetCard id={id} month={month} d={targetData(st)} tierStep={rules.tier_step} tierBonuses={rules.tier_bonuses} kpiStep={rules.kpi_step} generated={generated} />
+  );
   const cur = rows[rows.length - 1].s;
   const staff = people.filter((p) => p.storeId === store.id).sort((a, b) => a.code.localeCompare(b.code));
   const support = people.filter((p) => p.storeId !== store.id && p.byStore.some((b) => b.storeId === store.id));
@@ -115,15 +165,17 @@ export default async function StorePage({ params, searchParams }: { params: Prom
               {items.filter((i) => i.is_active).map((i) => {
                 const e = entries.find((x) => x.item_id === i.id);
                 const f = (v: number | null | undefined) => v == null ? "" : i.is_percent ? `${+(v * 100).toFixed(2)}%` : fmtInt(v);
-                const end = i.auto === "addon_rate" && cur?.addonRate != null ? cur.addonRate : e?.a_end ?? null;
+                const auto = i.auto === "addon_rate" ? addonNow.get(store.id) ?? {} : {};
+                const a10 = auto.a10 ?? e?.a10 ?? null, a20 = auto.a20 ?? e?.a20 ?? null;
+                const end = auto.a_end ?? e?.a_end ?? null;
                 const noTarget = !e?.target_met && e?.target == null;
                 const met = e?.target_met || (e?.target != null && end != null && end >= e.target);
                 return (
                   <tr key={i.id}>
                     <td>{i.name}{i.counts_for_adjust && store.kpi_adjust ? <span className="tag gray" style={{ marginLeft: 6 }}>±5%</span> : null}</td>
                     <td className="r num">{e?.target_met ? "已達標" : f(e?.target)}</td>
-                    <td className="r num">{f(e?.a10)}</td>
-                    <td className="r num">{f(e?.a20)}</td>
+                    <td className="r num">{f(a10)}</td>
+                    <td className="r num">{f(a20)}</td>
                     <td className="r num"><b className={!met && end != null && !noTarget ? "down" : ""}>{f(end)}</b></td>
                     <td>{noTarget ? <span className="faint small">未設目標</span> : end == null && !e?.target_met ? <span className="faint small">未填</span> : met ? <span className="status"><OkIcon size={14} />達標</span> : <span className="status"><CrossIcon size={14} />未達</span>}</td>
                   </tr>
@@ -195,6 +247,22 @@ export default async function StorePage({ params, searchParams }: { params: Prom
           </div>
         )}
       </section>
+
+      <section className="card stack">
+        <div className="row">
+          <h2 style={{ margin: 0 }}>{Number(month.slice(5))} 月目標圖（月初傳給門市）</h2>
+          <span className="muted small">日均毛利目標與檻數、各項 KPI 目標、個人毛利目標，並依上個月結果加上勉勵。目標改完後重新整理這頁就會更新。</span>
+          <span className="spacer" />
+          <DownloadButtons month={month} suffix="目標" zipName="門市月初目標"
+            current={{ id: "target-current", file: `${store.code}-${store.name}` }}
+            all={activeStores.map((s) => ({ id: `target-all-${s.code}`, file: `${s.code}-${s.name}` }))} />
+        </div>
+        <div style={{ overflowX: "auto" }}>{targetCard(store, "target-current")}</div>
+      </section>
+      {/* 一次下載全部用：畫面外預先排好每家的目標圖 */}
+      <div aria-hidden style={{ position: "fixed", left: -20000, top: 0, display: "grid", gap: 20 }}>
+        {activeStores.map((s) => <div key={s.code}>{targetCard(s, `target-all-${s.code}`)}</div>)}
+      </div>
     </>
   );
 }

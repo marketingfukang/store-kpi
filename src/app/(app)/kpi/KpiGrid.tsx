@@ -14,7 +14,7 @@ export type GridStore = {
   id: number; code: string; name: string; kpiAdjust: boolean;
   dailyTarget: number | null; dailyActual: number | null;
   chronicTarget: number | null; chronicActual: number | null;
-  addonRate: number | null; adjust: number | null; pending: number;
+  addonRate: number | null; addonByPoint: Partial<Record<Exclude<Mode, "target">, number>>; adjust: number | null; pending: number;
   entries: Record<number, Entry>;
   autoTarget: Record<number, string>;   // 目標自動算的項目（Google評論、社群人數）→ 說明文字
   history: { month: string; target: number | null; actual: number | null }[];   // 前幾個月日均毛利（填目標時參考）
@@ -242,11 +242,12 @@ export function KpiGrid({ month, mode, items, stores }: { month: string; mode: M
                     );
                   }
                   const targetText = e?.target_met ? "已達標" : e?.target != null ? show(e.target, i.is_percent) : "未設";
-                  if (i.auto === "addon_rate" && mode === "a_end" && s.addonRate != null) {
-                    const bad = e?.target != null && s.addonRate < e.target;
+                  const autoRate = i.auto === "addon_rate" ? s.addonByPoint[mode] : undefined;
+                  if (autoRate != null) {
+                    const bad = e?.target != null && autoRate < e.target;
                     return (
                       <td key={i.id} className="r num">
-                        <span className={bad ? "down" : ""}>{(s.addonRate * 100).toFixed(2)}%</span>
+                        <span className={bad ? "down" : ""}>{(autoRate * 100).toFixed(2)}%</span>
                         <div className="faint" style={{ fontSize: 11.5 }}>自動・目標 {targetText}</div>
                       </td>
                     );

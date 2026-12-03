@@ -43,7 +43,7 @@ export function KpiShareCard({ id, month, mode, items, stores, rules, asOfDay, g
 
   const fmt = (v: number | null | undefined, pct: boolean) => v == null ? "—" : pct ? `${(v * 100).toFixed(1)}%` : fmtInt(v);
   const actualOf = (s: ShareStore, i: KpiItem) =>
-    i.auto === "addon_rate" && mode === "a_end" && s.addonRate != null ? s.addonRate : s.entries[i.id]?.[mode] ?? null;
+    (i.auto === "addon_rate" ? s.addonByPoint[mode] : undefined) ?? s.entries[i.id]?.[mode] ?? null;
   const judge = (s: ShareStore, i: KpiItem): boolean | null => {
     const e = s.entries[i.id], a = actualOf(s, i);
     if (a == null) return null;

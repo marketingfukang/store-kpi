@@ -1,6 +1,6 @@
 import { requireUser } from "@/lib/auth";
 import { sql } from "@/lib/db";
-import { availableMonths, defaultMonth, ensureMonth, getRules, listKpiItems, storeFigures } from "@/lib/data";
+import { addonRateByPoint, availableMonths, defaultMonth, ensureMonth, getRules, listKpiItems, storeFigures } from "@/lib/data";
 import { addMonths, isMonth, monthLabel, monthStart, todayTW } from "@/lib/dates";
 import { CARRY_TARGET, isCarryItem } from "@/lib/rules";
 import { MonthSelect } from "@/components/MonthSelect";
@@ -18,7 +18,7 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
 
   // 填「本月目標」時參考：前 3 個月的日均毛利目標與實際
   const pastMonths = mode === "target" ? [3, 2, 1].map((n) => addMonths(month, -n)) : [];
-  const [months, items, figs, entries, sm, prevRows, rules, pastFigs] = await Promise.all([
+  const [months, items, figs, entries, sm, prevRows, rules, pastFigs, addonPts] = await Promise.all([
     availableMonths(),
     listKpiItems(),
     storeFigures(month),
@@ -32,6 +32,7 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
       where month = ${monthStart(addMonths(month, -1))}`,
     getRules(),
     Promise.all(pastMonths.map((pm) => storeFigures(pm))),
+    addonRateByPoint(month),
   ]);
   const prevEnd = prevRows.filter((p): p is typeof p & { a_end: number } => p.a_end != null);
   const carryIds = new Set(month >= CARRY_TARGET.from ? items.filter((i) => isCarryItem(i.name)).map((i) => i.id) : []);
@@ -43,7 +44,7 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
       id: s.id, code: s.code, name: s.name, kpiAdjust: s.kpi_adjust,
       dailyTarget: row?.daily_target ?? null, dailyActual: s.dailyActual,
       chronicTarget: row?.chronic_target ?? null, chronicActual: row?.chronic_actual ?? null,
-      addonRate: s.addonRate, adjust: s.kpi?.adjust ?? null, pending: s.kpi?.pending.length ?? 0,
+      addonRate: s.addonRate, addonByPoint: addonPts.get(s.id) ?? {}, adjust: s.kpi?.adjust ?? null, pending: s.kpi?.pending.length ?? 0,
       entries: Object.fromEntries(entries.filter((e) => e.store_id === s.id).map((e) => [e.item_id, e])),
       autoTarget: Object.fromEntries(prevEnd.filter((p) => p.store_id === s.id && carryIds.has(p.item_id))
         .map((p) => [p.item_id, p.a_end >= CARRY_TARGET.metAt ? `上月底 ${p.a_end}≥${CARRY_TARGET.metAt}` : `上月底 ${p.a_end}+${CARRY_TARGET.step}`])),

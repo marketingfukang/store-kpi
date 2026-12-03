@@ -137,6 +137,37 @@ export async function latestUploads(month: string) {
   return Object.fromEntries(rows.map((r) => [r.kind, r])) as Partial<Record<"pos_cashier" | "store_traffic" | "addon", UploadInfo>>;
 }
 
+/**
+ * 加購率依匯入的截止日分到三個追蹤點：截止日 1～10 號 → 10 日、11～20 號 → 20 日、21 號以後 → 月底。
+ * 每個追蹤點用該區間最新的一份 2B有加價購的銷售明細 ÷ 同區間最新的來客數（2B營業收入統計，沒有就用 2B個人績效統計的交易次數）。
+ */
+export type AddonPoint = "a10" | "a20" | "a_end";
+export const addonRateByPoint = cache(async (month: string): Promise<Map<number, Partial<Record<AddonPoint, number>>>> => {
+  const ups = await sql<{ id: number; kind: string; as_of: string }[]>`
+    select id, kind, as_of from uploads
+    where month = ${monthStart(month)} and kind in ('addon', 'store_traffic', 'pos_cashier') and as_of is not null
+    order by as_of desc, id desc`;
+  const pointOf = (asOf: string): AddonPoint => { const d = Number(asOf.slice(8, 10)); return d <= 10 ? "a10" : d <= 20 ? "a20" : "a_end"; };
+  const pick = (kind: string, p: AddonPoint) => ups.find((u) => u.kind === kind && pointOf(u.as_of) === p)?.id ?? null;
+  const out = new Map<number, Partial<Record<AddonPoint, number>>>();
+  for (const p of ["a10", "a20", "a_end"] as AddonPoint[]) {
+    const addon = pick("addon", p);
+    if (!addon) continue;
+    const traffic = pick("store_traffic", p), pos = pick("pos_cashier", p);
+    const [inv, cust] = await Promise.all([
+      sql<{ store_id: number; n: number }[]>`select store_id, sum(invoices)::int as n from addon_rows where upload_id = ${addon} group by store_id`,
+      traffic ? sql<{ store_id: number; n: number }[]>`select store_id, sum(customers)::int as n from store_traffic_rows where upload_id = ${traffic} group by store_id`
+        : pos ? sql<{ store_id: number; n: number }[]>`select store_id, sum(transactions)::int as n from pos_cashier_rows where upload_id = ${pos} group by store_id` : [],
+    ]);
+    for (const r of inv) {
+      const c = cust.find((x) => x.store_id === r.store_id)?.n;
+      if (!c) continue;
+      out.set(r.store_id, { ...out.get(r.store_id), [p]: r.n / c });
+    }
+  }
+  return out;
+});
+
 // ---------------------------------------------------------------- 門市數字
 
 export type StoreFig = Store & {

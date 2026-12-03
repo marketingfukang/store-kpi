@@ -7,7 +7,7 @@ import { isMonth, monthStart, todayTW } from "@/lib/dates";
 import { MonthSelect } from "@/components/MonthSelect";
 import { StoreSelect } from "@/components/StoreSelect";
 import { NoStoreCard, ReportCard, type ReportKpi } from "./ReportCard";
-import { DownloadButtons } from "./DownloadButtons";
+import { DownloadButtons } from "@/components/DownloadButtons";
 
 export default async function ReportPage({ searchParams }: { searchParams: Promise<{ month?: string; store?: string }> }) {
   await requireUser();
