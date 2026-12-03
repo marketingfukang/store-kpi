@@ -81,7 +81,7 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
         <div className="actions"><MonthSelect month={month} months={months} /></div>
       </div>
       <KpiGrid month={month} mode={mode} items={activeItems} stores={stores} readOnly={!sc.canEdit} />
-      <section className="card stack">
+      <section className="card stack" style={{ minWidth: 0 }}>
         <div className="row">
           <h2 style={{ margin: 0 }}>KPI 追蹤圖・{POINT_LABEL[point]}</h2>
           <span className="muted small">上面切換「10 日實際／20 日實際／月底實際」，圖就跟著換。修改要先按「儲存」才會出現在圖上。</span>
@@ -89,13 +89,13 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
           <ShareButton target="kpi-share" file={`${fileBase}_主管版.png`} label="下載 KPI 追蹤圖（傳給主管）" />
           <ShareButton target="kpi-share-store" file={`${fileBase}_門市版.png`} label="下載 KPI 追蹤圖（傳給門市）" primary />
         </div>
-        <details>
+        <details style={{ minWidth: 0 }}>
           <summary className="small" style={{ cursor: "pointer", fontWeight: 600 }}>預覽：傳給主管（完整，含毛利目標、達成檻數）</summary>
-          <div style={{ overflowX: "auto", marginTop: 10 }}>{share("kpi-share-preview", "manager")}</div>
+          <div style={{ overflowX: "auto", maxWidth: "100%", marginTop: 10 }}>{share("kpi-share-preview", "manager")}</div>
         </details>
-        <details open>
+        <details open style={{ minWidth: 0 }}>
           <summary className="small" style={{ cursor: "pointer", fontWeight: 600 }}>預覽：傳給門市（不顯示毛利目標、達成檻數）</summary>
-          <div style={{ overflowX: "auto", marginTop: 10 }}>{share("kpi-share-store-preview", "store")}</div>
+          <div style={{ overflowX: "auto", maxWidth: "100%", marginTop: 10 }}>{share("kpi-share-store-preview", "store")}</div>
         </details>
       </section>
       {/* 下載用：畫面外預先排好兩個版本（預覽收合時也能下載） */}
