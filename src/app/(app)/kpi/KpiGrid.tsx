@@ -17,6 +17,8 @@ export type GridStore = {
   addonRate: number | null; adjust: number | null; pending: number;
   entries: Record<number, Entry>;
   autoTarget: Record<number, string>;   // 目標自動算的項目（Google評論、社群人數）→ 說明文字
+  history: { month: string; target: number | null; actual: number | null }[];   // 前幾個月日均毛利（填目標時參考）
+  prevItems: Record<number, { target: number | null; met: boolean; actual: number | null }>;   // 上個月各 KPI
 };
 
 const MODES: { mode: Mode; label: string }[] = [
@@ -80,6 +82,22 @@ function Input({ dirty, h, s, keyName, original, pct, placeholder, width = 76 }:
         h.onPaste(s.id, keyName, raw);
       }}
     />
+  );
+}
+
+/** 填日均毛利目標時參考：前幾個月「目標 → 實際」，實際有達標綠字、沒達標紅字 */
+function History({ rows }: { rows: GridStore["history"] }) {
+  const shown = rows.filter((r) => r.target != null || r.actual != null);
+  if (!shown.length) return null;
+  return (
+    <div style={{ fontSize: 11, lineHeight: 1.35, marginTop: 3, whiteSpace: "nowrap" }} title="前幾個月：日均毛利目標 → 實際">
+      {shown.map((r) => (
+        <div key={r.month} className="faint">
+          {Number(r.month.slice(5))}月 {fmtInt(r.target)} →{" "}
+          <span className={r.actual == null || r.target == null ? "" : r.actual >= r.target ? "up" : "down"}>{fmtInt(r.actual)}</span>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -167,7 +185,7 @@ export function KpiGrid({ month, mode, items, stores }: { month: string; mode: M
         {msg && <span className={msg.ok ? "up small" : "down small"}>{msg.text}</span>}
         <button className="btn primary" disabled={!n || busy} onClick={save}>{busy ? "儲存中…" : n ? `儲存 ${n} 格修改` : "儲存"}</button>
       </div>
-      {mode === "target" && <div className="muted small">目標可以填數字，或填「已達標」。Google評論、社群人數的目標自動算：上個月底實際 +100，上個月底已達 500 的直接算「已達標」。加購率填 4 或 4% 都可以。下個月會自動沿用這個月的目標。</div>}
+      {mode === "target" && <div className="muted small">目標可以填數字，或填「已達標」。Google評論、社群人數的目標自動算：上個月底實際 +100，上個月底已達 500 的直接算「已達標」。加購率填 4 或 4% 都可以。下個月會自動沿用這個月的目標。每格下方的小字是前幾個月「目標 → 實際」，給你參考（綠字＝有達標、紅字＝沒達標）。</div>}
       {mode !== "target" && <div className="legend small"><span><BadIcon size={14} />紅底＝有數字且未達目標</span><span><OkIcon size={14} />已達目標</span><span>加購率由匯入的 2B有加價購的銷售明細 自動計算</span></div>}
       <div className="muted small">💡 按 Enter 跳到下一間店的同一欄（Shift+Enter 回上一間）。從 Excel 複製一整欄，點第一間店的格子按 Ctrl+V，會依上面門市的順序往下填；複製多欄也會往右填。貼上後確認沒錯再按「儲存」。</div>
 
@@ -193,7 +211,10 @@ export function KpiGrid({ month, mode, items, stores }: { month: string; mode: M
                 <td className="store-cell" style={{ position: "sticky", left: 0, background: "#fff", zIndex: 1 }}><span>{s.code}</span><b>{s.name}</b></td>
                 <td className="r">
                   {mode === "target"
-                    ? <Input dirty={dirty} h={h} s={s} keyName="store:daily_target" original={s.dailyTarget == null ? "" : String(s.dailyTarget)} width={90} />
+                    ? <>
+                        <Input dirty={dirty} h={h} s={s} keyName="store:daily_target" original={s.dailyTarget == null ? "" : String(s.dailyTarget)} width={90} />
+                        <History rows={s.history} />
+                      </>
                     : <span className="num">{fmtInt(s.dailyActual)}<div className="faint" style={{ fontSize: 11.5 }}>目標 {fmtInt(s.dailyTarget)}</div></span>}
                 </td>
                 {items.map((i) => {
@@ -208,7 +229,17 @@ export function KpiGrid({ month, mode, items, stores }: { month: string; mode: M
                         <div className="faint" style={{ fontSize: 11.5 }}>自動・{why}</div>
                       </td>
                     );
-                    return <td key={i.id} className="r"><Input dirty={dirty} h={h} s={s} keyName={key} original={orig} pct={i.is_percent} /></td>;
+                    const pv = s.prevItems[i.id];
+                    return (
+                      <td key={i.id} className="r">
+                        <Input dirty={dirty} h={h} s={s} keyName={key} original={orig} pct={i.is_percent} />
+                        {pv && (pv.met || pv.target != null || pv.actual != null) && (
+                          <div className="faint" style={{ fontSize: 11, whiteSpace: "nowrap" }} title="上個月：目標 → 月底實際">
+                            上月 {pv.met ? "已達標" : show(pv.target, i.is_percent) || "—"} → <span className={pv.actual == null ? "" : pv.met || (pv.target != null && pv.actual >= pv.target) ? "up" : "down"}>{show(pv.actual, i.is_percent) || "—"}</span>
+                          </div>
+                        )}
+                      </td>
+                    );
                   }
                   const targetText = e?.target_met ? "已達標" : e?.target != null ? show(e.target, i.is_percent) : "未設";
                   if (i.auto === "addon_rate" && mode === "a_end" && s.addonRate != null) {

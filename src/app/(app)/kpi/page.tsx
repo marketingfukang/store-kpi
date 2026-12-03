@@ -16,7 +16,9 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
   await ensureMonth(month);
   const m = monthStart(month);
 
-  const [months, items, figs, entries, sm, prevEnd, rules] = await Promise.all([
+  // 填「本月目標」時參考：前 3 個月的日均毛利目標與實際
+  const pastMonths = mode === "target" ? [3, 2, 1].map((n) => addMonths(month, -n)) : [];
+  const [months, items, figs, entries, sm, prevRows, rules, pastFigs] = await Promise.all([
     availableMonths(),
     listKpiItems(),
     storeFigures(month),
@@ -24,12 +26,14 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
       select store_id, item_id, target, target_met, a10, a20, a_end, note from kpi_entries where month = ${m}`,
     sql<{ store_id: number; daily_target: number | null; chronic_target: number | null; chronic_actual: number | null }[]>`
       select store_id, daily_target, chronic_target, chronic_actual from store_months where month = ${m}`,
-    // 上個月底實際（Google評論、社群人數的目標由它自動算）
-    sql<{ store_id: number; item_id: number; a_end: number }[]>`
-      select store_id, item_id, a_end from kpi_entries
-      where month = ${monthStart(addMonths(month, -1))} and a_end is not null`,
+    // 上個月的目標與月底實際（Google評論、社群人數的目標由它自動算；填目標時也當參考）
+    sql<{ store_id: number; item_id: number; target: number | null; target_met: boolean; a_end: number | null }[]>`
+      select store_id, item_id, target, target_met, a_end from kpi_entries
+      where month = ${monthStart(addMonths(month, -1))}`,
     getRules(),
+    Promise.all(pastMonths.map((pm) => storeFigures(pm))),
   ]);
+  const prevEnd = prevRows.filter((p): p is typeof p & { a_end: number } => p.a_end != null);
   const carryIds = new Set(month >= CARRY_TARGET.from ? items.filter((i) => isCarryItem(i.name)).map((i) => i.id) : []);
 
   const activeItems = items.filter((i) => i.is_active);
@@ -43,6 +47,11 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
       entries: Object.fromEntries(entries.filter((e) => e.store_id === s.id).map((e) => [e.item_id, e])),
       autoTarget: Object.fromEntries(prevEnd.filter((p) => p.store_id === s.id && carryIds.has(p.item_id))
         .map((p) => [p.item_id, p.a_end >= CARRY_TARGET.metAt ? `上月底 ${p.a_end}≥${CARRY_TARGET.metAt}` : `上月底 ${p.a_end}+${CARRY_TARGET.step}`])),
+      history: pastFigs.map((pf, n) => {
+        const f = pf.stores.find((x) => x.id === s.id);
+        return { month: pastMonths[n], target: f?.dailyTarget ?? null, actual: f?.dailyActual ?? null };
+      }),
+      prevItems: Object.fromEntries(prevRows.filter((p) => p.store_id === s.id).map((p) => [p.item_id, { target: p.target, met: p.target_met, actual: p.a_end }])),
     };
   });
 
