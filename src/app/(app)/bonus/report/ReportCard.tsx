@@ -182,3 +182,75 @@ export function ReportCard({ id, month, store, staff, kpis, items, rules, payDat
     </div>
   );
 }
+
+/** 第 13 張：沒有本店的人（督導、支援、離職），不領團體獎金，只列其他獎金 */
+export function NoStoreCard({ id, month, staff, items, payDate, draft, generated }: {
+  id: string; month: string; staff: PersonFig[];
+  items: { id: number; label: string }[]; payDate: string; draft: string[]; generated: string;
+}) {
+  const m = Number(month.slice(5));
+  const total = staff.reduce((a, p) => a + p.total, 0);
+  const th: React.CSSProperties = { fontWeight: 500, fontSize: 12.5, color: "#fff", background: C.ink, padding: "9px 8px", textAlign: "right", whiteSpace: "nowrap" };
+  const td: React.CSSProperties = { padding: "9px 8px", borderBottom: `1px solid ${C.grid}`, textAlign: "right", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" };
+  const role = (p: PersonFig) => p.leftOn ? `${Number(p.leftOn.slice(5, 7))}/${Number(p.leftOn.slice(8, 10))} 離職` : p.title ?? "—";
+
+  return (
+    <div id={id} style={{ width: 1180, background: "#fff", borderRadius: 16, overflow: "hidden", border: `1px solid ${C.line}`, fontFamily: FONT, color: C.ink, fontSize: 15, lineHeight: 1.5 }}>
+      <div style={{ background: C.primary, color: "#fff", padding: "16px 24px", display: "flex", alignItems: "center", gap: 14 }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/mascot.webp" alt="" width={54} height={54} style={{ borderRadius: "50%", background: "#F4F1EA", padding: 3 }} />
+        <div>
+          <div style={{ fontSize: 13, opacity: 0.85 }}>富康活力藥局・可能是督導、支援人員、離職人員</div>
+          <div style={{ fontSize: 24, fontWeight: 700, lineHeight: 1.25, whiteSpace: "nowrap" }}>
+            沒有本店，不領團體獎金
+            <span style={{ fontWeight: 500, fontSize: 17, opacity: 0.9, marginLeft: 8 }}>{month.slice(0, 4)} 年 {m} 月業績獎金</span>
+            {draft.length > 0 && (
+              <span style={{ marginLeft: 10, fontSize: 12.5, background: C.warnWash, color: C.ink, padding: "2px 10px", borderRadius: 10, verticalAlign: 3 }}>⚠ 草稿：{draft.join("、")}尚未加入</span>
+            )}
+          </div>
+        </div>
+        <div style={{ marginLeft: "auto", textAlign: "right", fontSize: 13.5, whiteSpace: "nowrap", flex: "none" }}>
+          共 {staff.length} 人<br />
+          <b style={{ display: "inline-block", marginTop: 4, fontSize: 14, background: "rgba(255,255,255,.16)", padding: "2px 10px", borderRadius: 10 }}>{payDate} 發放</b>
+        </div>
+      </div>
+
+      <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
+        <thead><tr>
+          <th style={{ ...th, textAlign: "left", paddingLeft: 24 }}>員編</th>
+          <th style={{ ...th, textAlign: "left" }}>姓名</th>
+          <th style={{ ...th, textAlign: "left" }}>身分</th>
+          <th style={th}>跨店總毛利</th>
+          {items.map((it) => <th key={it.id} style={{ ...th, background: "#4A5A62" }}>{it.label}</th>)}
+          <th style={{ ...th, paddingRight: 24 }}>獎金總額</th>
+        </tr></thead>
+        <tbody>
+          {staff.map((p, i) => (
+            <tr key={p.id} style={{ background: i % 2 ? "#FBFAF7" : "#fff" }}>
+              <td style={{ ...td, textAlign: "left", paddingLeft: 24 }}>{p.code}</td>
+              <td style={{ ...td, textAlign: "left" }}><b>{p.name}</b></td>
+              <td style={{ ...td, textAlign: "left", color: p.leftOn ? C.bad : undefined }}>{role(p)}</td>
+              <td style={td}>{p.hasPos ? fmtInt(p.crossGp) : "—"}</td>
+              {items.map((it) => <td key={it.id} style={{ ...td, color: p.extras[it.id] ? undefined : "#A39C90" }}>{p.extras[it.id] ? fmtInt(p.extras[it.id]) : draft.includes(it.label) ? "—" : "0"}</td>)}
+              <td style={{ ...td, paddingRight: 24, fontWeight: 700 }}>{fmtInt(p.total)}</td>
+            </tr>
+          ))}
+          {staff.length === 0 && <tr><td colSpan={5 + items.length} style={{ ...td, textAlign: "center", color: C.ink2 }}>本月沒有這類人員</td></tr>}
+        </tbody>
+        <tfoot><tr>
+          <td colSpan={4} style={{ ...td, textAlign: "left", paddingLeft: 24, fontWeight: 700, borderTop: `1.5px solid ${C.ink}`, borderBottom: "none" }}>合計（{staff.length} 人）</td>
+          {items.map((it) => {
+            const s = staff.reduce((a, p) => a + (p.extras[it.id] ?? 0), 0);
+            return <td key={it.id} style={{ ...td, fontWeight: 700, borderTop: `1.5px solid ${C.ink}`, borderBottom: "none" }}>{draft.includes(it.label) && !s ? "待提供" : fmtInt(s)}</td>;
+          })}
+          <td style={{ ...td, fontWeight: 700, fontSize: 18, paddingRight: 24, borderTop: `1.5px solid ${C.ink}`, borderBottom: "none" }}>{fmtInt(total)}</td>
+        </tr></tfoot>
+      </table>
+
+      <div style={{ display: "flex", justifyContent: "space-between", gap: 16, padding: "10px 24px 14px", fontSize: 12, color: C.ink2, background: C.soft }}>
+        <span>沒有本店的人不領團體獎金；美妝、單品、團購等其他獎金照發。跨店總毛利包含支援各門市。</span>
+        <span style={{ whiteSpace: "nowrap" }}>產生於 {generated}</span>
+      </div>
+    </div>
+  );
+}

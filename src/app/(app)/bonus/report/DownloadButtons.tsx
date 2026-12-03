@@ -50,8 +50,8 @@ export function DownloadButtons({ month, current, all }: { month: string; curren
   return (
     <div className="row">
       {busy && <span className="saving busy"><i />{busy}</span>}
-      <button className="btn" onClick={zip} disabled={!!busy}>一次下載 {all.length} 家（ZIP）</button>
-      <button className="btn primary" onClick={one} disabled={!!busy}>⤓ 下載這家的圖片</button>
+      <button className="btn" onClick={zip} disabled={!!busy}>一次下載 {all.length} 張（ZIP）</button>
+      <button className="btn primary" onClick={one} disabled={!!busy}>⤓ 下載這張圖片</button>
     </div>
   );
 }

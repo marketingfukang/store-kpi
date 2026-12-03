@@ -70,8 +70,8 @@ export function BonusTable({ month, stores, people, items }: { month: string; st
                   <tr className="group clickable" onClick={() => toggle(g.key)}>
                     <td>
                       <span className="chev">{isOpen ? "▾" : "▸"}</span>
-                      {g.s ? <span className="store-cell"><span>{g.s.code}</span><b>{g.s.name}</b></span> : <b>督導及支援人員</b>}
-                      <span className="muted small">・{g.s ? `計獎 ${g.people.filter((p) => p.eligible).length} 人` : "沒有本店，不領團體獎金"}</span>
+                      {g.s ? <span className="store-cell"><span>{g.s.code}</span><b>{g.s.name}</b></span> : <b>沒有本店，不領團體獎金</b>}
+                      <span className="muted small">・{g.s ? `計獎 ${g.people.filter((p) => p.eligible).length} 人` : "可能是督導、支援人員、離職人員"}</span>
                     </td>
                     <td>{g.s ? <TierTag tier={g.s.tier} bonus={g.s.tierBonus ?? undefined} /> : null}</td>
                     <td className="r num">{g.s ? <KpiAdj value={g.s.adjust} applies={g.s.kpiAdjust} /> : null}</td>

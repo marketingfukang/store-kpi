@@ -6,7 +6,7 @@ import { bonusContext } from "@/lib/bonus";
 import { isMonth, monthStart, todayTW } from "@/lib/dates";
 import { MonthSelect } from "@/components/MonthSelect";
 import { StoreSelect } from "@/components/StoreSelect";
-import { ReportCard, type ReportKpi } from "./ReportCard";
+import { NoStoreCard, ReportCard, type ReportKpi } from "./ReportCard";
 import { DownloadButtons } from "./DownloadButtons";
 
 export default async function ReportPage({ searchParams }: { searchParams: Promise<{ month?: string; store?: string }> }) {
@@ -20,7 +20,11 @@ export default async function ReportPage({ searchParams }: { searchParams: Promi
       select store_id, item_id, target, target_met, a_end from kpi_entries where month = ${monthStart(month)}`,
   ]);
   const stores = ctx.figs.stores.filter((s) => s.is_active);
-  const store = stores.find((s) => s.code === sp.store) ?? stores[0];
+  // 第 13 張：沒有本店的人（督導、支援、離職）
+  const NONE = { code: "none", name: "沒有本店，不領團體獎金", file: "沒有本店_不領團體獎金" };
+  const noStore = sp.store === NONE.code;
+  const store = noStore ? undefined : stores.find((s) => s.code === sp.store) ?? stores[0];
+  const noStoreStaff = ctx.people.filter((p) => p.storeId == null).sort((a, b) => a.code.localeCompare(b.code));
   const generated = todayTW().slice(5).replace("-", "/");
 
   const cardFor = (s: (typeof stores)[number], id: string) => {
@@ -34,6 +38,13 @@ export default async function ReportPage({ searchParams }: { searchParams: Promi
         rules={ctx.rules} payDate={ctx.payDate} draft={ctx.draftReasons} generated={generated} />
     );
   };
+
+  const noStoreCard = (id: string) => (
+    <NoStoreCard id={id} month={month} staff={noStoreStaff} items={ctx.items.map((i) => ({ id: i.id, label: i.label }))}
+      payDate={ctx.payDate} draft={ctx.draftReasons} generated={generated} />
+  );
+  const options = [...stores.map((s) => ({ code: s.code, name: s.name })), { code: NONE.code, name: NONE.name }];
+  const all = [...stores.map((s) => ({ id: `report-all-${s.code}`, file: `${s.code}-${s.name}` })), { id: "report-all-none", file: NONE.file }];
 
   return (
     <>
@@ -49,16 +60,17 @@ export default async function ReportPage({ searchParams }: { searchParams: Promi
       </div>
       <div className="row">
         <MonthSelect month={month} months={months} suffix="業績獎金" />
-        <StoreSelect code={store?.code ?? ""} stores={stores.map((s) => ({ code: s.code, name: s.name }))} param="store" />
+        <StoreSelect code={noStore ? NONE.code : store?.code ?? ""} stores={options} param="store" />
         <span className="spacer" />
-        {store && <DownloadButtons month={month} current={{ id: "report-current", file: `${store.code}-${store.name}` }} all={stores.map((s) => ({ id: `report-all-${s.code}`, file: `${s.code}-${s.name}` }))} />}
+        {(store || noStore) && <DownloadButtons month={month} current={{ id: "report-current", file: store ? `${store.code}-${store.name}` : NONE.file }} all={all} />}
       </div>
       <div style={{ overflowX: "auto" }}>
-        {store ? cardFor(store, "report-current") : <div className="card empty">還沒有門市</div>}
+        {noStore ? noStoreCard("report-current") : store ? cardFor(store, "report-current") : <div className="card empty">還沒有門市</div>}
       </div>
       {/* 一次下載全部用：畫面外預先排好每家的報表 */}
       <div aria-hidden style={{ position: "fixed", left: -20000, top: 0, display: "grid", gap: 20 }}>
         {stores.map((s) => <div key={s.code}>{cardFor(s, `report-all-${s.code}`)}</div>)}
+        <div>{noStoreCard("report-all-none")}</div>
       </div>
     </>
   );

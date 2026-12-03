@@ -38,7 +38,7 @@ export function RosterClient({ month, stores, people, gone, alerts, supportCheck
 
   const groups = useMemo(() => {
     const g = stores.map((s) => ({ key: s.code, title: s.name, code: s.code as string | null, people: people.filter((p) => p.storeId === s.id) }));
-    g.push({ key: "none", title: "督導及支援人員", code: null, people: people.filter((p) => p.storeId == null) });
+    g.push({ key: "none", title: "沒有本店，不領團體獎金", code: null, people: people.filter((p) => p.storeId == null) });
     return g.map((x) => ({ ...x, people: x.people.sort((a, b) => Number(b.eligible) - Number(a.eligible) || a.code.localeCompare(b.code)) }));
   }, [stores, people]);
 
@@ -102,7 +102,7 @@ export function RosterClient({ month, stores, people, gone, alerts, supportCheck
                       </td>
                       <td className="r num muted small">{g.code ? <>目標合計 <b style={{ color: "var(--ink)" }}>{fmtInt(tgt)}</b></> : ""}</td>
                       <td colSpan={4} className="muted small">
-                        {g.people.length} 人{g.code ? `・計獎 ${el.length} 人${hasPos ? `・個人達標 ${hit}／${el.length}` : ""}` : "・沒有本店，不領團體獎金"}
+                        {g.people.length} 人{g.code ? `・計獎 ${el.length} 人${hasPos ? `・個人達標 ${hit}／${el.length}` : ""}` : "・可能是督導、支援人員、離職人員"}
                       </td>
                     </tr>
                     {isOpen && list.map((p) => <PersonRow key={p.id} p={p} stores={stores} save={save} run={run} month={month} />)}
@@ -114,7 +114,7 @@ export function RosterClient({ month, stores, people, gone, alerts, supportCheck
         </div>
         {gone.length > 0 && (
           <div className="muted small" style={{ marginTop: 10 }}>
-            已離職、不在 {Number(month.slice(5))} 月名冊，但本月還有獎金或 POS 業績（會列在獎金頁的督導及支援人員）：
+            已離職、不在 {Number(month.slice(5))} 月名冊，但本月還有獎金或 POS 業績（會列在獎金頁的「沒有本店，不領團體獎金」）：
             {gone.map((p) => `${p.name}（${p.code}，${shortDate(p.leftOn!)} 離職）`).join("、")}
           </div>
         )}
