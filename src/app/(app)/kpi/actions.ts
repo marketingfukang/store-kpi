@@ -3,7 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { assertUser } from "@/lib/auth";
 import { sql } from "@/lib/db";
-import { isMonth, monthStart } from "@/lib/dates";
+import { addMonths, isMonth, monthStart } from "@/lib/dates";
+import { syncCarryTargets } from "@/lib/data";
 import { num } from "@/lib/parsers";
 
 export type KpiCell = { storeId: number; key: string; value: string };
@@ -61,6 +62,8 @@ export async function saveKpiCells(month: string, cells: KpiCell[]): Promise<{ o
         }
       }
     });
+    // 月底實際改了 → 下個月的 Google評論、社群人數目標跟著重算（下個月還沒開就不動）
+    if (cells.some((c) => c.key.endsWith(":a_end"))) await syncCarryTargets(addMonths(month, 1));
     revalidatePath("/", "layout");
     if (errors.length) return { ok: false, error: `部分沒有儲存：${errors.slice(0, 5).join("、")}`, saved: cells.length - errors.length };
     return { ok: true, saved: cells.length };

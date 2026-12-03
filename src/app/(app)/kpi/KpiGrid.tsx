@@ -16,6 +16,7 @@ export type GridStore = {
   chronicTarget: number | null; chronicActual: number | null;
   addonRate: number | null; adjust: number | null; pending: number;
   entries: Record<number, Entry>;
+  autoTarget: Record<number, string>;   // 目標自動算的項目（Google評論、社群人數）→ 說明文字
 };
 
 const MODES: { mode: Mode; label: string }[] = [
@@ -166,7 +167,7 @@ export function KpiGrid({ month, mode, items, stores }: { month: string; mode: M
         {msg && <span className={msg.ok ? "up small" : "down small"}>{msg.text}</span>}
         <button className="btn primary" disabled={!n || busy} onClick={save}>{busy ? "儲存中…" : n ? `儲存 ${n} 格修改` : "儲存"}</button>
       </div>
-      {mode === "target" && <div className="muted small">目標可以填數字，或填「已達標」（例如 Google 評論已超過累計目標）。加購率填 4 或 4% 都可以。下個月會自動沿用這個月的目標。</div>}
+      {mode === "target" && <div className="muted small">目標可以填數字，或填「已達標」。Google評論、社群人數的目標自動算：上個月底實際 +100，上個月底已達 500 的直接算「已達標」。加購率填 4 或 4% 都可以。下個月會自動沿用這個月的目標。</div>}
       {mode !== "target" && <div className="legend small"><span><BadIcon size={14} />紅底＝有數字且未達目標</span><span><OkIcon size={14} />已達目標</span><span>加購率由匯入的 2B有加價購的銷售明細 自動計算</span></div>}
       <div className="muted small">💡 按 Enter 跳到下一間店的同一欄（Shift+Enter 回上一間）。從 Excel 複製一整欄，點第一間店的格子按 Ctrl+V，會依上面門市的順序往下填；複製多欄也會往右填。貼上後確認沒錯再按「儲存」。</div>
 
@@ -200,6 +201,13 @@ export function KpiGrid({ month, mode, items, stores }: { month: string; mode: M
                   const key = `item:${i.id}:${field}`;
                   if (mode === "target") {
                     const orig = e?.target_met ? "已達標" : show(e?.target, i.is_percent);
+                    const why = s.autoTarget[i.id];
+                    if (why) return (
+                      <td key={i.id} className="r num">
+                        <b>{orig || "—"}</b>
+                        <div className="faint" style={{ fontSize: 11.5 }}>自動・{why}</div>
+                      </td>
+                    );
                     return <td key={i.id} className="r"><Input dirty={dirty} h={h} s={s} keyName={key} original={orig} pct={i.is_percent} /></td>;
                   }
                   const targetText = e?.target_met ? "已達標" : e?.target != null ? show(e.target, i.is_percent) : "未設";

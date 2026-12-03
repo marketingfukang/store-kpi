@@ -128,3 +128,11 @@ export function payDate(month: string, rules: Rules) {
   const nm = m === 12 ? 1 : m + 1;
   return `${nm}/${rules.payday}`;
 }
+
+/**
+ * Google評論、社群人數：下個月的目標＝上個月底實際 +100；
+ * 上個月底已經 ≥500 的，下個月直接算「已達標」。
+ */
+// from：從哪個月份開始套用（之前的月份目標維持當時手填的，不回頭改）
+export const CARRY_TARGET = { pattern: "(Google評論|社群)", step: 100, metAt: 500, from: "2026-12" };
+export const isCarryItem = (name: string) => new RegExp(CARRY_TARGET.pattern).test(name);

@@ -1,7 +1,8 @@
 import { requireUser } from "@/lib/auth";
 import { sql } from "@/lib/db";
-import { availableMonths, defaultMonth, ensureMonth, listKpiItems, storeFigures } from "@/lib/data";
-import { isMonth, monthLabel, monthStart, todayTW } from "@/lib/dates";
+import { availableMonths, defaultMonth, ensureMonth, getRules, listKpiItems, storeFigures } from "@/lib/data";
+import { addMonths, isMonth, monthLabel, monthStart, todayTW } from "@/lib/dates";
+import { CARRY_TARGET, isCarryItem } from "@/lib/rules";
 import { MonthSelect } from "@/components/MonthSelect";
 import { KpiGrid, type GridStore, type Mode } from "./KpiGrid";
 import { KpiShareCard, POINT_LABEL, type ShareStore } from "./KpiShareCard";
@@ -15,7 +16,7 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
   await ensureMonth(month);
   const m = monthStart(month);
 
-  const [months, items, figs, entries, sm] = await Promise.all([
+  const [months, items, figs, entries, sm, prevEnd, rules] = await Promise.all([
     availableMonths(),
     listKpiItems(),
     storeFigures(month),
@@ -23,7 +24,13 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
       select store_id, item_id, target, target_met, a10, a20, a_end, note from kpi_entries where month = ${m}`,
     sql<{ store_id: number; daily_target: number | null; chronic_target: number | null; chronic_actual: number | null }[]>`
       select store_id, daily_target, chronic_target, chronic_actual from store_months where month = ${m}`,
+    // 上個月底實際（Google評論、社群人數的目標由它自動算）
+    sql<{ store_id: number; item_id: number; a_end: number }[]>`
+      select store_id, item_id, a_end from kpi_entries
+      where month = ${monthStart(addMonths(month, -1))} and a_end is not null`,
+    getRules(),
   ]);
+  const carryIds = new Set(month >= CARRY_TARGET.from ? items.filter((i) => isCarryItem(i.name)).map((i) => i.id) : []);
 
   const activeItems = items.filter((i) => i.is_active);
   const stores: GridStore[] = figs.stores.filter((s) => s.is_active).map((s) => {
@@ -34,6 +41,8 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
       chronicTarget: row?.chronic_target ?? null, chronicActual: row?.chronic_actual ?? null,
       addonRate: s.addonRate, adjust: s.kpi?.adjust ?? null, pending: s.kpi?.pending.length ?? 0,
       entries: Object.fromEntries(entries.filter((e) => e.store_id === s.id).map((e) => [e.item_id, e])),
+      autoTarget: Object.fromEntries(prevEnd.filter((p) => p.store_id === s.id && carryIds.has(p.item_id))
+        .map((p) => [p.item_id, p.a_end >= CARRY_TARGET.metAt ? `上月底 ${p.a_end}≥${CARRY_TARGET.metAt}` : `上月底 ${p.a_end}+${CARRY_TARGET.step}`])),
     };
   });
 
@@ -45,7 +54,7 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
   });
   const asOfDay = figs.asOf ? Number(figs.asOf.slice(8, 10)) : null;
   const share = (id: string) => (
-    <KpiShareCard id={id} month={month} mode={point} items={activeItems} stores={shareStores}
+    <KpiShareCard id={id} month={month} mode={point} items={activeItems} stores={shareStores} rules={rules}
       asOfDay={asOfDay} generated={todayTW().slice(5).replace("-", "/")} />
   );
 

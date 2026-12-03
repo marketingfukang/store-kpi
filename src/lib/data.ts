@@ -1,10 +1,10 @@
 import "server-only";
 import { cache } from "react";
-import { sql } from "./db";
+import { sql, type Tx } from "./db";
 import { addMonths, currentMonth, daysInMonth, monthStart } from "./dates";
 import { ratio } from "./format";
 import {
-  DEFAULT_RULES, bonusItemActive, bonusLabel, kpiAdjust, personBonus, teamBase, tierOf,
+  CARRY_TARGET, DEFAULT_RULES, bonusItemActive, bonusLabel, kpiAdjust, personBonus, teamBase, tierOf,
   type KpiAdjust, type Rules, type TierResult,
 } from "./rules";
 
@@ -89,6 +89,7 @@ export async function ensureMonth(month: string) {
         where e.month = (select max(month) from kpi_entries where month < ${m})
         on conflict do nothing`;
     }
+    await syncCarryTargets(month, tx);
     const [e] = await tx<{ n: number }[]>`select count(*)::int as n from employee_months where month = ${m}`;
     if (e.n === 0) {
       await tx`
@@ -100,6 +101,27 @@ export async function ensureMonth(month: string) {
         on conflict do nothing`;
     }
   });
+}
+
+/**
+ * Google評論、社群人數的目標依上個月底實際自動算（規則見 CARRY_TARGET）。
+ * 只改已經存在的那個月份資料，上個月底還沒填的店不動。
+ */
+export async function syncCarryTargets(month: string, tx: Tx | typeof sql = sql) {
+  const { pattern, step, metAt, from } = CARRY_TARGET;
+  if (month < from) return;
+  const m = monthStart(month), prev = monthStart(addMonths(month, -1));
+  await tx`
+    update kpi_entries e set
+      target = case when p.a_end >= ${metAt} then null else p.a_end + ${step} end,
+      target_met = p.a_end >= ${metAt},
+      updated_at = now()
+    from kpi_entries p join kpi_items i on i.id = p.item_id
+    where e.month = ${m} and p.month = ${prev}
+      and p.store_id = e.store_id and p.item_id = e.item_id
+      and p.a_end is not null and i.name ~ ${pattern}
+      and (e.target_met is distinct from (p.a_end >= ${metAt})
+        or (p.a_end < ${metAt} and e.target is distinct from p.a_end + ${step}))`;
 }
 
 // ---------------------------------------------------------------- 上傳
