@@ -17,7 +17,7 @@ export function StoreSelect({ code, stores, param }: { code: string; stores: { c
     <div className="row" style={{ gap: 4 }}>
       <button className="btn sm" disabled={idx <= 0} onClick={() => go(stores[idx - 1].code)} aria-label="上一家">◀</button>
       <select className="select" value={code} onChange={(e) => go(e.target.value)} aria-label="選擇門市">
-        {stores.map((s) => <option key={s.code} value={s.code}>{s.code} {s.name}</option>)}
+        {stores.map((s) => <option key={s.code} value={s.code}>{/^\d/.test(s.code) ? `${s.code} ${s.name}` : s.name}</option>)}
       </select>
       <button className="btn sm" disabled={idx < 0 || idx >= stores.length - 1} onClick={() => go(stores[idx + 1].code)} aria-label="下一家">▶</button>
     </div>
