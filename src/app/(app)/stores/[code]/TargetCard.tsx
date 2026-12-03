@@ -9,8 +9,7 @@ export type TargetKpi = {
   prevTarget: number | null; prevMet: boolean; prevActual: number | null;
 };
 export type TargetPerson = {
-  id: number; code: string; name: string; title: string | null; eligible: boolean; target: number | null;
-  prevTarget: number | null; prevActual: number | null; prevAch: number | null;
+  id: number; code: string; name: string; title: string | null; eligible: boolean; level: number; target: number | null;
 };
 export type TargetCardData = {
   code: string; name: string; kpiAdjust: boolean;
@@ -24,6 +23,8 @@ const C = {
   good: "#3F7452", bad: "#A24A3F", goodWash: "#E6F0E8", badWash: "#F6E5E1", accentWash: "#F3E6DF",
 };
 const FONT = '"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC","Noto Sans TC","WenQuanYi Zen Hei",system-ui,sans-serif';
+
+const LEVELS = ["零階", "一階", "二階", "三階"];
 
 function Cheer({ ok, text }: { ok: boolean | null; text?: string }) {
   if (ok == null) return <span style={{ color: C.ink2, fontSize: 12.5 }}>{text ?? "—"}</span>;
@@ -146,34 +147,53 @@ export function TargetCard({ id, month, d, tierStep, tierBonuses, kpiStep, gener
       {/* 個人毛利目標 */}
       <div style={{ padding: "0 24px 16px" }}>
         <div style={h2}>{m} 月個人毛利目標</div>
-        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14.5 }}>
           <thead><tr>
-            <th style={{ ...th, textAlign: "left" }}>員編</th><th style={{ ...th, textAlign: "left" }}>姓名</th><th style={{ ...th, textAlign: "left" }}>職稱</th>
-            <th style={{ ...th, background: C.primary }}>{m} 月個人毛利目標</th>
-            <th style={{ ...th, textAlign: "center" }}>勉勵</th>
+            {["員編", "姓名", "職稱", "考核"].map((t) => <th key={t} style={{ ...th, textAlign: "center" }}>{t}</th>)}
+            <th style={{ ...th, textAlign: "center", background: C.primary }}>{m} 月個人毛利目標</th>
+            <th style={{ ...th, textAlign: "center" }}>每日平均要做</th>
+            <th style={{ ...th, textAlign: "center" }}>{m}/10 前要達到</th>
+            <th style={{ ...th, textAlign: "center" }}>{m}/20 前要達到</th>
           </tr></thead>
           <tbody>
             {d.staff.map((s, i) => {
-              const ok = s.prevAch == null ? null : s.prevAch >= 1;
+              const c: React.CSSProperties = { ...td, textAlign: "center" };
+              const at = (day: number) => s.target ? fmtInt(Math.round(s.target * day / d.days)) : "—";
               return (
                 <tr key={s.id} style={{ background: i % 2 ? "#FBFAF7" : "#fff" }}>
-                  <td style={{ ...td, textAlign: "left" }}>{s.code}</td>
-                  <td style={{ ...td, textAlign: "left" }}><b>{s.name}</b></td>
-                  <td style={{ ...td, textAlign: "left", color: C.ink2 }}>{s.title ?? "—"}</td>
-                  <td style={{ ...td, fontSize: 16, fontWeight: 700, background: "#F4F6F7" }}>
-                    {s.target ? fmtInt(s.target) : <span style={{ fontSize: 13, fontWeight: 400, color: C.ink2 }}>{s.eligible ? "未設定" : "不計獎"}</span>}
+                  <td style={{ ...c, color: C.ink2 }}>{s.code}</td>
+                  <td style={c}><b style={{ fontSize: 15.5 }}>{s.name}</b></td>
+                  <td style={{ ...c, color: C.ink2 }}>{s.title ?? "—"}</td>
+                  <td style={c}>{s.eligible ? <span style={{ fontSize: 12.5, padding: "1px 9px", borderRadius: 9, background: C.accentWash }}>{LEVELS[s.level] ?? "—"}</span> : <span style={{ color: C.ink2, fontSize: 13 }}>不計獎</span>}</td>
+                  <td style={{ ...c, fontSize: 17, fontWeight: 800, color: C.primary, background: "#F1F4F5" }}>
+                    {s.target ? fmtInt(s.target) : <span style={{ fontSize: 13, fontWeight: 400, color: C.ink2 }}>未設定</span>}
                   </td>
-                  <td style={{ ...td, textAlign: "center" }}><Cheer ok={ok} text={ok == null ? (s.prevActual == null ? "新的一個月，加油！" : undefined) : undefined} /></td>
+                  <td style={{ ...c, fontWeight: 700 }}>{s.target ? fmtInt(Math.round(s.target / d.days)) : "—"}</td>
+                  <td style={c}>{at(10)}</td>
+                  <td style={c}>{at(20)}</td>
                 </tr>
               );
             })}
-            {d.staff.length === 0 && <tr><td colSpan={5} style={{ ...td, textAlign: "center", color: C.ink2 }}>名冊裡沒有本店人員</td></tr>}
+            {d.staff.length === 0 && <tr><td colSpan={8} style={{ ...td, textAlign: "center", color: C.ink2 }}>名冊裡沒有本店人員</td></tr>}
           </tbody>
+          {d.staff.some((s) => s.target) && (() => {
+            const sum = d.staff.reduce((a, s) => a + (s.target ?? 0), 0);
+            const f: React.CSSProperties = { ...td, textAlign: "center", fontWeight: 700, borderTop: `1.5px solid ${C.ink}`, borderBottom: "none", background: C.soft };
+            return (
+              <tfoot><tr>
+                <td colSpan={4} style={f}>全店個人目標合計（{d.staff.filter((s) => s.target).length} 人）</td>
+                <td style={{ ...f, fontSize: 17, color: C.primary }}>{fmtInt(sum)}</td>
+                <td style={f}>{fmtInt(Math.round(sum / d.days))}</td>
+                <td style={f}>{fmtInt(Math.round(sum * 10 / d.days))}</td>
+                <td style={f}>{fmtInt(Math.round(sum * 20 / d.days))}</td>
+              </tr></tfoot>
+            );
+          })()}
         </table>
       </div>
 
       <div style={{ display: "flex", justifyContent: "space-between", gap: 16, padding: "10px 24px 14px", fontSize: 12, color: C.ink2, background: C.soft }}>
-        <span>檻數：日均毛利達目標為一檻，之後每多 {fmtInt(tierStep)} 元升一檻。個人毛利包含到其他門市支援的毛利。勉勵依上個月個人目標達成與否：上個月達標「繼續維持」、未達標「加緊努力」。</span>
+        <span>檻數：日均毛利達目標為一檻，之後每多 {fmtInt(tierStep)} 元升一檻。個人毛利包含到其他門市支援的毛利；10 日、20 日要達到的數字是依天數平均分配，給大家月中自我檢查用。</span>
         <span style={{ whiteSpace: "nowrap" }}>產生於 {generated}</span>
       </div>
     </div>

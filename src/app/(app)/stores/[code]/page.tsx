@@ -41,8 +41,8 @@ export default async function StorePage({ params, searchParams }: { params: Prom
   // ---- 月初目標圖（全部門市都先排好，才能一次下載）
   const prevMonth = addMonths(month, -1);
   type E = { store_id: number; item_id: number; target: number | null; target_met: boolean; target_auto: boolean; a_end: number | null };
-  const [curFigs, prevFigs, prevPeople, curAll, prevAll, addonNow, addonPrev, rules] = await Promise.all([
-    storeFigures(month), storeFigures(prevMonth), peopleFigures(prevMonth),
+  const [curFigs, prevFigs, curAll, prevAll, addonNow, addonPrev, rules] = await Promise.all([
+    storeFigures(month), storeFigures(prevMonth),
     sql<E[]>`select store_id, item_id, target, target_met, target_auto, a_end from kpi_entries where month = ${monthStart(month)}`,
     sql<E[]>`select store_id, item_id, target, target_met, target_auto, a_end from kpi_entries where month = ${monthStart(prevMonth)}`,
     addonRateByPoint(month), addonRateByPoint(prevMonth), getRules(),
@@ -71,13 +71,7 @@ export default async function StorePage({ params, searchParams }: { params: Prom
       }),
       staff: people.filter((p) => p.storeId === st.id && (p.eligible || p.target != null))
         .sort((a, b) => Number(b.eligible) - Number(a.eligible) || a.code.localeCompare(b.code))
-        .map((p) => {
-          const q = prevPeople.find((x) => x.id === p.id);
-          return {
-            id: p.id, code: p.code, name: p.name, title: p.title, eligible: p.eligible, target: p.target,
-            prevTarget: q?.target ?? null, prevActual: q?.hasPos ? q.crossGp : null, prevAch: q?.achievement ?? null,
-          };
-        }),
+        .map((p) => ({ id: p.id, code: p.code, name: p.name, title: p.title, eligible: p.eligible, level: p.level, target: p.target })),
     };
   };
   const generated = todayTW().slice(5).replace("-", "/");
