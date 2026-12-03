@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireUser } from "@/lib/auth";
+import { getScope } from "@/lib/scope";
 import { availableMonths, defaultMonth, ensureMonth, storeFigures, type StoreFig } from "@/lib/data";
 import { addMonths, isMonth, monthLabel } from "@/lib/dates";
 import { fmtInt, fmtPct, ratio } from "@/lib/format";
@@ -10,12 +10,13 @@ import { BadIcon, Delta, KpiAdj, Meter, OkIcon, TierTag } from "@/components/ui"
 const TIER_COLOR = ["#B5574B", "#B3C1C8", "#8FA2AD", "#6F8794", "#536B78", "#455964"];
 
 export default async function Overview({ searchParams }: { searchParams: Promise<{ month?: string }> }) {
-  await requireUser();
+  const sc = await getScope();
   const sp = await searchParams;
   const month = isMonth(sp.month) ? sp.month : await defaultMonth();
   await ensureMonth(month);
   const [months, figs, prev] = await Promise.all([availableMonths(), storeFigures(month), storeFigures(addMonths(month, -1))]);
-  const rows = figs.stores.filter((s) => s.is_active || s.gp != null);
+  const allRows = figs.stores.filter((s) => s.is_active || s.gp != null);
+  const rows = allRows.filter((s) => sc.viewStoreIds.has(s.id));
   const prevBy = new Map(prev.stores.map((s) => [s.id, s]));
 
   const withData = rows.filter((s) => s.dailyActual != null);
@@ -34,10 +35,19 @@ export default async function Overview({ searchParams }: { searchParams: Promise
   const addonTarget = rows.find((s) => s.addonTarget != null)?.addonTarget ?? null;
   const addonHit = addonStores.filter((s) => s.addonTarget != null && s.addonRate! >= s.addonTarget).length;
 
-  const asOf = figs.asOf;
-  const days = rows.find((s) => s.days)?.days;
+  const asOf = rows.map((s) => s.asOf).filter((v): v is string => !!v).sort().pop() ?? null;
+  const days = rows.find((s) => s.asOf === asOf && s.days)?.days ?? rows.find((s) => s.days)?.days;
+  const missingPos = asOf ? rows.filter((s) => s.is_active && s.asOf !== asOf).length : 0;
+
+  // 看全部區域時：各區比較
+  const regionRows = sc.view ? [] : sc.regions.map((r) => {
+    const list = allRows.filter((s) => sc.stores.find((x) => x.id === s.id)?.region_id === r.id);
+    const has = list.filter((s) => s.dailyActual != null);
+    const t = has.reduce((a, s) => a + (s.dailyTarget ?? 0), 0), d = has.reduce((a, s) => a + s.dailyActual!, 0);
+    return { r, stores: list.length, has: has.length, target: t, daily: d, hit: has.filter((s) => (s.tier?.tier ?? 0) > 0).length, tiered: has.filter((s) => s.tier).length };
+  });
   const source = asOf
-    ? `POS 資料截至 ${Number(asOf.slice(5, 7))}/${Number(asOf.slice(8, 10))}（${days} 天）`
+    ? `POS 資料截至 ${Number(asOf.slice(5, 7))}/${Number(asOf.slice(8, 10))}（${days} 天）${missingPos ? `，另有 ${missingPos} 家資料較舊或未匯入` : ""}`
     : withData.length ? "歷史資料（由原試算表轉入）" : "尚未匯入 2B個人績效統計";
 
   const maxScale = Math.max(...rows.map((s) => Math.max(s.dailyActual ?? 0, (s.dailyTarget ?? 0) + 4000)), 1);
@@ -48,7 +58,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
     <>
       <div className="head">
         <div>
-          <h1>{monthLabel(month)} 業績總覽</h1>
+          <h1>{monthLabel(month)} 業績總覽・{sc.label}</h1>
           <p className="sub">{source}・{rows.length} 家門市・依店號排序</p>
         </div>
         <div className="actions">
@@ -72,7 +82,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
         <>
           <section className="tiles">
             <div className="card tile">
-              <span className="label">全區日均毛利</span>
+              <span className="label">{sc.label}日均毛利</span>
               <span className="value num">{fmtInt(sumDaily)}<small>元</small></span>
               <Meter value={ratio(sumDaily, sumTarget)} good={sumDaily >= sumTarget} />
               <span className="meta">
@@ -112,6 +122,36 @@ export default async function Overview({ searchParams }: { searchParams: Promise
               )}
             </div>
           </section>
+
+          {regionRows.length > 0 && (
+            <section className="card">
+              <div className="card-head"><h2>各區比較</h2><span className="muted small">上方選單可切換到單一區域</span></div>
+              <div className="table-wrap">
+                <table>
+                  <thead><tr>
+                    <th>區域</th><th className="r">門市</th><th className="r">已有業績</th><th className="r">日均目標合計</th><th className="r">實際日均合計</th>
+                    <th>達成率</th><th className="r">達標門市</th>
+                  </tr></thead>
+                  <tbody>
+                    {regionRows.map((x) => {
+                      const a = x.has ? ratio(x.daily, x.target) : null;
+                      return (
+                        <tr key={x.r.id} className="zebra">
+                          <td><b>{x.r.name}</b></td>
+                          <td className="r num">{x.stores}</td>
+                          <td className="r num">{x.has ? x.has : <span className="faint">尚未匯入</span>}</td>
+                          <td className="r num">{x.has ? fmtInt(x.target) : "—"}</td>
+                          <td className="r num"><b>{x.has ? fmtInt(x.daily) : "—"}</b></td>
+                          <td style={{ minWidth: 120 }}>{a == null ? <span className="faint">—</span> : <><span className="num">{fmtPct(a)}</span><div style={{ marginTop: 4 }}><Meter value={a} good={a >= 1} /></div></>}</td>
+                          <td className="r num">{x.tiered ? `${x.hit}／${x.tiered}` : "—"}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
 
           <section className="card">
             <div className="card-head">
@@ -161,7 +201,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
                     const ok = (s.tier?.tier ?? 0) > 0;
                     return (
                       <tr key={s.id} className="zebra">
-                        <td className="store-cell"><Link href={`/stores/${s.code}?month=${month}`} style={{ textDecoration: "none" }}><span>{s.code}</span><b>{s.name}</b></Link></td>
+                        <td className="store-cell"><Link href={`/stores/${s.code}?month=${month}`} style={{ textDecoration: "none" }}><span>{s.code}</span><b>{s.name}</b>{s.is_franchise && <span className="tag gray" style={{ marginLeft: 6 }}>加盟</span>}</Link></td>
                         <td className="r num">{fmtInt(s.dailyTarget)}</td>
                         <td className="r num"><b>{fmtInt(s.dailyActual)}</b></td>
                         <td style={{ minWidth: 120 }}>
@@ -188,7 +228,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
           <div className="note">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/mascot.webp" alt="" />
-            <span>達標檻數依日均毛利：達到目標為一檻，每多 1,000 元升一檻。小港、鳳杉不適用 KPI 加減；加購率＝去重後加購發票數 ÷ 總來客數。</span>
+            <span>達標檻數依日均毛利：達到目標為一檻，每多 1,000 元升一檻。KPI 加減欄顯示「不適用」的門市不列入加減；加購率＝去重後加購發票數 ÷ 總來客數。</span>
           </div>
         </>
       )}

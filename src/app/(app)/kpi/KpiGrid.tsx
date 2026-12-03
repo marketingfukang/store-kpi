@@ -101,7 +101,7 @@ function History({ rows }: { rows: GridStore["history"] }) {
   );
 }
 
-export function KpiGrid({ month, mode, items, stores }: { month: string; mode: Mode; items: KpiItem[]; stores: GridStore[] }) {
+export function KpiGrid({ month, mode, items, stores, readOnly = false }: { month: string; mode: Mode; items: KpiItem[]; stores: GridStore[]; readOnly?: boolean }) {
   const router = useRouter();
   const [dirty, setDirty] = useState<Record<string, string>>({});
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -183,13 +183,13 @@ export function KpiGrid({ month, mode, items, stores }: { month: string; mode: M
         </div>
         <span className="spacer" />
         {msg && <span className={msg.ok ? "up small" : "down small"}>{msg.text}</span>}
-        <button className="btn primary" disabled={!n || busy} onClick={save}>{busy ? "儲存中…" : n ? `儲存 ${n} 格修改` : "儲存"}</button>
+        {!readOnly && <button className="btn primary" disabled={!n || busy} onClick={save}>{busy ? "儲存中…" : n ? `儲存 ${n} 格修改` : "儲存"}</button>}
       </div>
       {mode === "target" && <div className="muted small">目標可以填數字，或填「已達標」。Google評論、社群人數的目標會自動填「上個月底實際 +100」（上個月底已達 500 的填「已達標」），也可以直接改成別的數字；改過的不會再被自動蓋掉，想改回公式就在格子裡輸入「自動」。加購率填 4 或 4% 都可以。下個月會自動沿用這個月的目標。每格下方的小字是前幾個月「目標 → 實際」，給你參考（綠字＝有達標、紅字＝沒達標）。</div>}
       {mode !== "target" && <div className="legend small"><span><BadIcon size={14} />紅底＝有數字且未達目標</span><span><OkIcon size={14} />已達目標</span><span>加購率由匯入的 2B有加價購的銷售明細 自動計算</span></div>}
       <div className="muted small">💡 按 Enter 跳到下一間店的同一欄（Shift+Enter 回上一間）。從 Excel 複製一整欄，點第一間店的格子按 Ctrl+V，會依上面門市的順序往下填；複製多欄也會往右填。貼上後確認沒錯再按「儲存」。</div>
 
-      <div className="table-wrap">
+      <fieldset className="ro table-wrap" disabled={readOnly}>
         <table style={{ minWidth: 980 }}>
           <thead>
             <tr>
@@ -284,7 +284,7 @@ export function KpiGrid({ month, mode, items, stores }: { month: string; mode: M
             ))}
           </tbody>
         </table>
-      </div>
+      </fieldset>
     </section>
   );
 }

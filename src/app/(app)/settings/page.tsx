@@ -3,9 +3,11 @@ import { requireUser, ROLE_LABEL, type Role } from "@/lib/auth";
 import { sql } from "@/lib/db";
 import { getRules, listBonusItems, listKpiItems, listStores } from "@/lib/data";
 import { ActionForm } from "@/components/ActionForm";
-import { saveBonusItem, saveKpiItem, saveRules, saveStore, setUserRole } from "./actions";
+import { listRegions } from "@/lib/scope";
+import { saveBonusItem, saveKpiItem, saveRegion, saveRules, saveStore, setUserRole } from "./actions";
 
 const TABS = [
+  { key: "regions", label: "督導區" },
   { key: "stores", label: "門市" },
   { key: "kpi", label: "KPI 項目" },
   { key: "bonus", label: "獎金項目" },
@@ -31,6 +33,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
         {TABS.map((x) => <Link key={x.key} href={`/settings?tab=${x.key}`} aria-current={x.key === tab ? "page" : undefined}>{x.label}</Link>)}
       </div>
       <fieldset disabled={!admin} style={{ border: "none", padding: 0, margin: 0, minWidth: 0 }}>
+        {tab === "regions" && <Regions />}
         {tab === "stores" && <Stores />}
         {tab === "kpi" && <KpiItems />}
         {tab === "bonus" && <BonusItems />}
@@ -41,28 +44,71 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
   );
 }
 
-async function Stores() {
-  const stores = await listStores();
+async function Regions() {
+  const [regions, stores] = await Promise.all([listRegions(), listStores()]);
   return (
     <section className="card stack">
-      <div className="muted small">店號是辨識 POS 資料的依據（POS 上的 0054B、0063C 會自動對應到 0054、0063），新增後不能修改；門市名稱可以隨時改。</div>
+      <div className="muted small">每位督導一區。門市要歸到哪一區，到「門市」分頁設定；督導帳號要看哪一區，到「帳號」分頁設定。排序數字小的排前面。</div>
       <div className="stack" style={{ gap: 0 }}>
-        {stores.map((s) => (
-          <ActionForm key={s.id} action={saveStore} className="row" style={{ padding: "8px 0", borderTop: "1px solid var(--grid)" }}>
-            <input type="hidden" name="id" value={s.id} />
-            <input type="hidden" name="code" value={s.code} />
-            <b className="num" style={{ width: 52 }}>{s.code}</b>
-            <input className="input" name="name" defaultValue={s.name} style={{ width: 130 }} aria-label="門市名稱" />
-            <label className="row small" style={{ gap: 4 }}><input type="checkbox" name="kpi_adjust" defaultChecked={s.kpi_adjust} />適用 KPI 加減</label>
-            <label className="row small" style={{ gap: 4 }}><input type="checkbox" name="is_active" defaultChecked={s.is_active} />營業中</label>
-            <button className="btn sm" type="submit">儲存</button>
-          </ActionForm>
-        ))}
+        {regions.map((r) => {
+          const list = stores.filter((s) => s.region_id === r.id);
+          return (
+            <ActionForm key={r.id} action={saveRegion} className="row" style={{ padding: "8px 0", borderTop: "1px solid var(--grid)" }}>
+              <input type="hidden" name="id" value={r.id} />
+              <input className="input" name="sort_order" defaultValue={r.sort_order} style={{ width: 70 }} aria-label="排序" />
+              <input className="input" name="name" defaultValue={r.name} style={{ width: 140 }} aria-label="區域名稱" />
+              <span className="muted small" style={{ flex: 1 }}>{list.length} 家：{list.map((s) => s.name).join("、") || "—"}</span>
+              <button className="btn sm" type="submit">儲存</button>
+            </ActionForm>
+          );
+        })}
       </div>
+      <ActionForm action={saveRegion} className="row" style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>
+        <input className="input" name="sort_order" placeholder="排序" style={{ width: 70 }} />
+        <input className="input" name="name" placeholder="區域名稱，例如 阿棉區" style={{ width: 200 }} />
+        <button className="btn sm primary" type="submit">新增督導區</button>
+      </ActionForm>
+    </section>
+  );
+}
+
+async function Stores() {
+  const [stores, regions] = await Promise.all([listStores(), listRegions()]);
+  const groups = [...regions.map((r) => ({ key: String(r.id), title: r.name, list: stores.filter((s) => s.region_id === r.id) })),
+    { key: "none", title: "未分區", list: stores.filter((s) => s.region_id == null) }].filter((g) => g.list.length);
+  const RegionPick = ({ value }: { value: number | null }) => (
+    <select className="select" name="region_id" defaultValue={value ?? ""} style={{ width: 110 }} aria-label="所屬區域">
+      <option value="">未分區</option>
+      {regions.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
+    </select>
+  );
+  return (
+    <section className="card stack">
+      <div className="muted small">店號是辨識 POS 資料的依據（POS 上的 0054B、0063C 會自動對應到 0054、0063），新增後不能修改；門市名稱、所屬區域可以隨時改。</div>
+      {groups.map((g) => (
+        <div key={g.key} className="stack" style={{ gap: 0 }}>
+          <b style={{ padding: "10px 0 4px" }}>{g.title}<span className="muted small" style={{ marginLeft: 6, fontWeight: 400 }}>{g.list.length} 家</span></b>
+          {g.list.map((s) => (
+            <ActionForm key={s.id} action={saveStore} className="row" style={{ padding: "8px 0", borderTop: "1px solid var(--grid)" }}>
+              <input type="hidden" name="id" value={s.id} />
+              <input type="hidden" name="code" value={s.code} />
+              <b className="num" style={{ width: 52 }}>{s.code}</b>
+              <input className="input" name="name" defaultValue={s.name} style={{ width: 120 }} aria-label="門市名稱" />
+              <RegionPick value={s.region_id} />
+              <label className="row small" style={{ gap: 4 }}><input type="checkbox" name="is_franchise" defaultChecked={s.is_franchise} />加盟</label>
+              <label className="row small" style={{ gap: 4 }}><input type="checkbox" name="kpi_adjust" defaultChecked={s.kpi_adjust} />適用 KPI 加減</label>
+              <label className="row small" style={{ gap: 4 }}><input type="checkbox" name="is_active" defaultChecked={s.is_active} />營業中</label>
+              <button className="btn sm" type="submit">儲存</button>
+            </ActionForm>
+          ))}
+        </div>
+      ))}
       <ActionForm action={saveStore} className="row" style={{ borderTop: "1px solid var(--line)", paddingTop: 12 }}>
         <input className="input" name="code" placeholder="四碼店號" style={{ width: 110 }} />
-        <input className="input" name="name" placeholder="門市名稱" style={{ width: 130 }} />
-        <label className="row small" style={{ gap: 4 }}><input type="checkbox" name="kpi_adjust" defaultChecked />適用 KPI 加減</label>
+        <input className="input" name="name" placeholder="門市名稱" style={{ width: 120 }} />
+        <RegionPick value={null} />
+        <label className="row small" style={{ gap: 4 }}><input type="checkbox" name="is_franchise" />加盟</label>
+        <label className="row small" style={{ gap: 4 }}><input type="checkbox" name="kpi_adjust" />適用 KPI 加減</label>
         <button className="btn sm primary" type="submit">新增門市</button>
       </ActionForm>
     </section>
@@ -163,14 +209,15 @@ async function RulesForm() {
 }
 
 async function Users({ meId }: { meId: string }) {
-  const users = await sql<{ id: string; display_name: string | null; picture_url: string | null; role: Role; created: string; last: string | null }[]>`
-    select id, display_name, picture_url, role,
+  const regions = await listRegions();
+  const users = await sql<{ id: string; display_name: string | null; picture_url: string | null; role: Role; region_id: number | null; created: string; last: string | null }[]>`
+    select id, display_name, picture_url, role, region_id,
       to_char(created_at at time zone 'Asia/Taipei', 'YYYY/MM/DD') as created,
       to_char(last_login_at at time zone 'Asia/Taipei', 'YYYY/MM/DD HH24:MI') as last
     from app_users order by (role = 'pending') desc, created_at`;
   return (
     <section className="card stack">
-      <div className="muted small">同仁第一次用 LINE 登入後會出現在這裡。「主管」可以查看與填寫所有資料；「管理者」另外可以改設定與開通帳號。</div>
+      <div className="muted small">同仁第一次用 LINE 登入後會出現在這裡。開通時選「督導」並指定負責的區：督導可以看所有區，但只能填寫、匯入自己區的資料。「管理者」可以改所有資料、設定與開通帳號。</div>
       {users.map((u) => (
         <ActionForm key={u.id} action={setUserRole} className="row" style={{ padding: "8px 0", borderTop: "1px solid var(--grid)" }}>
           <input type="hidden" name="user_id" value={u.id} />
@@ -183,6 +230,10 @@ async function Users({ meId }: { meId: string }) {
             <span className="muted small">加入 {u.created}・最近登入 {u.last ?? "—"}</span>
           </div>
           <span className="spacer" />
+          <select className="select" name="region_id" defaultValue={u.region_id ?? ""} aria-label="負責區域" style={{ width: 120 }}>
+            <option value="">不指定區域</option>
+            {regions.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}
+          </select>
           <select className="select" name="role" defaultValue={u.role === "pending" ? "member" : u.role}>
             {(["admin", "member", "pending", "disabled"] as Role[]).map((r) => <option key={r} value={r}>{ROLE_LABEL[r]}</option>)}
           </select>

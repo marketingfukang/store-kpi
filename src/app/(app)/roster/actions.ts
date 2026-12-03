@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { assertUser } from "@/lib/auth";
+import { actionScope, assertEmployees, assertStores } from "@/lib/scope";
 import { sql } from "@/lib/db";
 import { isMonth, monthStart } from "@/lib/dates";
 
@@ -19,7 +19,9 @@ const FIELDS = ["store_id", "title", "shift", "level", "ratio_override", "target
 /** 修改某人某月的資料（沒有就新增一筆） */
 export async function updatePerson(month: string, employeeId: number, patch: PersonPatch): Promise<R> {
   try {
-    await assertUser();
+    const sc = await actionScope();
+    await assertEmployees(sc, [employeeId], month);
+    if ("store_id" in patch) assertStores(sc, [patch.store_id]);
     if (!isMonth(month)) return { ok: false, error: "月份錯誤" };
     const data: Record<string, unknown> = {};
     for (const f of FIELDS) if (f in patch) data[f] = patch[f as keyof PersonPatch] ?? null;
@@ -40,7 +42,7 @@ export async function updatePerson(month: string, employeeId: number, patch: Per
 
 export async function renameEmployee(employeeId: number, name: string): Promise<R> {
   try {
-    await assertUser();
+    await assertEmployees(await actionScope(), [employeeId]);
     if (!name.trim()) return { ok: false, error: "姓名不可空白" };
     await sql`update employees set name = ${name.trim()} where id = ${employeeId}`;
     return done();
@@ -49,7 +51,7 @@ export async function renameEmployee(employeeId: number, name: string): Promise<
 
 export async function addPerson(month: string, p: { code: string; name: string; storeId: number | null; title: string; shift: string; level: number; target: number | null; eligible: boolean }): Promise<R> {
   try {
-    await assertUser();
+    assertStores(await actionScope(), [p.storeId]);
     const code = p.code.trim().toUpperCase();
     if (!code || !p.name.trim()) return { ok: false, error: "員編與姓名都要填" };
     const [exists] = await sql<{ n: number }[]>`
@@ -68,7 +70,7 @@ export async function addPerson(month: string, p: { code: string; name: string; 
 /** 標記離職：離職日之後的月份資料會移除，歷史保留 */
 export async function markLeft(employeeId: number, leftOn: string | null): Promise<R> {
   try {
-    await assertUser();
+    await assertEmployees(await actionScope(), [employeeId]);
     if (leftOn && !/^\d{4}-\d{2}-\d{2}$/.test(leftOn)) return { ok: false, error: "日期錯誤" };
     await sql.begin(async (tx) => {
       await tx`update employees set left_on = ${leftOn} where id = ${employeeId}`;
@@ -81,7 +83,7 @@ export async function markLeft(employeeId: number, leftOn: string | null): Promi
 /** 合併同一人的多個員編：保留 keepId，其他員編變成別名，獎金與名冊資料併入 */
 export async function mergeEmployees(month: string, keepId: number, otherIds: number[]): Promise<R> {
   try {
-    await assertUser();
+    await assertEmployees(await actionScope(), [keepId, ...otherIds], month);
     const others = otherIds.filter((id) => id !== keepId);
     if (!others.length) return { ok: false, error: "沒有要合併的員編" };
     await sql.begin(async (tx) => {
@@ -111,8 +113,10 @@ export async function mergeEmployees(month: string, keepId: number, otherIds: nu
 /** 標示提醒已處理（例如「不是同一人」「已確認」） */
 export async function dismissAlert(month: string, key: string): Promise<R> {
   try {
-    const user = await assertUser();
+    const sc = await actionScope();
+    const user = sc.user;
     if (key.startsWith("new:")) {
+      await assertEmployees(sc, [Number(key.slice(4))], month);
       await sql`update employee_months set needs_review = false where employee_id = ${Number(key.slice(4))} and month = ${monthStart(month)}`;
     } else {
       await sql`insert into alert_dismissals (month, alert_key, created_by) values (${monthStart(month)}, ${key}, ${user.id}) on conflict do nothing`;

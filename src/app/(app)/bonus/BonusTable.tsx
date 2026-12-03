@@ -11,7 +11,7 @@ type S = { id: number; code: string; name: string; kpiAdjust: boolean; tier: num
 type Item = { id: number; label: string; manual: boolean };
 const LV = ["零階", "一階", "二階", "三階"];
 
-export function BonusTable({ month, stores, people, items }: { month: string; stores: S[]; people: PersonFig[]; items: Item[] }) {
+export function BonusTable({ month, stores, people, items, readOnly = false }: { month: string; stores: S[]; people: PersonFig[]; items: Item[]; readOnly?: boolean }) {
   const router = useRouter();
   const [open, setOpen] = useState<Set<string>>(new Set());
   const [pending, start] = useTransition();
@@ -50,7 +50,7 @@ export function BonusTable({ month, stores, people, items }: { month: string; st
           </button>
         </div>
       </div>
-      <div className="table-wrap">
+      <fieldset className="ro table-wrap" disabled={readOnly}>
         <table style={{ minWidth: 1000 }}>
           <thead><tr>
             <th>門市／人員</th>
@@ -115,7 +115,7 @@ export function BonusTable({ month, stores, people, items }: { month: string; st
             <td className="r num sep">{fmtInt(sum(people, (p) => p.total))}</td>
           </tr></tfoot>
         </table>
-      </div>
+      </fieldset>
     </section>
   );
 }

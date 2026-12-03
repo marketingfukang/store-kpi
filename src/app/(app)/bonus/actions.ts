@@ -1,15 +1,15 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { assertUser } from "@/lib/auth";
+import { actionScope, assertEmployees } from "@/lib/scope";
 import { sql } from "@/lib/db";
 import { isMonth, monthStart } from "@/lib/dates";
 
 /** 手填獎金（例如團購）；0 或空白＝刪除 */
 export async function setBonusAmount(month: string, itemId: number, employeeId: number, amount: number | null): Promise<{ ok: boolean; error?: string }> {
   try {
-    await assertUser();
     if (!isMonth(month)) return { ok: false, error: "月份錯誤" };
+    await assertEmployees(await actionScope(), [employeeId], month);
     if (amount != null && !Number.isFinite(amount)) return { ok: false, error: "金額必須是數字" };
     if (!amount) {
       await sql`delete from bonus_amounts where month = ${monthStart(month)} and item_id = ${itemId} and employee_id = ${employeeId}`;

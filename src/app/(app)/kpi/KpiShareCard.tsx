@@ -29,8 +29,8 @@ function No() {
 
 const pctText = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.round(Math.abs(v) * 100)}%`;
 
-export function KpiShareCard({ id, month, mode, items, stores, rules, asOfDay, generated }: {
-  id: string; month: string; mode: Point; items: KpiItem[]; stores: ShareStore[]; rules: Rules;
+export function KpiShareCard({ id, month, mode, items, stores, rules, label, asOfDay, generated }: {
+  id: string; month: string; mode: Point; items: KpiItem[]; stores: ShareStore[]; rules: Rules; label: string;
   asOfDay: number | null; generated: string;
 }) {
   const m = Number(month.slice(5));
@@ -89,7 +89,7 @@ export function KpiShareCard({ id, month, mode, items, stores, rules, asOfDay, g
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/mascot.webp" alt="" width={54} height={54} style={{ borderRadius: "50%", background: "#F4F1EA", padding: 3 }} />
         <div>
-          <div style={{ fontSize: 13, opacity: 0.85 }}>富康活力藥局・中南區門市 KPI 追蹤</div>
+          <div style={{ fontSize: 13, opacity: 0.85 }}>富康活力藥局・{label}門市 KPI 追蹤</div>
           <div style={{ fontSize: 25, fontWeight: 700, lineHeight: 1.25, whiteSpace: "nowrap" }}>
             {month.slice(0, 4)} 年 {m} 月 KPI 進度
             <span style={{ display: "inline-flex", marginLeft: 12, background: "rgba(255,255,255,.14)", borderRadius: 20, padding: 3, verticalAlign: 4 }}>
@@ -212,7 +212,7 @@ export function KpiShareCard({ id, month, mode, items, stores, rules, asOfDay, g
           <span>「—」＝尚未填寫</span>
           <span>{mid ? "月中以整月目標比較，KPI 加減為目前預估・" : ""}進度條黑線＝目標・Google評論、社群人數目標＝上月底 +{CARRY_TARGET.step}，上月底 ≥{CARRY_TARGET.metAt} 直接算已達標</span>
         </span>
-        <span>富康活力藥局 中南區</span>
+        <span>富康活力藥局 {label}</span>
       </div>
     </div>
   );

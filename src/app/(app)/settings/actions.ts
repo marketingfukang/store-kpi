@@ -18,8 +18,9 @@ export async function saveStore(_: ActionResult, f: FormData): Promise<ActionRes
     const name = str(f, "name");
     if (!/^\d{4}$/.test(code)) return { error: "店號必須是四碼數字" };
     if (!name) return { error: "請輸入門市名稱" };
-    if (id) await sql`update stores set name = ${name}, kpi_adjust = ${bool(f, "kpi_adjust")}, is_active = ${bool(f, "is_active")} where id = ${id}`;
-    else await sql`insert into stores (code, name, kpi_adjust) values (${code}, ${name}, ${bool(f, "kpi_adjust")})`;
+    const region = Number(f.get("region_id")) || null;
+    if (id) await sql`update stores set name = ${name}, kpi_adjust = ${bool(f, "kpi_adjust")}, is_active = ${bool(f, "is_active")}, region_id = ${region}, is_franchise = ${bool(f, "is_franchise")} where id = ${id}`;
+    else await sql`insert into stores (code, name, kpi_adjust, region_id, is_franchise) values (${code}, ${name}, ${bool(f, "kpi_adjust")}, ${region}, ${bool(f, "is_franchise")})`;
     return done(id ? "已儲存" : `已新增 ${code} ${name}`);
   } catch (e) { return fail(e); }
 }
@@ -80,7 +81,22 @@ export async function setUserRole(_: ActionResult, f: FormData): Promise<ActionR
     const role = str(f, "role") as Role;
     if (!["admin", "member", "pending", "disabled"].includes(role)) return { error: "角色錯誤" };
     if (id === me.id && role !== "admin") return { error: "不能移除自己的管理者權限" };
-    await sql`update app_users set role = ${role} where id = ${id}`;
+    const region = Number(f.get("region_id")) || null;
+    await sql`update app_users set role = ${role}, region_id = ${region} where id = ${id}`;
     return done();
+  } catch (e) { return fail(e); }
+}
+
+/** 新增或修改督導區（名稱、排序） */
+export async function saveRegion(_: ActionResult, f: FormData): Promise<ActionResult> {
+  try {
+    await assertUser(true);
+    const id = Number(f.get("id")) || null;
+    const name = str(f, "name");
+    if (!name) return { error: "請輸入區域名稱" };
+    const sort = Number(f.get("sort_order")) || 0;
+    if (id) await sql`update regions set name = ${name}, sort_order = ${sort} where id = ${id}`;
+    else await sql`insert into regions (name, sort_order) values (${name}, ${sort})`;
+    return done(id ? "已儲存" : `已新增 ${name}`);
   } catch (e) { return fail(e); }
 }

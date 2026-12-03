@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "中南部門市營運管理",
+    name: "富康門市營運管理",
     short_name: "門市營運",
     start_url: "/",
     display: "standalone",

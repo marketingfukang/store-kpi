@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { getCurrentUser } from "@/lib/auth";
+import { actionScope, personInView } from "@/lib/scope";
 import { defaultMonth, listStores } from "@/lib/data";
 import { bonusContext } from "@/lib/bonus";
 import { isMonth } from "@/lib/dates";
@@ -8,16 +8,16 @@ import { xlsxResponse } from "@/lib/xlsx";
 const LV = ["零階", "一階", "二階", "三階"];
 
 export async function GET(req: NextRequest) {
-  const user = await getCurrentUser();
-  if (!user || (user.role !== "admin" && user.role !== "member")) return new Response("沒有權限", { status: 403 });
+  const sc = await actionScope().catch(() => null);
+  if (!sc) return new Response("沒有權限", { status: 403 });
   const p = req.nextUrl.searchParams.get("month");
   const month = isMonth(p) ? p : await defaultMonth();
-  const [ctx, stores] = await Promise.all([bonusContext(month), listStores()]);
+  const [ctx, stores] = await Promise.all([bonusContext(month, { storeIds: sc.viewStoreIds, person: (p) => personInView(sc, p) }), listStores()]);
   const store = new Map(stores.map((s) => [s.id, s]));
   const people = [...ctx.people].sort((a, b) =>
     (store.get(a.storeId ?? -1)?.code ?? "9999").localeCompare(store.get(b.storeId ?? -1)?.code ?? "9999") || a.code.localeCompare(b.code));
   return xlsxResponse(
-    `${Number(month.slice(5))}月業績獎金_${ctx.payDate.replace("/", "月")}日發放.xlsx`,
+    `${Number(month.slice(5))}月業績獎金_${sc.label}_${ctx.payDate.replace("/", "月")}日發放.xlsx`,
     ["本店店號", "本店", "員編", "姓名", "職稱", "跨店總毛利", "個人目標", "達成率", "計獎率", "考核", "考核比例", "計獎", "團體獎金", ...ctx.items.map((i) => i.label), "獎金總額"],
     people.map((x) => {
       const s = x.storeId ? store.get(x.storeId) : null;

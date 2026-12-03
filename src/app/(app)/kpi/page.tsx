@@ -1,4 +1,4 @@
-import { requireUser } from "@/lib/auth";
+import { getScope } from "@/lib/scope";
 import { sql } from "@/lib/db";
 import { addonRateByPoint, availableMonths, defaultMonth, ensureMonth, getRules, listKpiItems, storeFigures } from "@/lib/data";
 import { addMonths, isMonth, monthLabel, monthStart, todayTW } from "@/lib/dates";
@@ -9,7 +9,7 @@ import { KpiShareCard, POINT_LABEL, type ShareStore } from "./KpiShareCard";
 import { ShareButton } from "./ShareButton";
 
 export default async function KpiPage({ searchParams }: { searchParams: Promise<{ month?: string; mode?: string }> }) {
-  await requireUser();
+  const sc = await getScope();
   const sp = await searchParams;
   const month = isMonth(sp.month) ? sp.month : await defaultMonth();
   const mode: Mode = sp.mode === "target" || sp.mode === "a10" || sp.mode === "a20" ? sp.mode : "a_end";
@@ -38,7 +38,8 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
   const carryIds = new Set(month >= CARRY_TARGET.from ? items.filter((i) => isCarryItem(i.name)).map((i) => i.id) : []);
 
   const activeItems = items.filter((i) => i.is_active);
-  const stores: GridStore[] = figs.stores.filter((s) => s.is_active).map((s) => {
+  const viewFigs = figs.stores.filter((s) => s.is_active && sc.viewStoreIds.has(s.id));
+  const stores: GridStore[] = viewFigs.map((s) => {
     const row = sm.find((r) => r.store_id === s.id);
     return {
       id: s.id, code: s.code, name: s.name, kpiAdjust: s.kpi_adjust,
@@ -62,9 +63,10 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
     const f = figs.stores.find((x) => x.id === s.id);
     return { ...s, tier: f?.tier?.tier ?? null, tierBonus: f?.tier?.bonus ?? null };
   });
-  const asOfDay = figs.asOf ? Number(figs.asOf.slice(8, 10)) : null;
+  const viewAsOf = viewFigs.map((s) => s.asOf).filter((v): v is string => !!v).sort().pop();
+  const asOfDay = viewAsOf ? Number(viewAsOf.slice(8, 10)) : null;
   const share = (id: string) => (
-    <KpiShareCard id={id} month={month} mode={point} items={activeItems} stores={shareStores} rules={rules}
+    <KpiShareCard id={id} month={month} mode={point} items={activeItems} stores={shareStores} rules={rules} label={sc.label}
       asOfDay={asOfDay} generated={todayTW().slice(5).replace("-", "/")} />
   );
 
@@ -72,18 +74,18 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
     <>
       <div className="head">
         <div>
-          <h1>{monthLabel(month)} KPI 追蹤</h1>
+          <h1>{monthLabel(month)} KPI 追蹤・{sc.label}</h1>
           <p className="sub">看與填在同一張表：點格子直接輸入，按「儲存」寫入。月中 10 日、20 日以整月目標比較，留白代表尚未填寫。</p>
         </div>
         <div className="actions"><MonthSelect month={month} months={months} /></div>
       </div>
-      <KpiGrid month={month} mode={mode} items={activeItems} stores={stores} />
+      <KpiGrid month={month} mode={mode} items={activeItems} stores={stores} readOnly={!sc.canEdit} />
       <section className="card stack">
         <div className="row">
           <h2 style={{ margin: 0 }}>傳給門市的圖・{POINT_LABEL[point]}</h2>
           <span className="muted small">上面切換「10 日實際／20 日實際／月底實際」，這張圖就跟著換。修改要先按「儲存」才會出現在圖上。</span>
           <span className="spacer" />
-          <ShareButton target="kpi-share" file={`${month}_KPI追蹤_${POINT_LABEL[point].replace(" ", "")}.png`} />
+          <ShareButton target="kpi-share" file={`${month}_${sc.label}_KPI追蹤_${POINT_LABEL[point].replace(" ", "")}.png`} />
         </div>
         <div style={{ overflowX: "auto" }}>{share("kpi-share")}</div>
       </section>

@@ -13,6 +13,7 @@ import { deleteUpload, importAddon, importBonusFile, importPos, importTraffic, t
 export type UploadRow = {
   id: number; kind: string; as_of: string | null; bonus_item_id: number | null; file_name: string | null;
   row_count: number; summary: Record<string, number> | null; created: string; by: string | null;
+  region: string | null; mine: boolean;
 };
 
 type Kind = "pos" | "traffic" | "addon" | `bonus:${number}`;
@@ -29,6 +30,7 @@ export function ImportClient(props: {
   month: string; defaultAsOf: string; lastDay: string;
   stores: { code: string; name: string }[]; knownCodes: string[];
   bonusItems: { id: number; label: string }[]; uploads: UploadRow[]; initialKind?: string;
+  scopeLabel: string; canImport: boolean; scopeCodes: string[];
 }) {
   const { month, stores, bonusItems, uploads } = props;
   const router = useRouter();
@@ -99,6 +101,12 @@ export function ImportClient(props: {
   };
 
   const unknownStores = (codes: string[]) => [...new Set(codes.filter((c) => !storeName.has(c)))];
+  // 範圍外（其他區）的門市：匯入時會略過
+  const outside = (codes: string[]) => [...new Set(codes.filter((c) => storeName.has(c) && !props.scopeCodes.includes(c)))];
+  const outsideNote = (codes: string[]) => {
+    const o = outside(codes);
+    return o.length ? <div className="muted small">⚠ 有 {o.length} 家不是{props.scopeLabel}的門市（{o.slice(0, 6).map((c) => storeName.get(c)).join("、")}{o.length > 6 ? "…" : ""}），匯入時會略過。</div> : null;
+  };
 
   const commit = async () => {
     if (!parsed) return;
@@ -204,8 +212,16 @@ export function ImportClient(props: {
     );
   }
 
+  if (!props.canImport) {
+    return <div className="card empty"><b>這裡只能看，不能匯入</b><span>要匯入報表，請在上方選回自己的區域。</span></div>;
+  }
+
   return (
     <>
+      <div className="readonly-note" style={{ background: "#EEF3F5", borderColor: "#D3DEE3" }}>
+        📥 匯入範圍：<b>{props.scopeLabel}</b>。檔案裡如果有其他區的門市，會自動略過，不會動到別區的資料；
+        同一個截止日重新匯入，只會取代這次檔案裡有的門市。
+      </div>
       <section className="card">
         <div className="card-head"><h2>本月報表狀態</h2><span className="muted small">點卡片選擇要匯入哪一份</span></div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 10 }}>
@@ -292,6 +308,7 @@ export function ImportClient(props: {
           <div className="stack" style={{ borderTop: "1px solid var(--grid)", paddingTop: 14 }}>
             {preview}
             {blockers.map((b) => <div key={b} className="notice error small"><BadIcon size={14} /> {b}</div>)}
+            {parsed && parsed.kind !== "bonus" && outsideNote(parsed.kind === "pos" ? parsed.data.storeCodes : parsed.kind === "traffic" ? parsed.data.rows.map((r) => r.storeCode) : Object.keys(parsed.data.counts))}
             {rowErrors.length > 0 && (
               <details className="notice warn small">
                 <summary>有 {rowErrors.length} 列看不懂，匯入時會略過（點開看明細）</summary>
@@ -315,7 +332,7 @@ export function ImportClient(props: {
         <div className="card-head"><h2>本月匯入紀錄</h2></div>
         <div className="table-wrap">
           <table>
-            <thead><tr><th>匯入時間</th><th>報表</th><th>截止日</th><th>檔案</th><th className="r">列數</th><th>匯入者</th><th></th></tr></thead>
+            <thead><tr><th>匯入時間</th><th>報表</th><th>截止日</th><th>檔案</th><th className="r">列數</th><th>區域・匯入者</th><th></th></tr></thead>
             <tbody>
               {uploads.map((u) => (
                 <tr key={u.id}>
@@ -324,9 +341,9 @@ export function ImportClient(props: {
                   <td className="num">{md(u.as_of) || "—"}</td>
                   <td style={{ maxWidth: 240, overflow: "hidden", textOverflow: "ellipsis" }} title={u.file_name ?? ""}>{u.file_name}</td>
                   <td className="r num">{fmtInt(u.row_count)}</td>
-                  <td>{u.by ?? "—"}</td>
+                  <td>{u.region ?? "全公司"}・{u.by ?? "—"}</td>
                   <td className="r">
-                    <button
+                    {u.mine && <button
                       className="btn sm danger"
                       onClick={async () => {
                         if (!confirm("確定刪除這筆匯入？相關的數字會一起移除。")) return;
@@ -334,7 +351,7 @@ export function ImportClient(props: {
                         setResult(r);
                         router.refresh();
                       }}
-                    >刪除</button>
+                    >刪除</button>}
                   </td>
                 </tr>
               ))}

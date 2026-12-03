@@ -215,3 +215,15 @@ alter table settings           enable row level security;
 
 -- 2026-12：既有資料庫補欄位（新建的資料庫上面已經有）
 alter table kpi_entries add column if not exists target_auto boolean not null default false;
+
+-- 2026-12：多督導分區（區域、門市所屬區／加盟、帳號所屬區、上傳範圍）。各區門市清單見 migrations_2026-12_regions.sql
+create table if not exists regions (
+  id          serial primary key,
+  name        text not null unique,
+  sort_order  int not null default 0
+);
+alter table regions enable row level security;
+alter table stores add column if not exists region_id int references regions(id) on delete set null;
+alter table stores add column if not exists is_franchise boolean not null default false;
+alter table app_users add column if not exists region_id int references regions(id) on delete set null;
+alter table uploads add column if not exists region_id int references regions(id) on delete set null;

@@ -1,30 +1,44 @@
 import "server-only";
 import { sql } from "./db";
-import { activeBonusItems, getRules, peopleFigures, rosterAlerts, storeFigures } from "./data";
+import { activeBonusItems, getRules, peopleFigures, rosterAlerts, storeFigures, type PersonFig } from "./data";
 import { daysInMonth, monthStart } from "./dates";
 import { payDate } from "./rules";
 
 export type Check = { state: "done" | "warn" | "todo"; title: string; detail: string; link?: { href: string; label: string } };
 
-/** 獎金頁與門市報表共用的資料 */
-export async function bonusContext(month: string) {
-  const [rules, figs, people, items, uploads, { alerts }] = await Promise.all([
+/** 只看某一區時：哪些門市、哪些人 */
+export type BonusView = { storeIds: Set<number>; person: (p: PersonFig) => boolean };
+
+/** 獎金頁與門市報表共用的資料（view 有給就只算該區） */
+export async function bonusContext(month: string, view?: BonusView) {
+  const [rules, figs, allPeople, items, uploads, { alerts: allAlerts }] = await Promise.all([
     getRules(), storeFigures(month), peopleFigures(month), activeBonusItems(month),
     sql<{ bonus_item_id: number; file_name: string | null; created: string }[]>`
       select bonus_item_id, file_name, to_char(created_at at time zone 'Asia/Taipei', 'MM/DD') as created
       from uploads where kind = 'bonus_item' and month = ${monthStart(month)}`,
     rosterAlerts(month),
   ]);
+  const people = view ? allPeople.filter(view.person) : allPeople;
+  const stores = figs.stores.filter((s) => !view || view.storeIds.has(s.id));
+  const ids = new Set(people.map((p) => p.id));
+  const alerts = view ? allAlerts.filter((a) => a.type === "duplicate" ? a.people.some((x) => ids.has(x.id)) : ids.has(a.person.id)) : allAlerts;
 
   const lastDay = `${month}-${String(daysInMonth(month)).padStart(2, "0")}`;
-  const pos = figs.uploads.pos_cashier;
+  // 2B個人績效統計：每家店各自看截止日
+  const active = stores.filter((s) => s.is_active);
+  const noPos = active.filter((s) => !s.asOf);
+  const notEnd = active.filter((s) => s.asOf && s.asOf !== lastDay);
+  const md = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`;
+  const posTitle = `${Number(month.slice(5))} 月 2B個人績效統計`;
+  const posLink = { href: `/import?month=${month}&kind=pos`, label: "前往匯入" };
   const checks: Check[] = [];
   checks.push(
-    !pos ? { state: "todo", title: `${Number(month.slice(5))} 月 2B個人績效統計`, detail: "尚未匯入", link: { href: `/import?month=${month}&kind=pos`, label: "前往匯入" } }
-    : pos.as_of !== lastDay ? { state: "warn", title: `${Number(month.slice(5))} 月 2B個人績效統計`, detail: `目前截至 ${Number(pos.as_of!.slice(5, 7))}/${Number(pos.as_of!.slice(8))}，月底請再匯入一次`, link: { href: `/import?month=${month}&kind=pos`, label: "前往匯入" } }
-    : { state: "done", title: `${Number(month.slice(5))} 月 2B個人績效統計`, detail: `已匯入（截至 ${Number(lastDay.slice(5, 7))}/${Number(lastDay.slice(8))}）` },
+    noPos.length === active.length ? { state: "todo", title: posTitle, detail: "尚未匯入", link: posLink }
+    : noPos.length ? { state: "warn", title: posTitle, detail: `${noPos.length} 家還沒有資料：${noPos.slice(0, 6).map((s) => s.name).join("、")}${noPos.length > 6 ? "…" : ""}`, link: posLink }
+    : notEnd.length ? { state: "warn", title: posTitle, detail: `${notEnd.length} 家目前截至 ${md(notEnd.map((s) => s.asOf!).sort()[0])}，月底請再匯入一次`, link: posLink }
+    : { state: "done", title: posTitle, detail: `已匯入（截至 ${md(lastDay)}）` },
   );
-  const kpiStores = figs.stores.filter((s) => s.kpi);
+  const kpiStores = stores.filter((s) => s.kpi);
   const kpiPending = kpiStores.filter((s) => !s.kpi!.complete);
   checks.push(kpiPending.length
     ? { state: "warn", title: `${Number(month.slice(5))} 月 KPI 實績`, detail: `${kpiPending.length} 家還有項目未填，KPI 加減暫以已填項目計算`, link: { href: `/kpi?month=${month}`, label: "前往填寫" } }
@@ -34,7 +48,7 @@ export async function bonusContext(month: string) {
     : { state: "done", title: "人員名冊", detail: "沒有待處理的提醒" });
 
   const draftReasons: string[] = [];
-  if (!pos || pos.as_of !== lastDay) draftReasons.push("POS 月底資料");
+  if (noPos.length || notEnd.length) draftReasons.push("POS 月底資料");
   for (const it of items) {
     const amounts = people.filter((p) => p.extras[it.id]);
     const sum = amounts.reduce((a, p) => a + p.extras[it.id], 0);
@@ -51,5 +65,5 @@ export async function bonusContext(month: string) {
     }
   }
 
-  return { rules, figs, people, items, checks, draftReasons, payDate: payDate(month, rules) };
+  return { rules, figs, stores, people, items, checks, draftReasons, payDate: payDate(month, rules) };
 }

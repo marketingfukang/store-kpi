@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { requireUser } from "@/lib/auth";
+import { getScope } from "@/lib/scope";
 import { sql } from "@/lib/db";
 import { addonRateByPoint, availableMonths, defaultMonth, ensureMonth, getRules, listKpiItems, listStores, peopleFigures, storeFigures } from "@/lib/data";
 import { addMonths, daysInMonth, isMonth, monthLabel, monthStart, todayTW } from "@/lib/dates";
@@ -13,7 +13,7 @@ import { StoreSelect } from "@/components/StoreSelect";
 import { BadIcon, CrossIcon, Delta, KpiAdj, Meter, OkIcon, TierTag } from "@/components/ui";
 
 export default async function StorePage({ params, searchParams }: { params: Promise<{ code: string }>; searchParams: Promise<{ month?: string }> }) {
-  await requireUser();
+  const sc = await getScope();
   const { code } = await params;
   const sp = await searchParams;
   const stores = await listStores();
@@ -47,7 +47,7 @@ export default async function StorePage({ params, searchParams }: { params: Prom
     sql<E[]>`select store_id, item_id, target, target_met, target_auto, a_end from kpi_entries where month = ${monthStart(prevMonth)}`,
     addonRateByPoint(month), addonRateByPoint(prevMonth), getRules(),
   ]);
-  const activeStores = stores.filter((s) => s.is_active);
+  const activeStores = stores.filter((s) => s.is_active && sc.viewStoreIds.has(s.id));
   const activeItems = items.filter((i) => i.is_active);
   const carryOn = month >= CARRY_TARGET.from;
   const targetData = (st: (typeof stores)[number]): TargetCardData => {
@@ -94,7 +94,7 @@ export default async function StorePage({ params, searchParams }: { params: Prom
           </p>
         </div>
         <div className="actions">
-          <StoreSelect code={store.code} stores={stores.filter((s) => s.is_active).map((s) => ({ code: s.code, name: s.name }))} />
+          <StoreSelect code={store.code} stores={(activeStores.some((s) => s.id === store.id) ? activeStores : [store, ...activeStores]).map((s) => ({ code: s.code, name: s.name }))} />
           <MonthSelect month={month} months={months} />
           <Link className="btn" href={`/bonus/report?month=${month}&store=${store.code}`}>門市獎金報表</Link>
         </div>
@@ -123,7 +123,7 @@ export default async function StorePage({ params, searchParams }: { params: Prom
           <span className="label">KPI 加減</span>
           <span className="value num"><KpiAdj value={cur?.kpi?.adjust} applies={store.kpi_adjust} /></span>
           <span className="meta">
-            {cur?.kpi ? <span>達標 {cur.kpi.met.length} 項・未達 {cur.kpi.missed.length} 項{cur.kpi.pending.length ? `・未填 ${cur.kpi.pending.length} 項` : ""}</span> : <span>小港、鳳杉不列入</span>}
+            {cur?.kpi ? <span>達標 {cur.kpi.met.length} 項・未達 {cur.kpi.missed.length} 項{cur.kpi.pending.length ? `・未填 ${cur.kpi.pending.length} 項` : ""}</span> : <span>{store.kpi_adjust ? "尚無資料" : "本店不列入 KPI 加減"}</span>}
           </span>
         </div>
       </section>
@@ -247,7 +247,7 @@ export default async function StorePage({ params, searchParams }: { params: Prom
           <h2 style={{ margin: 0 }}>{Number(month.slice(5))} 月目標圖（月初傳給門市）</h2>
           <span className="muted small">日均毛利目標與檻數、各項 KPI 目標、個人毛利目標，並依上個月結果加上勉勵。目標改完後重新整理這頁就會更新。</span>
           <span className="spacer" />
-          <DownloadButtons month={month} suffix="目標" zipName="門市月初目標"
+          <DownloadButtons month={month} suffix="目標" zipName={`${sc.label}_門市月初目標`}
             current={{ id: "target-current", file: `${store.code}-${store.name}` }}
             all={activeStores.map((s) => ({ id: `target-all-${s.code}`, file: `${s.code}-${s.name}` }))} />
         </div>

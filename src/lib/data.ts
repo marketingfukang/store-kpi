@@ -15,10 +15,10 @@ export const getRules = cache(async (): Promise<Rules> => {
   return { ...DEFAULT_RULES, ...(row?.value ?? {}) };
 });
 
-export type Store = { id: number; code: string; name: string; kpi_adjust: boolean; is_active: boolean };
+export type Store = { id: number; code: string; name: string; kpi_adjust: boolean; is_active: boolean; region_id: number | null; is_franchise: boolean };
 
 export const listStores = cache(async () =>
-  sql<Store[]>`select id, code, name, kpi_adjust, is_active from stores order by code`);
+  sql<Store[]>`select id, code, name, kpi_adjust, is_active, region_id, is_franchise from stores order by code`);
 
 export type KpiItem = { id: number; name: string; unit: string | null; is_percent: boolean; counts_for_adjust: boolean; auto: string | null; sort_order: number; is_active: boolean };
 
@@ -138,32 +138,58 @@ export async function latestUploads(month: string) {
   return Object.fromEntries(rows.map((r) => [r.kind, r])) as Partial<Record<"pos_cashier" | "store_traffic" | "addon", UploadInfo>>;
 }
 
+export type SourceKind = "pos_cashier" | "store_traffic" | "addon";
+export type Source = { upload_id: number; as_of: string | null };
+
+/**
+ * 每家店、每種報表用哪一份上傳：該店有資料、截止日最新（同一天取最後上傳）的那一份。
+ * 各區督導分別匯入自己的門市，彼此不會互相取代。
+ */
+export const storeSources = cache(async (month: string): Promise<Record<SourceKind, Map<number, Source>>> => {
+  const m = monthStart(month);
+  const rows = await sql<{ kind: SourceKind; store_id: number; upload_id: number; as_of: string | null }[]>`
+    with ups as (select id, kind, as_of from uploads where month = ${m} and kind in ('pos_cashier', 'store_traffic', 'addon')),
+    x as (
+      select distinct 'pos_cashier' as kind, store_id, upload_id from pos_cashier_rows where upload_id in (select id from ups)
+      union all select distinct 'store_traffic', store_id, upload_id from store_traffic_rows where upload_id in (select id from ups)
+      union all select distinct 'addon', store_id, upload_id from addon_rows where upload_id in (select id from ups)
+    )
+    select distinct on (x.kind, x.store_id) x.kind, x.store_id, x.upload_id, u.as_of
+    from x join ups u on u.id = x.upload_id
+    order by x.kind, x.store_id, u.as_of desc nulls last, u.id desc`;
+  const out: Record<SourceKind, Map<number, Source>> = { pos_cashier: new Map(), store_traffic: new Map(), addon: new Map() };
+  for (const r of rows) out[r.kind].set(r.store_id, { upload_id: r.upload_id, as_of: r.as_of });
+  return out;
+});
+
 /**
  * 加購率依匯入的截止日分到三個追蹤點：截止日 1～10 號 → 10 日、11～20 號 → 20 日、21 號以後 → 月底。
- * 每個追蹤點用該區間最新的一份 2B有加價購的銷售明細 ÷ 同區間最新的來客數（2B營業收入統計，沒有就用 2B個人績效統計的交易次數）。
+ * 每店每個追蹤點用該區間最新的一份 2B有加價購的銷售明細 ÷ 同區間最新的來客數（2B營業收入統計，沒有就用 2B個人績效統計的交易次數）。
  */
 export type AddonPoint = "a10" | "a20" | "a_end";
 export const addonRateByPoint = cache(async (month: string): Promise<Map<number, Partial<Record<AddonPoint, number>>>> => {
-  const ups = await sql<{ id: number; kind: string; as_of: string }[]>`
-    select id, kind, as_of from uploads
-    where month = ${monthStart(month)} and kind in ('addon', 'store_traffic', 'pos_cashier') and as_of is not null
-    order by as_of desc, id desc`;
+  const m = monthStart(month);
+  type R = { id: number; as_of: string; store_id: number; n: number };
+  const [inv, cust, tx] = await Promise.all([
+    sql<R[]>`select u.id, u.as_of, r.store_id, sum(r.invoices)::int as n from addon_rows r join uploads u on u.id = r.upload_id
+      where u.month = ${m} and u.as_of is not null group by 1, 2, 3`,
+    sql<R[]>`select u.id, u.as_of, r.store_id, sum(r.customers)::int as n from store_traffic_rows r join uploads u on u.id = r.upload_id
+      where u.month = ${m} and u.as_of is not null group by 1, 2, 3`,
+    sql<R[]>`select u.id, u.as_of, r.store_id, sum(r.transactions)::int as n from pos_cashier_rows r join uploads u on u.id = r.upload_id
+      where u.month = ${m} and u.as_of is not null group by 1, 2, 3`,
+  ]);
   const pointOf = (asOf: string): AddonPoint => { const d = Number(asOf.slice(8, 10)); return d <= 10 ? "a10" : d <= 20 ? "a20" : "a_end"; };
-  const pick = (kind: string, p: AddonPoint) => ups.find((u) => u.kind === kind && pointOf(u.as_of) === p)?.id ?? null;
+  const latest = (list: R[], storeId: number, p: AddonPoint) => list
+    .filter((r) => r.store_id === storeId && pointOf(r.as_of) === p)
+    .sort((a, b) => b.as_of.localeCompare(a.as_of) || b.id - a.id)[0];
   const out = new Map<number, Partial<Record<AddonPoint, number>>>();
-  for (const p of ["a10", "a20", "a_end"] as AddonPoint[]) {
-    const addon = pick("addon", p);
-    if (!addon) continue;
-    const traffic = pick("store_traffic", p), pos = pick("pos_cashier", p);
-    const [inv, cust] = await Promise.all([
-      sql<{ store_id: number; n: number }[]>`select store_id, sum(invoices)::int as n from addon_rows where upload_id = ${addon} group by store_id`,
-      traffic ? sql<{ store_id: number; n: number }[]>`select store_id, sum(customers)::int as n from store_traffic_rows where upload_id = ${traffic} group by store_id`
-        : pos ? sql<{ store_id: number; n: number }[]>`select store_id, sum(transactions)::int as n from pos_cashier_rows where upload_id = ${pos} group by store_id` : [],
-    ]);
-    for (const r of inv) {
-      const c = cust.find((x) => x.store_id === r.store_id)?.n;
+  for (const storeId of new Set(inv.map((r) => r.store_id))) {
+    for (const p of ["a10", "a20", "a_end"] as AddonPoint[]) {
+      const a = latest(inv, storeId, p);
+      if (!a) continue;
+      const c = latest(cust, storeId, p)?.n ?? latest(tx, storeId, p)?.n;
       if (!c) continue;
-      out.set(r.store_id, { ...out.get(r.store_id), [p]: r.n / c });
+      out.set(storeId, { ...out.get(storeId), [p]: a.n / c });
     }
   }
   return out;
@@ -173,6 +199,7 @@ export const addonRateByPoint = cache(async (month: string): Promise<Map<number,
 
 export type StoreFig = Store & {
   dailyTarget: number | null;
+  asOf: string | null;           // 這家店 2B個人績效統計的截止日
   days: number | null;
   daysAuto: boolean;
   gp: number | null;
@@ -203,37 +230,43 @@ export type MonthFigures = {
 
 async function computeStoreFigures(month: string, rules: Rules): Promise<MonthFigures> {
   const m = monthStart(month);
-  const [stores, uploads, items] = await Promise.all([listStores(), latestUploads(month), listKpiItems()]);
-  const pos = uploads.pos_cashier, traffic = uploads.store_traffic, addon = uploads.addon;
+  const [stores, uploads, items, src] = await Promise.all([listStores(), latestUploads(month), listKpiItems(), storeSources(month)]);
+  const ids = (k: SourceKind) => [...new Set([...src[k].values()].map((v) => v.upload_id))];
+  const mine = <T extends { upload_id: number; store_id: number }>(k: SourceKind, rows: T[]) =>
+    rows.filter((r) => src[k].get(r.store_id)?.upload_id === r.upload_id);
 
   const [sm, posSum, trafficRows, addonRows, kpiRows] = await Promise.all([
     sql<{ store_id: number; daily_target: number | null; days_override: number | null; chronic_target: number | null; chronic_actual: number | null; gross_profit_manual: number | null; customers_manual: number | null }[]>`
       select store_id, daily_target, days_override, chronic_target, chronic_actual, gross_profit_manual, customers_manual
       from store_months where month = ${m}`,
-    pos ? sql<{ store_id: number; gp: number; tx: number }[]>`
-      select store_id, sum(gross_profit) as gp, sum(transactions)::int as tx from pos_cashier_rows where upload_id = ${pos.id} group by store_id` : [],
-    traffic ? sql<{ store_id: number; customers: number | null; gross_profit: number | null }[]>`
-      select store_id, sum(customers)::int as customers, sum(gross_profit) as gross_profit from store_traffic_rows where upload_id = ${traffic.id} group by store_id` : [],
-    addon ? sql<{ store_id: number; invoices: number }[]>`
-      select store_id, sum(invoices)::int as invoices from addon_rows where upload_id = ${addon.id} group by store_id` : [],
+    sql<{ upload_id: number; store_id: number; gp: number; tx: number }[]>`
+      select upload_id, store_id, sum(gross_profit) as gp, sum(transactions)::int as tx from pos_cashier_rows
+      where upload_id = any(${ids("pos_cashier")}::int[]) group by 1, 2`,
+    sql<{ upload_id: number; store_id: number; customers: number | null; gross_profit: number | null }[]>`
+      select upload_id, store_id, sum(customers)::int as customers, sum(gross_profit) as gross_profit from store_traffic_rows
+      where upload_id = any(${ids("store_traffic")}::int[]) group by 1, 2`,
+    sql<{ upload_id: number; store_id: number; invoices: number }[]>`
+      select upload_id, store_id, sum(invoices)::int as invoices from addon_rows
+      where upload_id = any(${ids("addon")}::int[]) group by 1, 2`,
     sql<{ store_id: number; item_id: number; target: number | null; target_met: boolean; a_end: number | null }[]>`
       select store_id, item_id, target, target_met, a_end from kpi_entries where month = ${m}`,
   ]);
 
   const smBy = new Map(sm.map((r) => [r.store_id, r]));
-  const posBy = new Map(posSum.map((r) => [r.store_id, r]));
-  const trBy = new Map(trafficRows.map((r) => [r.store_id, r]));
-  const adBy = new Map(addonRows.map((r) => [r.store_id, r.invoices]));
+  const posBy = new Map(mine("pos_cashier", posSum).map((r) => [r.store_id, r]));
+  const trBy = new Map(mine("store_traffic", trafficRows).map((r) => [r.store_id, r]));
+  const adBy = new Map(mine("addon", addonRows).map((r) => [r.store_id, r.invoices]));
   const adjustItems = items.filter((i) => i.is_active && i.counts_for_adjust);
   const addonItem = items.find((i) => i.auto === "addon_rate");
-  const asOfDay = pos?.as_of ? Math.min(Number(pos.as_of.slice(8, 10)), daysInMonth(month)) : null;
 
   const out: StoreFig[] = [];
   for (const st of stores) {
     const s = smBy.get(st.id);
     const p = posBy.get(st.id);
     const tr = trBy.get(st.id);
-    const hasPos = !!pos && !!p;
+    const hasPos = !!p;
+    const asOf = src.pos_cashier.get(st.id)?.as_of ?? null;
+    const asOfDay = asOf ? Math.min(Number(asOf.slice(8, 10)), daysInMonth(month)) : null;
     if (!st.is_active && !s && !p) continue;
 
     const days = s?.days_override ?? asOfDay ?? null;
@@ -256,7 +289,7 @@ async function computeStoreFigures(month: string, rules: Rules): Promise<MonthFi
     const gpMismatch = hasPos && tr?.gross_profit != null && Math.abs(p!.gp - tr.gross_profit) > 1 ? p!.gp - tr.gross_profit : null;
 
     out.push({
-      ...st, dailyTarget, days, daysAuto: s?.days_override == null && days != null,
+      ...st, dailyTarget, asOf, days, daysAuto: s?.days_override == null && days != null,
       gp, gpSource, dailyActual, achievement: ratio(dailyActual, dailyTarget), tier,
       customers, customersSource, dailyCustomers: customers != null && days ? customers / days : null,
       trafficGp: tr?.gross_profit ?? null, gpMismatch,
@@ -266,7 +299,8 @@ async function computeStoreFigures(month: string, rules: Rules): Promise<MonthFi
       chronicTarget: s?.chronic_target ?? null, chronicActual: s?.chronic_actual ?? null,
     });
   }
-  return { month, asOf: pos?.as_of ?? null, uploads, stores: out };
+  const asOfs = out.map((x) => x.asOf).filter((x): x is string => !!x).sort();
+  return { month, asOf: asOfs[asOfs.length - 1] ?? null, uploads, stores: out };
 }
 
 export const storeFigures = cache(async (month: string) => computeStoreFigures(month, await getRules()));
@@ -302,8 +336,8 @@ export type PersonFig = {
 
 export const peopleFigures = cache(async (month: string): Promise<PersonFig[]> => {
   const m = monthStart(month);
-  const [rules, figs] = await Promise.all([getRules(), storeFigures(month)]);
-  const pos = figs.uploads.pos_cashier;
+  const [rules, figs, src] = await Promise.all([getRules(), storeFigures(month), storeSources(month)]);
+  const posPairs = [...src.pos_cashier.entries()];
 
   const [rows, aliases, gpRows, extras] = await Promise.all([
     sql<{ id: number; code: string; name: string; left_on: string | null; store_id: number | null; title: string | null; shift: string | null; level: number; ratio_override: number | null; target: number | null; eligible: boolean; needs_review: boolean; note: string | null; in_roster: boolean }[]>`
@@ -311,12 +345,14 @@ export const peopleFigures = cache(async (month: string): Promise<PersonFig[]> =
       from employee_months em join employees e on e.id = em.employee_id
       where em.month = ${m}`,
     sql<{ alias_code: string; employee_id: number }[]>`select alias_code, employee_id from employee_aliases`,
-    pos ? sql<{ employee_id: number; store_id: number; gp: number }[]>`
+    posPairs.length ? sql<{ employee_id: number; store_id: number; gp: number }[]>`
       select coalesce(e.id, a.employee_id) as employee_id, r.store_id, sum(r.gross_profit) as gp
       from pos_cashier_rows r
+      join unnest(${posPairs.map(([, v]) => v.upload_id)}::int[], ${posPairs.map(([k]) => k)}::int[]) as c(upload_id, store_id)
+        on c.upload_id = r.upload_id and c.store_id = r.store_id
       left join employees e on e.code = r.emp_code
       left join employee_aliases a on a.alias_code = r.emp_code
-      where r.upload_id = ${pos.id} and coalesce(e.id, a.employee_id) is not null
+      where coalesce(e.id, a.employee_id) is not null
       group by 1, 2` : [],
     sql<{ employee_id: number; item_id: number; amount: number }[]>`
       select employee_id, item_id, amount from bonus_amounts where month = ${m}`,

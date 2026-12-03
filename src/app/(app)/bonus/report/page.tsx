@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireUser } from "@/lib/auth";
+import { getScope, personInView } from "@/lib/scope";
 import { sql } from "@/lib/db";
 import { availableMonths, defaultMonth, ensureMonth, listKpiItems } from "@/lib/data";
 import { bonusContext } from "@/lib/bonus";
@@ -10,16 +10,16 @@ import { NoStoreCard, ReportCard, type ReportKpi } from "./ReportCard";
 import { DownloadButtons } from "@/components/DownloadButtons";
 
 export default async function ReportPage({ searchParams }: { searchParams: Promise<{ month?: string; store?: string }> }) {
-  await requireUser();
+  const sc = await getScope();
   const sp = await searchParams;
   const month = isMonth(sp.month) ? sp.month : await defaultMonth();
   await ensureMonth(month);
   const [months, ctx, items, entries] = await Promise.all([
-    availableMonths(), bonusContext(month), listKpiItems(),
+    availableMonths(), bonusContext(month, { storeIds: sc.viewStoreIds, person: (p) => personInView(sc, p) }), listKpiItems(),
     sql<{ store_id: number; item_id: number; target: number | null; target_met: boolean; a_end: number | null }[]>`
       select store_id, item_id, target, target_met, a_end from kpi_entries where month = ${monthStart(month)}`,
   ]);
-  const stores = ctx.figs.stores.filter((s) => s.is_active);
+  const stores = ctx.stores.filter((s) => s.is_active);
   // 第 13 張：沒有本店的人（督導、支援、離職）
   const NONE = { code: "none", name: "沒有本店，不領團體獎金", file: "沒有本店_不領團體獎金" };
   const noStore = sp.store === NONE.code;
@@ -50,7 +50,7 @@ export default async function ReportPage({ searchParams }: { searchParams: Promi
     <>
       <div className="head">
         <div>
-          <h1>{Number(month.slice(5))} 月門市獎金報表</h1>
+          <h1>{Number(month.slice(5))} 月門市獎金報表・{sc.label}</h1>
           <p className="sub">選門市後下載圖片，直接傳到門市的 LINE 群組。{ctx.draftReasons.length > 0 && `目前為草稿（${ctx.draftReasons.join("、")}尚未加入）。`}</p>
         </div>
       </div>
@@ -62,7 +62,7 @@ export default async function ReportPage({ searchParams }: { searchParams: Promi
         <MonthSelect month={month} months={months} suffix="業績獎金" />
         <StoreSelect code={noStore ? NONE.code : store?.code ?? ""} stores={options} param="store" />
         <span className="spacer" />
-        {(store || noStore) && <DownloadButtons month={month} current={{ id: "report-current", file: store ? `${store.code}-${store.name}` : NONE.file }} all={all} />}
+        {(store || noStore) && <DownloadButtons month={month} current={{ id: "report-current", file: store ? `${store.code}-${store.name}` : NONE.file }} all={all} zipName={`${sc.label}_門市獎金報表`} />}
       </div>
       <div style={{ overflowX: "auto" }}>
         {noStore ? noStoreCard("report-current") : store ? cardFor(store, "report-current") : <div className="card empty">還沒有門市</div>}

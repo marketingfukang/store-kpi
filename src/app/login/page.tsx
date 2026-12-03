@@ -15,7 +15,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="mascot" src="/mascot.webp" alt="" />
         <div style={{ display: "grid", gap: 6 }}>
-          <h1 style={{ fontSize: 24 }}>中南部門市營運管理</h1>
+          <h1 style={{ fontSize: 24 }}>富康門市營運管理</h1>
           <p className="muted" style={{ margin: 0 }}>日均毛利、KPI 與業績獎金</p>
         </div>
         {error && <div className="notice error">{error}</div>}

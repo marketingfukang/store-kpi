@@ -11,11 +11,12 @@ export type AppUser = {
   display_name: string | null;
   picture_url: string | null;
   role: Role;
+  region_id: number | null;   // 督導所屬區；管理者可空白（看全部）
 };
 
 export const ROLE_LABEL: Record<Role, string> = {
   admin: "管理者",
-  member: "主管",
+  member: "督導",
   pending: "等待開通",
   disabled: "已停用",
 };
@@ -24,7 +25,7 @@ export const getCurrentUser = cache(async (): Promise<AppUser | null> => {
   const id = await readSessionUserId();
   if (!id) return null;
   const rows = await sql<AppUser[]>`
-    select id, line_user_id, display_name, picture_url, role from app_users where id = ${id}`;
+    select id, line_user_id, display_name, picture_url, role, region_id from app_users where id = ${id}`;
   return rows[0] ?? null;
 });
 

@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { assertUser } from "@/lib/auth";
+import { actionScope, assertStores } from "@/lib/scope";
 import { sql } from "@/lib/db";
 import { addMonths, isMonth, monthStart } from "@/lib/dates";
 import { syncCarryTargets } from "@/lib/data";
@@ -18,8 +18,9 @@ const MET = /^(已?達標|ok|v|✓)$/i;
  */
 export async function saveKpiCells(month: string, cells: KpiCell[]): Promise<{ ok: boolean; error?: string; saved?: number }> {
   try {
-    await assertUser();
+    const sc = await actionScope();
     if (!isMonth(month)) return { ok: false, error: "月份錯誤" };
+    assertStores(sc, cells.map((c) => c.storeId));
     const m = monthStart(month);
     const items = new Map((await sql<{ id: number; is_percent: boolean; name: string }[]>`select id, is_percent, name from kpi_items`).map((i) => [i.id, i]));
     const errors: string[] = [];

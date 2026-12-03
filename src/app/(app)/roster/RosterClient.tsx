@@ -12,8 +12,8 @@ const LEVELS = ["零階", "一階", "二階", "三階"];
 const TITLES = ["店長", "副店長", "藥師", "門市人員", "兼職人員", "督導", "支援"];
 const SHIFTS = ["早班", "晚班", "大夜", "輪班", "早班PT", "晚班PT"];
 
-export function RosterClient({ month, stores, people, gone, alerts, supportCheck, posInfo, hasPos }: {
-  month: string; stores: Store[]; people: PersonFig[]; gone: PersonFig[]; alerts: Alert[]; supportCheck: number; posInfo: string; hasPos: boolean;
+export function RosterClient({ month, stores, editStores, readOnly, people, gone, alerts, supportCheck, posInfo, hasPos }: {
+  month: string; stores: Store[]; editStores: Store[]; readOnly: boolean; people: PersonFig[]; gone: PersonFig[]; alerts: Alert[]; supportCheck: number; posInfo: string; hasPos: boolean;
 }) {
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -57,13 +57,13 @@ export function RosterClient({ month, stores, people, gone, alerts, supportCheck
 
       <section className="card">
         <div className="card-head"><h2>需要處理</h2><span className="muted small">{posInfo}</span></div>
-        <div className="alerts">
+        <fieldset className="ro alerts" disabled={readOnly}>
           {alerts.map((a) => <AlertRow key={a.key} a={a} month={month} stores={stores} run={run} storeName={storeName} />)}
           {hasPos && !alerts.some((a) => a.type === "support") && (
             <div className="alert ok"><OkIcon size={20} /><div><div className="t">本月沒有「支援店毛利高於本店」的人</div><div className="d">有跨店支援的 {supportCheck} 人，歸屬都等於本店</div></div><div /></div>
           )}
           {!hasPos && alerts.length === 0 && <div className="alert info"><InfoIcon /><div className="d">本月還沒有 POS 資料，匯入後會檢查同一人兩個員編、支援店毛利、沒有毛利或目標的人。</div><div /></div>}
-        </div>
+        </fieldset>
       </section>
 
       <section className="card">
@@ -73,13 +73,13 @@ export function RosterClient({ month, stores, people, gone, alerts, supportCheck
             {status && <span className={`saving${pending ? " busy" : ""}`} style={status.ok ? undefined : { color: "var(--bad-text)" }}><i />{status.text}</span>}
             <input className="input" placeholder="搜尋姓名或員編" value={query} onChange={(e) => setQuery(e.target.value)} style={{ width: 170, height: 34 }} />
             <button className="btn sm" onClick={() => setOpen(allOpen ? new Set() : new Set(groups.map((g) => g.key)))}>{allOpen ? "全部收合" : "全部展開"}</button>
-            <button className="btn sm primary" onClick={() => setAdding((v) => !v)}>＋ 新增人員</button>
+            {!readOnly && <button className="btn sm primary" onClick={() => setAdding((v) => !v)}>＋ 新增人員</button>}
           </div>
         </div>
 
-        {adding && <AddForm month={month} stores={stores} onDone={() => setAdding(false)} run={run} />}
+        {adding && !readOnly && <AddForm month={month} stores={editStores} onDone={() => setAdding(false)} run={run} />}
 
-        <div className="table-wrap">
+        <fieldset className="ro table-wrap" disabled={readOnly}>
           <table style={{ minWidth: 1080 }}>
             <thead><tr>
               <th>員編</th><th>姓名</th><th>職稱</th><th>主要班別</th><th>本店</th><th className="c">考核</th>
@@ -105,13 +105,13 @@ export function RosterClient({ month, stores, people, gone, alerts, supportCheck
                         {g.people.length} 人{g.code ? `・計獎 ${el.length} 人${hasPos ? `・個人達標 ${hit}／${el.length}` : ""}` : "・可能是督導、支援人員、離職人員"}
                       </td>
                     </tr>
-                    {isOpen && list.map((p) => <PersonRow key={p.id} p={p} stores={stores} save={save} run={run} month={month} />)}
+                    {isOpen && list.map((p) => <PersonRow key={p.id} p={p} stores={editStores.some((s) => s.id === p.storeId) || p.storeId == null ? editStores : [...editStores, ...stores.filter((s) => s.id === p.storeId)]} save={save} run={run} month={month} />)}
                   </FragmentRows>
                 );
               })}
             </tbody>
           </table>
-        </div>
+        </fieldset>
         {gone.length > 0 && (
           <div className="muted small" style={{ marginTop: 10 }}>
             已離職、不在 {Number(month.slice(5))} 月名冊，但本月還有獎金或 POS 業績（會列在獎金頁的「沒有本店，不領團體獎金」）：

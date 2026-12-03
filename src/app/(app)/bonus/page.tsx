@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireUser } from "@/lib/auth";
+import { getScope, personInView } from "@/lib/scope";
 import { availableMonths, defaultMonth, ensureMonth } from "@/lib/data";
 import { bonusContext } from "@/lib/bonus";
 import { daysInMonth, isMonth } from "@/lib/dates";
@@ -9,12 +9,12 @@ import { OkIcon, TodoIcon, WarnIcon } from "@/components/ui";
 import { BonusTable } from "./BonusTable";
 
 export default async function BonusPage({ searchParams }: { searchParams: Promise<{ month?: string }> }) {
-  await requireUser();
+  const sc = await getScope();
   const sp = await searchParams;
   const month = isMonth(sp.month) ? sp.month : await defaultMonth();
   await ensureMonth(month);
-  const [months, ctx] = await Promise.all([availableMonths(), bonusContext(month)]);
-  const { figs, people, items, checks } = ctx;
+  const [months, ctx] = await Promise.all([availableMonths(), bonusContext(month, { storeIds: sc.viewStoreIds, person: (p) => personInView(sc, p) })]);
+  const { stores, people, items, checks } = ctx;
   const m = Number(month.slice(5));
 
   const team = people.reduce((a, p) => a + p.teamBonus, 0);
@@ -22,7 +22,7 @@ export default async function BonusPage({ searchParams }: { searchParams: Promis
   const itemCount = (id: number) => people.filter((p) => p.extras[id]).length;
   const total = people.reduce((a, p) => a + p.total, 0);
   const winners = people.filter((p) => p.teamBonus > 0).length;
-  const hitStores = figs.stores.filter((s) => (s.tier?.tier ?? 0) > 0).length;
+  const hitStores = stores.filter((s) => (s.tier?.tier ?? 0) > 0).length;
   const doneCount = checks.filter((c) => c.state === "done").length;
 
   return (
@@ -30,7 +30,7 @@ export default async function BonusPage({ searchParams }: { searchParams: Promis
       <div className="head">
         <div>
           <h1>
-            {m} 月業績獎金
+            {m} 月業績獎金・{sc.label}
             <span className="tag" style={{ fontSize: 14, marginLeft: 10, padding: "2px 10px", verticalAlign: 5 }}>📅 {ctx.payDate} 發放</span>
           </h1>
           <p className="sub">業績期間 {m}/1–{m}/{daysInMonth(month)}・團體獎金依 {m} 月 POS 計算；其他獎金依各自月份</p>
@@ -90,7 +90,8 @@ export default async function BonusPage({ searchParams }: { searchParams: Promis
 
       <BonusTable
         month={month}
-        stores={figs.stores.filter((s) => s.is_active).map((s) => ({
+        readOnly={!sc.canEdit}
+        stores={stores.filter((s) => s.is_active).map((s) => ({
           id: s.id, code: s.code, name: s.name, kpiAdjust: s.kpi_adjust,
           tier: s.tier?.tier ?? null, tierBonus: s.tier?.bonus ?? null, adjust: s.kpi?.adjust ?? null, base: s.base,
         }))}

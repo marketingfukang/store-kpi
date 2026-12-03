@@ -1,10 +1,9 @@
 import { redirect } from "next/navigation";
-import { requireUser } from "@/lib/auth";
-import { listStores } from "@/lib/data";
+import { getScope } from "@/lib/scope";
 
 export default async function StoresIndex() {
-  await requireUser();
-  const stores = await listStores();
+  const sc = await getScope();
+  const stores = sc.stores.filter((s) => sc.viewStoreIds.has(s.id));
   const first = stores.find((s) => s.is_active) ?? stores[0];
   if (!first) redirect("/settings");
   redirect(`/stores/${first.code}`);
