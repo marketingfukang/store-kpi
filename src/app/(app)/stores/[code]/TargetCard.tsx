@@ -150,7 +150,6 @@ export function TargetCard({ id, month, d, tierStep, tierBonuses, kpiStep, gener
           <thead><tr>
             <th style={{ ...th, textAlign: "left" }}>員編</th><th style={{ ...th, textAlign: "left" }}>姓名</th><th style={{ ...th, textAlign: "left" }}>職稱</th>
             <th style={{ ...th, background: C.primary }}>{m} 月個人毛利目標</th>
-            <th style={th}>{pm} 月目標</th><th style={th}>{pm} 月實際（含支援）</th><th style={th}>{pm} 月達成率</th>
             <th style={{ ...th, textAlign: "center" }}>勉勵</th>
           </tr></thead>
           <tbody>
@@ -164,20 +163,17 @@ export function TargetCard({ id, month, d, tierStep, tierBonuses, kpiStep, gener
                   <td style={{ ...td, fontSize: 16, fontWeight: 700, background: "#F4F6F7" }}>
                     {s.target ? fmtInt(s.target) : <span style={{ fontSize: 13, fontWeight: 400, color: C.ink2 }}>{s.eligible ? "未設定" : "不計獎"}</span>}
                   </td>
-                  <td style={td}>{s.prevTarget ? fmtInt(s.prevTarget) : "—"}</td>
-                  <td style={td}>{s.prevActual != null ? fmtInt(s.prevActual) : "—"}</td>
-                  <td style={{ ...td, fontWeight: 700, color: ok == null ? C.ink2 : ok ? C.good : C.bad }}>{s.prevAch == null ? "—" : `${(s.prevAch * 100).toFixed(1)}%`}</td>
                   <td style={{ ...td, textAlign: "center" }}><Cheer ok={ok} text={ok == null ? (s.prevActual == null ? "新的一個月，加油！" : undefined) : undefined} /></td>
                 </tr>
               );
             })}
-            {d.staff.length === 0 && <tr><td colSpan={8} style={{ ...td, textAlign: "center", color: C.ink2 }}>名冊裡沒有本店人員</td></tr>}
+            {d.staff.length === 0 && <tr><td colSpan={5} style={{ ...td, textAlign: "center", color: C.ink2 }}>名冊裡沒有本店人員</td></tr>}
           </tbody>
         </table>
       </div>
 
       <div style={{ display: "flex", justifyContent: "space-between", gap: 16, padding: "10px 24px 14px", fontSize: 12, color: C.ink2, background: C.soft }}>
-        <span>檻數：日均毛利達目標為一檻，之後每多 {fmtInt(tierStep)} 元升一檻。個人毛利包含到其他門市支援的毛利。上個月達標「繼續維持」、未達標「加緊努力」。</span>
+        <span>檻數：日均毛利達目標為一檻，之後每多 {fmtInt(tierStep)} 元升一檻。個人毛利包含到其他門市支援的毛利。勉勵依上個月個人目標達成與否：上個月達標「繼續維持」、未達標「加緊努力」。</span>
         <span style={{ whiteSpace: "nowrap" }}>產生於 {generated}</span>
       </div>
     </div>
