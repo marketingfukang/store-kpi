@@ -65,10 +65,11 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
   });
   const viewAsOf = viewFigs.map((s) => s.asOf).filter((v): v is string => !!v).sort().pop();
   const asOfDay = viewAsOf ? Number(viewAsOf.slice(8, 10)) : null;
-  const share = (id: string) => (
+  const share = (id: string, audience: "manager" | "store") => (
     <KpiShareCard id={id} month={month} mode={point} items={activeItems} stores={shareStores} rules={rules} label={sc.label}
-      asOfDay={asOfDay} generated={todayTW().slice(5).replace("-", "/")} />
+      asOfDay={asOfDay} generated={todayTW().slice(5).replace("-", "/")} audience={audience} />
   );
+  const fileBase = `${month}_${sc.label}_KPI追蹤_${POINT_LABEL[point].replace(" ", "")}`;
 
   return (
     <>
@@ -82,13 +83,26 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
       <KpiGrid month={month} mode={mode} items={activeItems} stores={stores} readOnly={!sc.canEdit} />
       <section className="card stack">
         <div className="row">
-          <h2 style={{ margin: 0 }}>傳給門市的圖・{POINT_LABEL[point]}</h2>
-          <span className="muted small">上面切換「10 日實際／20 日實際／月底實際」，這張圖就跟著換。修改要先按「儲存」才會出現在圖上。</span>
+          <h2 style={{ margin: 0 }}>KPI 追蹤圖・{POINT_LABEL[point]}</h2>
+          <span className="muted small">上面切換「10 日實際／20 日實際／月底實際」，圖就跟著換。修改要先按「儲存」才會出現在圖上。</span>
           <span className="spacer" />
-          <ShareButton target="kpi-share" file={`${month}_${sc.label}_KPI追蹤_${POINT_LABEL[point].replace(" ", "")}.png`} />
+          <ShareButton target="kpi-share" file={`${fileBase}_主管版.png`} label="下載 KPI 追蹤圖（傳給主管）" />
+          <ShareButton target="kpi-share-store" file={`${fileBase}_門市版.png`} label="下載 KPI 追蹤圖（傳給門市）" primary />
         </div>
-        <div style={{ overflowX: "auto" }}>{share("kpi-share")}</div>
+        <details>
+          <summary className="small" style={{ cursor: "pointer", fontWeight: 600 }}>預覽：傳給主管（完整，含毛利目標、達成檻數）</summary>
+          <div style={{ overflowX: "auto", marginTop: 10 }}>{share("kpi-share-preview", "manager")}</div>
+        </details>
+        <details open>
+          <summary className="small" style={{ cursor: "pointer", fontWeight: 600 }}>預覽：傳給門市（不顯示毛利目標、達成檻數）</summary>
+          <div style={{ overflowX: "auto", marginTop: 10 }}>{share("kpi-share-store-preview", "store")}</div>
+        </details>
       </section>
+      {/* 下載用：畫面外預先排好兩個版本（預覽收合時也能下載） */}
+      <div aria-hidden style={{ position: "fixed", left: -20000, top: 0, display: "grid", gap: 20 }}>
+        {share("kpi-share", "manager")}
+        {share("kpi-share-store", "store")}
+      </div>
     </>
   );
 }

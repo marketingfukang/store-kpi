@@ -107,6 +107,8 @@ export function KpiGrid({ month, mode, items, stores, readOnly = false }: { mont
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
   const n = Object.keys(dirty).length;
+  // 這一區沒有門市適用 KPI 加減就不顯示那一欄
+  const showAdjust = stores.some((s) => s.kpiAdjust);
 
   useEffect(() => {
     const warn = (e: BeforeUnloadEvent) => { if (Object.keys(dirty).length) e.preventDefault(); };
@@ -202,7 +204,7 @@ export function KpiGrid({ month, mode, items, stores, readOnly = false }: { mont
                 </th>
               ))}
               <th className="r">慢箋<small>{mode === "target" ? "目標" : "月底實際"}</small></th>
-              {mode === "a_end" && <th className="r">KPI 加減</th>}
+              {mode === "a_end" && showAdjust && <th className="r">KPI 加減</th>}
             </tr>
           </thead>
           <tbody>
@@ -274,7 +276,7 @@ export function KpiGrid({ month, mode, items, stores, readOnly = false }: { mont
                       ? <Input dirty={dirty} h={h} s={s} keyName="store:chronic_actual" original={s.chronicActual == null ? "" : String(s.chronicActual)} />
                       : <span className="faint">—</span>}
                 </td>
-                {mode === "a_end" && (
+                {mode === "a_end" && showAdjust && (
                   <td className="r num">
                     <KpiAdj value={s.adjust} applies={s.kpiAdjust} />
                     {s.kpiAdjust && s.pending > 0 && <div className="faint" style={{ fontSize: 11.5 }}>還有 {s.pending} 項未填</div>}
