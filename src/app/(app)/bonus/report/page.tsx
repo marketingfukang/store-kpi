@@ -43,7 +43,6 @@ export default async function ReportPage({ searchParams }: { searchParams: Promi
     <NoStoreCard id={id} month={month} staff={noStoreStaff} items={ctx.items.map((i) => ({ id: i.id, label: i.label }))}
       payDate={ctx.payDate} draft={ctx.draftReasons} generated={generated} />
   );
-  const options = [...stores.map((s) => ({ code: s.code, name: s.name })), { code: NONE.code, name: NONE.name }];
   const all = [...stores.map((s) => ({ id: `report-all-${s.code}`, file: `${s.code}-${s.name}` })), { id: "report-all-none", file: NONE.file }];
 
   return (
@@ -60,7 +59,9 @@ export default async function ReportPage({ searchParams }: { searchParams: Promi
       </div>
       <div className="row">
         <MonthSelect month={month} months={months} suffix="業績獎金" />
-        <StoreSelect code={noStore ? NONE.code : store?.code ?? ""} stores={options} param="store" />
+        <StoreSelect code={noStore ? NONE.code : store?.code ?? ""} param="store" regions={sc.regions} region={sc.view?.id ?? null}
+          stores={sc.stores.filter((s) => s.is_active).map((s) => ({ code: s.code, name: s.name, regionId: s.region_id }))}
+          extra={[{ code: NONE.code, name: NONE.name }]} />
         <span className="spacer" />
         {(store || noStore) && <DownloadButtons month={month} current={{ id: "report-current", file: store ? `${store.code}-${store.name}` : NONE.file }} all={all} zipName={`${sc.label}_門市獎金報表`} />}
       </div>

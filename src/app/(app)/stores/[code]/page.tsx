@@ -94,7 +94,8 @@ export default async function StorePage({ params, searchParams }: { params: Prom
           </p>
         </div>
         <div className="actions">
-          <StoreSelect code={store.code} stores={(activeStores.some((s) => s.id === store.id) ? activeStores : [store, ...activeStores]).map((s) => ({ code: s.code, name: s.name }))} />
+          <StoreSelect code={store.code} regions={sc.regions} region={sc.view?.id ?? null}
+            stores={sc.stores.filter((s) => s.is_active || s.id === store.id).map((s) => ({ code: s.code, name: s.name, regionId: s.region_id }))} />
           <MonthSelect month={month} months={months} />
           <Link className="btn" href={`/bonus/report?month=${month}&store=${store.code}`}>門市獎金報表</Link>
         </div>
