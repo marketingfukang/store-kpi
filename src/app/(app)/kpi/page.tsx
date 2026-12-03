@@ -22,8 +22,8 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
     availableMonths(),
     listKpiItems(),
     storeFigures(month),
-    sql<{ store_id: number; item_id: number; target: number | null; target_met: boolean; a10: number | null; a20: number | null; a_end: number | null; note: string | null }[]>`
-      select store_id, item_id, target, target_met, a10, a20, a_end, note from kpi_entries where month = ${m}`,
+    sql<{ store_id: number; item_id: number; target: number | null; target_met: boolean; target_auto: boolean; a10: number | null; a20: number | null; a_end: number | null; note: string | null }[]>`
+      select store_id, item_id, target, target_met, target_auto, a10, a20, a_end, note from kpi_entries where month = ${m}`,
     sql<{ store_id: number; daily_target: number | null; chronic_target: number | null; chronic_actual: number | null }[]>`
       select store_id, daily_target, chronic_target, chronic_actual from store_months where month = ${m}`,
     // 上個月的目標與月底實際（Google評論、社群人數的目標由它自動算；填目標時也當參考）
@@ -47,7 +47,7 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
       addonRate: s.addonRate, addonByPoint: addonPts.get(s.id) ?? {}, adjust: s.kpi?.adjust ?? null, pending: s.kpi?.pending.length ?? 0,
       entries: Object.fromEntries(entries.filter((e) => e.store_id === s.id).map((e) => [e.item_id, e])),
       autoTarget: Object.fromEntries(prevEnd.filter((p) => p.store_id === s.id && carryIds.has(p.item_id))
-        .map((p) => [p.item_id, p.a_end >= CARRY_TARGET.metAt ? `上月底 ${p.a_end}≥${CARRY_TARGET.metAt}` : `上月底 ${p.a_end}+${CARRY_TARGET.step}`])),
+        .map((p) => [p.item_id, p.a_end >= CARRY_TARGET.metAt ? `上月底 ${p.a_end}≥${CARRY_TARGET.metAt}→已達標` : `上月底 ${p.a_end}+${CARRY_TARGET.step}=${p.a_end + CARRY_TARGET.step}`])),
       history: pastFigs.map((pf, n) => {
         const f = pf.stores.find((x) => x.id === s.id);
         return { month: pastMonths[n], target: f?.dailyTarget ?? null, actual: f?.dailyActual ?? null };

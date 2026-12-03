@@ -83,8 +83,9 @@ export async function ensureMonth(month: string) {
     const [k] = await tx<{ n: number }[]>`select count(*)::int as n from kpi_entries where month = ${m}`;
     if (k.n === 0) {
       await tx`
-        insert into kpi_entries (month, store_id, item_id, target, target_met)
-        select ${m}::date, e.store_id, e.item_id, e.target, e.target_met
+        insert into kpi_entries (month, store_id, item_id, target, target_met, target_auto)
+        select ${m}::date, e.store_id, e.item_id, e.target, e.target_met,
+          ${month >= CARRY_TARGET.from} and i.name ~ ${CARRY_TARGET.pattern}
         from kpi_entries e join kpi_items i on i.id = e.item_id and i.is_active
         where e.month = (select max(month) from kpi_entries where month < ${m})
         on conflict do nothing`;
@@ -105,7 +106,7 @@ export async function ensureMonth(month: string) {
 
 /**
  * Google評論、社群人數的目標依上個月底實際自動算（規則見 CARRY_TARGET）。
- * 只改已經存在的那個月份資料，上個月底還沒填的店不動。
+ * 只改「自動」的目標（target_auto）；手動改過的不動。上個月底還沒填的店也不動。
  */
 export async function syncCarryTargets(month: string, tx: Tx | typeof sql = sql) {
   const { pattern, step, metAt, from } = CARRY_TARGET;
@@ -117,7 +118,7 @@ export async function syncCarryTargets(month: string, tx: Tx | typeof sql = sql)
       target_met = p.a_end >= ${metAt},
       updated_at = now()
     from kpi_entries p join kpi_items i on i.id = p.item_id
-    where e.month = ${m} and p.month = ${prev}
+    where e.month = ${m} and p.month = ${prev} and e.target_auto
       and p.store_id = e.store_id and p.item_id = e.item_id
       and p.a_end is not null and i.name ~ ${pattern}
       and (e.target_met is distinct from (p.a_end >= ${metAt})

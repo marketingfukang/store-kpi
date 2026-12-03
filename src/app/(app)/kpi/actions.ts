@@ -41,10 +41,17 @@ export async function saveKpiCells(month: string, cells: KpiCell[]): Promise<{ o
         const item = items.get(Number(idText));
         if (!item || !["target", "a10", "a20", "a_end"].includes(field)) continue;
 
+        // 輸入「自動」：改回用公式算（Google評論、社群人數）
+        if (field === "target" && /^自動$/.test(raw)) {
+          await tx`
+            insert into kpi_entries (month, store_id, item_id, target_auto) values (${m}, ${c.storeId}, ${item.id}, true)
+            on conflict (month, store_id, item_id) do update set target_auto = true, updated_at = now()`;
+          continue;
+        }
         if (field === "target" && MET.test(raw)) {
           await tx`
             insert into kpi_entries (month, store_id, item_id, target, target_met) values (${m}, ${c.storeId}, ${item.id}, null, true)
-            on conflict (month, store_id, item_id) do update set target = null, target_met = true, updated_at = now()`;
+            on conflict (month, store_id, item_id) do update set target = null, target_met = true, target_auto = false, updated_at = now()`;
           continue;
         }
         let v = raw === "" ? null : num(raw);
@@ -54,7 +61,7 @@ export async function saveKpiCells(month: string, cells: KpiCell[]): Promise<{ o
         if (field === "target") {
           await tx`
             insert into kpi_entries (month, store_id, item_id, target, target_met) values (${m}, ${c.storeId}, ${item.id}, ${v}, false)
-            on conflict (month, store_id, item_id) do update set target = excluded.target, target_met = false, updated_at = now()`;
+            on conflict (month, store_id, item_id) do update set target = excluded.target, target_met = false, target_auto = false, updated_at = now()`;
         } else {
           await tx`
             insert into kpi_entries (month, store_id, item_id, ${tx(field)}) values (${m}, ${c.storeId}, ${item.id}, ${v})
@@ -64,6 +71,8 @@ export async function saveKpiCells(month: string, cells: KpiCell[]): Promise<{ o
     });
     // 月底實際改了 → 下個月的 Google評論、社群人數目標跟著重算（下個月還沒開就不動）
     if (cells.some((c) => c.key.endsWith(":a_end"))) await syncCarryTargets(addMonths(month, 1));
+    // 本月有格子改回「自動」→ 馬上重算
+    if (cells.some((c) => c.key.endsWith(":target") && c.value.trim() === "自動")) await syncCarryTargets(month);
     revalidatePath("/", "layout");
     if (errors.length) return { ok: false, error: `部分沒有儲存：${errors.slice(0, 5).join("、")}`, saved: cells.length - errors.length };
     return { ok: true, saved: cells.length };

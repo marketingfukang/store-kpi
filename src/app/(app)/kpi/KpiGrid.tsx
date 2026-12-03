@@ -9,14 +9,14 @@ import { KpiAdj, BadIcon, OkIcon } from "@/components/ui";
 import { saveKpiCells, type KpiCell } from "./actions";
 
 export type Mode = "target" | "a10" | "a20" | "a_end";
-type Entry = { target: number | null; target_met: boolean; a10: number | null; a20: number | null; a_end: number | null; note: string | null };
+type Entry = { target: number | null; target_met: boolean; target_auto?: boolean; a10: number | null; a20: number | null; a_end: number | null; note: string | null };
 export type GridStore = {
   id: number; code: string; name: string; kpiAdjust: boolean;
   dailyTarget: number | null; dailyActual: number | null;
   chronicTarget: number | null; chronicActual: number | null;
   addonRate: number | null; addonByPoint: Partial<Record<Exclude<Mode, "target">, number>>; adjust: number | null; pending: number;
   entries: Record<number, Entry>;
-  autoTarget: Record<number, string>;   // 目標自動算的項目（Google評論、社群人數）→ 說明文字
+  autoTarget: Record<number, string>;   // 目標可用公式算的項目（Google評論、社群人數）→ 公式說明
   history: { month: string; target: number | null; actual: number | null }[];   // 前幾個月日均毛利（填目標時參考）
   prevItems: Record<number, { target: number | null; met: boolean; actual: number | null }>;   // 上個月各 KPI
 };
@@ -185,7 +185,7 @@ export function KpiGrid({ month, mode, items, stores }: { month: string; mode: M
         {msg && <span className={msg.ok ? "up small" : "down small"}>{msg.text}</span>}
         <button className="btn primary" disabled={!n || busy} onClick={save}>{busy ? "儲存中…" : n ? `儲存 ${n} 格修改` : "儲存"}</button>
       </div>
-      {mode === "target" && <div className="muted small">目標可以填數字，或填「已達標」。Google評論、社群人數的目標自動算：上個月底實際 +100，上個月底已達 500 的直接算「已達標」。加購率填 4 或 4% 都可以。下個月會自動沿用這個月的目標。每格下方的小字是前幾個月「目標 → 實際」，給你參考（綠字＝有達標、紅字＝沒達標）。</div>}
+      {mode === "target" && <div className="muted small">目標可以填數字，或填「已達標」。Google評論、社群人數的目標會自動填「上個月底實際 +100」（上個月底已達 500 的填「已達標」），也可以直接改成別的數字；改過的不會再被自動蓋掉，想改回公式就在格子裡輸入「自動」。加購率填 4 或 4% 都可以。下個月會自動沿用這個月的目標。每格下方的小字是前幾個月「目標 → 實際」，給你參考（綠字＝有達標、紅字＝沒達標）。</div>}
       {mode !== "target" && <div className="legend small"><span><BadIcon size={14} />紅底＝有數字且未達目標</span><span><OkIcon size={14} />已達目標</span><span>加購率由匯入的 2B有加價購的銷售明細 自動計算</span></div>}
       <div className="muted small">💡 按 Enter 跳到下一間店的同一欄（Shift+Enter 回上一間）。從 Excel 複製一整欄，點第一間店的格子按 Ctrl+V，會依上面門市的順序往下填；複製多欄也會往右填。貼上後確認沒錯再按「儲存」。</div>
 
@@ -224,9 +224,11 @@ export function KpiGrid({ month, mode, items, stores }: { month: string; mode: M
                     const orig = e?.target_met ? "已達標" : show(e?.target, i.is_percent);
                     const why = s.autoTarget[i.id];
                     if (why) return (
-                      <td key={i.id} className="r num">
-                        <b>{orig || "—"}</b>
-                        <div className="faint" style={{ fontSize: 11.5 }}>自動・{why}</div>
+                      <td key={i.id} className="r">
+                        <Input dirty={dirty} h={h} s={s} keyName={key} original={orig} />
+                        <div className="faint" style={{ fontSize: 11, whiteSpace: "nowrap" }} title={e?.target_auto ? "依上月底自動算，可以直接改" : `手動設定。公式是：${why}，輸入「自動」可改回`}>
+                          {e?.target_auto ? `自動・${why}` : "手動・輸入「自動」可改回"}
+                        </div>
                       </td>
                     );
                     const pv = s.prevItems[i.id];
