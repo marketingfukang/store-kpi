@@ -1,9 +1,11 @@
 import { requireUser } from "@/lib/auth";
 import { sql } from "@/lib/db";
 import { availableMonths, defaultMonth, ensureMonth, listKpiItems, storeFigures } from "@/lib/data";
-import { isMonth, monthLabel, monthStart } from "@/lib/dates";
+import { isMonth, monthLabel, monthStart, todayTW } from "@/lib/dates";
 import { MonthSelect } from "@/components/MonthSelect";
 import { KpiGrid, type GridStore, type Mode } from "./KpiGrid";
+import { KpiShareCard, POINT_LABEL, type ShareStore } from "./KpiShareCard";
+import { ShareButton } from "./ShareButton";
 
 export default async function KpiPage({ searchParams }: { searchParams: Promise<{ month?: string; mode?: string }> }) {
   await requireUser();
@@ -35,6 +37,18 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
     };
   });
 
+  // 傳給門市的圖：10 日／20 日／月底（在「本月目標」分頁時用月底）
+  const point = mode === "target" ? "a_end" : mode;
+  const shareStores: ShareStore[] = stores.map((s) => {
+    const f = figs.stores.find((x) => x.id === s.id);
+    return { ...s, tier: f?.tier?.tier ?? null, tierBonus: f?.tier?.bonus ?? null };
+  });
+  const asOfDay = figs.asOf ? Number(figs.asOf.slice(8, 10)) : null;
+  const share = (id: string) => (
+    <KpiShareCard id={id} month={month} mode={point} items={activeItems} stores={shareStores}
+      asOfDay={asOfDay} generated={todayTW().slice(5).replace("-", "/")} />
+  );
+
   return (
     <>
       <div className="head">
@@ -45,6 +59,15 @@ export default async function KpiPage({ searchParams }: { searchParams: Promise<
         <div className="actions"><MonthSelect month={month} months={months} /></div>
       </div>
       <KpiGrid month={month} mode={mode} items={activeItems} stores={stores} />
+      <section className="card stack">
+        <div className="row">
+          <h2 style={{ margin: 0 }}>傳給門市的圖・{POINT_LABEL[point]}</h2>
+          <span className="muted small">上面切換「10 日實際／20 日實際／月底實際」，這張圖就跟著換。修改要先按「儲存」才會出現在圖上。</span>
+          <span className="spacer" />
+          <ShareButton target="kpi-share" file={`${month}_KPI追蹤_${POINT_LABEL[point].replace(" ", "")}.png`} />
+        </div>
+        <div style={{ overflowX: "auto" }}>{share("kpi-share")}</div>
+      </section>
     </>
   );
 }

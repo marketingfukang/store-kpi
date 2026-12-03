@@ -1,26 +1,7 @@
 "use client";
 
 import { useState } from "react";
-
-async function snap(id: string): Promise<Blob> {
-  const node = document.getElementById(id);
-  if (!node) throw new Error("找不到報表");
-  const { toBlob } = await import("html-to-image");
-  const blob = await toBlob(node, { pixelRatio: 2, backgroundColor: "#ffffff", skipFonts: true, cacheBust: true });
-  if (!blob) throw new Error("產生圖片失敗");
-  return blob;
-}
-
-function save(blob: Blob, name: string) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = name;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
-}
+import { saveBlob as save, snap } from "@/lib/snap";
 
 export function DownloadButtons({ month, current, all }: { month: string; current: { id: string; file: string }; all: { id: string; file: string }[] }) {
   const [busy, setBusy] = useState<string | null>(null);
