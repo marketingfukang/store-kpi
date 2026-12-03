@@ -12,8 +12,8 @@ const LEVELS = ["零階", "一階", "二階", "三階"];
 const TITLES = ["店長", "副店長", "藥師", "門市人員", "兼職人員", "督導", "支援"];
 const SHIFTS = ["早班", "晚班", "大夜", "輪班", "早班PT", "晚班PT"];
 
-export function RosterClient({ month, stores, people, alerts, supportCheck, posInfo, hasPos }: {
-  month: string; stores: Store[]; people: PersonFig[]; alerts: Alert[]; supportCheck: number; posInfo: string; hasPos: boolean;
+export function RosterClient({ month, stores, people, gone, alerts, supportCheck, posInfo, hasPos }: {
+  month: string; stores: Store[]; people: PersonFig[]; gone: PersonFig[]; alerts: Alert[]; supportCheck: number; posInfo: string; hasPos: boolean;
 }) {
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -112,12 +112,21 @@ export function RosterClient({ month, stores, people, alerts, supportCheck, posI
             </tbody>
           </table>
         </div>
+        {gone.length > 0 && (
+          <div className="muted small" style={{ marginTop: 10 }}>
+            已離職、不在 {Number(month.slice(5))} 月名冊，但本月還有獎金或 POS 業績（會列在獎金頁的督導及支援人員）：
+            {gone.map((p) => `${p.name}（${p.code}，${shortDate(p.leftOn!)} 離職）`).join("、")}
+          </div>
+        )}
         <datalist id="titles">{TITLES.map((t) => <option key={t} value={t} />)}</datalist>
         <datalist id="shifts">{SHIFTS.map((t) => <option key={t} value={t} />)}</datalist>
       </section>
     </>
   );
 }
+
+/** "2026-11-15" → "11/15" */
+const shortDate = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`;
 
 function FragmentRows({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
@@ -177,11 +186,18 @@ function PersonRow({ p, stores, save, run, month }: {
       </td>
       <td className="r num">{p.achievement == null ? <span className="faint">—</span> : <span className={p.achievement >= 1 ? "up" : "down"}>{fmtPct(p.achievement)}</span>}</td>
       <td className="r">
+        {p.leftOn ? (
+          <span className="small" style={{ whiteSpace: "nowrap" }}>
+            <span className="tag">{shortDate(p.leftOn)} 離職</span>{" "}
+            <button className="btn sm" title="取消離職" onClick={() => { if (confirm(`取消 ${p.name} 的離職標記？`)) run(() => markLeft(p.id, null), "已取消離職"); }}>取消</button>
+          </span>
+        ) : (
         <button className="btn sm" title="標記離職"
           onClick={() => {
             const d = prompt(`${p.name} 的離職日（YYYY-MM-DD）。離職日之後的月份不會再出現在名冊。`, `${month}-${new Date(Number(month.slice(0, 4)), Number(month.slice(5, 7)), 0).getDate()}`);
             if (d) run(() => markLeft(p.id, d), "已標記離職");
           }}>離職</button>
+        )}
       </td>
     </tr>
   );

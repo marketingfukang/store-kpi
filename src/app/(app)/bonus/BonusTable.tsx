@@ -86,6 +86,7 @@ export function BonusTable({ month, stores, people, items }: { month: string; st
                         <span className="code num" style={{ marginRight: 6 }}>{p.code}</span>{p.name}
                         {p.title && /兼職|PT/i.test(p.title + p.code) && <span className="tag" style={{ marginLeft: 4 }}>PT</span>}
                         {!g.s && p.title && <span className="tag" style={{ marginLeft: 4 }}>{p.title}</span>}
+                        {p.leftOn && <span className="tag" style={{ marginLeft: 4 }}>{Number(p.leftOn.slice(5, 7))}/{Number(p.leftOn.slice(8, 10))} 離職</span>}
                       </td>
                       <td>{p.eligible && g.s ? <>{LV[p.level]} <span className="muted small">{fmtPct(p.ratio, 1)}</span></> : <span className="faint small">不計獎</span>}</td>
                       <td className="r num">{p.achievement == null ? <span className="faint small">{p.hasPos ? `毛利 ${fmtInt(p.crossGp)}` : "—"}</span> : <span className={p.achievement >= 1 ? "up" : "down"}>{fmtPct(p.achievement)}</span>}</td>
