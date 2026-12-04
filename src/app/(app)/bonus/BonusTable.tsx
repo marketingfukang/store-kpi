@@ -90,7 +90,7 @@ export function BonusTable({ month, stores, people, items, readOnly = false }: {
                         {p.leftOn && <span className="tag" style={{ marginLeft: 4 }}>{Number(p.leftOn.slice(5, 7))}/{Number(p.leftOn.slice(8, 10))} 離職</span>}
                       </td>
                       <td>{p.eligible && g.s ? <>{LV[p.level]} <span className="muted small">{fmtPct(p.ratio, 1)}</span></> : <span className="faint small">不計獎</span>}</td>
-                      <td className="r num">{p.achievement == null ? <span className="faint small">{p.hasPos ? `毛利 ${fmtInt(p.crossGp)}` : "—"}</span> : <span className={p.achievement >= 1 ? "up" : "down"}>{fmtPct(p.achievement)}</span>}</td>
+                      <td className="r num">{p.achievement == null ? <span className="faint small">{p.hasPos && !(g.s && p.homeStoreId && p.homeStoreId !== g.s.id) ? `毛利 ${fmtInt(p.crossGp)}` : "—"}</span> : <span className={p.achievement >= 1 ? "up" : "down"}>{fmtPct(p.achievement)}</span>}</td>
                       <td className="r num">{p.rate == null || !p.eligible ? <span className="faint">—</span> : fmtPct(p.rate)}</td>
                       <td className="r num">{p.eligible && g.s ? fmtInt(p.teamBonus) : <span className="faint">—</span>}</td>
                       {items.map((it, i) => (
