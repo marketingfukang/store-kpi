@@ -40,7 +40,9 @@ export default async function RosterPage({ searchParams }: { searchParams: Promi
       </div>
       {boardStores.length > 0 && (
         <StaffBoard month={month} stores={boardStores} readOnly={!sc.canEdit}
-          people={inView.filter((p) => !gone(p) && p.inRoster && p.storeId != null && boardIds.has(p.storeId))} />
+          people={inView.filter((p) => !gone(p) && p.inRoster && p.storeId != null && boardIds.has(p.storeId)
+            // 所屬門市在別區的支援人員（例如湖光的人排在永華）不列入人力配置
+            && !(p.homeStoreId != null && !boardIds.has(p.homeStoreId)))} />
       )}
       <RosterClient
         month={month}
