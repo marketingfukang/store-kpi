@@ -153,7 +153,7 @@ export function ReportCard({ id, month, store, staff, kpis, items, rules, payDat
           {staff.map((p, i) => (
             <tr key={p.id} style={{ background: i % 2 ? "#FBFAF7" : "#fff" }}>
               <td style={{ ...td, textAlign: "left", paddingLeft: 24 }}>{p.code}</td>
-              <td style={{ ...td, textAlign: "left" }}><b>{p.name}</b>{!p.eligible && <span style={{ fontSize: 11.5, marginLeft: 6, padding: "0 6px", borderRadius: 8, background: C.accentWash }}>{outsider(p) ? `${p.homeStore}支援` : /PT/i.test(p.code) || /兼職/.test(p.title ?? "") ? "PT" : "不計獎"}</span>}</td>
+              <td style={{ ...td, textAlign: "left" }}><b>{p.name}</b>{!p.eligible && <span style={{ fontSize: 11.5, marginLeft: 6, padding: "0 6px", borderRadius: 8, background: C.accentWash }}>{outsider(p) ? `${p.homeStore}支援` : p.leftOn ? `${Number(p.leftOn.slice(5, 7))}/${Number(p.leftOn.slice(8, 10))} 離職` : /PT/i.test(p.code) || /兼職/.test(p.title ?? "") ? "PT" : "不計獎"}</span>}</td>
               <td style={td}>{p.hasPos && !outsider(p) ? fmtInt(p.crossGp) : "—"}</td>
               <td style={td}>{p.target ? fmtInt(p.target) : "—"}</td>
               <td style={{ ...td, color: p.achievement == null ? undefined : p.achievement >= 1 ? C.good : C.bad, fontWeight: 600 }}>{p.achievement == null ? "—" : `${(p.achievement * 100).toFixed(1)}%`}</td>
