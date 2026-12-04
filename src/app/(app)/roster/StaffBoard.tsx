@@ -11,8 +11,8 @@ type Col = { key: string; label: string; match: (shift: string | null) => boolea
 const COLS: Col[] = [
   { key: "大夜", label: "大夜", match: (s) => !!s && s.includes("大夜") },
   { key: "早班", label: "早班", match: (s) => !!s && s.startsWith("早") },
-  { key: "晚班", label: "晚班", match: (s) => !!s && s.startsWith("晚") },
-  { key: "", label: "未排班／輪班", match: () => true },
+  { key: "晚班", label: "晚班／輪班", match: (s) => !!s && (s.startsWith("晚") || s.startsWith("輪")) },
+  { key: "", label: "未排班", match: () => true },
 ];
 const LV = ["零階", "一階", "二階", "三階"];
 const colOf = (shift: string | null) => COLS.find((c) => c.match(shift))!.key;
@@ -53,7 +53,9 @@ export function StaffBoard({ month, stores, people, readOnly }: {
     const p = people.find((x) => x.id === id);
     if (!p || readOnly || !store.editable) return;
     const cur = where(p);
-    const shift = col === "" ? (cur.shift === "輪班" ? "輪班" : null) : `${col}${/PT/i.test(cur.shift ?? "") ? "PT" : ""}`;
+    const shift = col === "" ? null
+      : col === "晚班" && cur.shift?.startsWith("輪") ? cur.shift   // 輪班的人換店時維持輪班
+      : `${col}${/PT/i.test(cur.shift ?? "") ? "PT" : ""}`;
     if (cur.storeId === store.id && colOf(cur.shift) === col) return;
     const from = stores.find((s) => s.id === cur.storeId);
     if (from && !from.editable) { setMsg({ ok: false, text: "不能移動別區的人" }); return; }
@@ -64,7 +66,7 @@ export function StaffBoard({ month, stores, people, readOnly }: {
     start(async () => {
       const r = await updatePerson(month, id, patch);
       if (!r.ok) setPlace((pl) => { const n = { ...pl }; delete n[id]; return n; });
-      setMsg(r.ok ? { ok: true, text: `已把 ${p.name} 排到 ${store.name}・${col || "未排班"}` } : { ok: false, text: r.error ?? "儲存失敗" });
+      setMsg(r.ok ? { ok: true, text: `已把 ${p.name} 排到 ${store.name}・${shift ?? "未排班"}` } : { ok: false, text: r.error ?? "儲存失敗" });
       router.refresh();
     });
   };
