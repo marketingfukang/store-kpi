@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { actionScope, assertEmployees, assertStores } from "@/lib/scope";
 import { sql } from "@/lib/db";
 import { isMonth, monthStart } from "@/lib/dates";
+import { rosterAlerts } from "@/lib/data";
 
 type R = { ok: boolean; error?: string };
 const done = (): R => { revalidatePath("/", "layout"); return { ok: true }; };
@@ -105,6 +106,26 @@ export async function mergeEmployees(month: string, keepId: number, otherIds: nu
         await tx`delete from employees where id = ${id}`;
       }
       await tx`update employee_months set needs_review = false where employee_id = ${keepId} and month = ${monthStart(month)}`;
+    });
+    return done();
+  } catch (e) { return fail(e); }
+}
+
+/**
+ * 回答「毛利額比較高在其他門市，是否有調店？」：選這個人是哪間店的人。
+ * 選本店＝調店到本店；選另一間＝是那間店的人來本店支援。名冊上的本店不變，只記所屬門市，並關掉這個提醒。
+ */
+export async function answerSupport(month: string, employeeId: number, homeStoreId: number): Promise<R> {
+  try {
+    const sc = await actionScope();
+    await assertEmployees(sc, [employeeId], month);
+    if (!isMonth(month)) return { ok: false, error: "月份錯誤" };
+    const { alerts } = await rosterAlerts(month);
+    const a = alerts.find((x) => x.type === "support" && x.person.id === employeeId);
+    if (!a || a.type !== "support" || (homeStoreId !== a.home.id && homeStoreId !== a.other.id)) return { ok: false, error: "提醒已經處理過了，請重新整理" };
+    await sql.begin(async (tx) => {
+      await tx`update employees set home_store_id = ${homeStoreId} where id = ${employeeId}`;
+      await tx`insert into alert_dismissals (month, alert_key, created_by) values (${monthStart(month)}, ${a.key}, ${sc.user.id}) on conflict do nothing`;
     });
     return done();
   } catch (e) { return fail(e); }

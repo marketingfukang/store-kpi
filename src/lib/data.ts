@@ -400,7 +400,7 @@ export type Alert =
   | { key: string; type: "new"; person: PersonFig }
   | { key: string; type: "nopos"; person: PersonFig }
   | { key: string; type: "notarget"; person: PersonFig }
-  | { key: string; type: "support"; person: PersonFig; home: { name: string; gp: number }; other: { name: string; gp: number } };
+  | { key: string; type: "support"; person: PersonFig; home: { id: number; name: string; gp: number }; other: { id: number; name: string; gp: number } };
 
 export async function rosterAlerts(month: string): Promise<{ alerts: Alert[]; supportCheck: number }> {
   const [people, stores, dismissed, figs] = await Promise.all([
@@ -440,7 +440,7 @@ export async function rosterAlerts(month: string): Promise<{ alerts: Alert[]; su
       supportCheck++;
       const home = p.byStore.find((b) => b.storeId === p.storeId)?.gp ?? 0;
       if (top.storeId !== p.storeId && top.gp > home && !done.has(`support:${p.id}`)) {
-        alerts.push({ key: `support:${p.id}`, type: "support", person: p, home: { name: storeName(p.storeId)!, gp: home }, other: { name: storeName(top.storeId)!, gp: top.gp } });
+        alerts.push({ key: `support:${p.id}`, type: "support", person: p, home: { id: p.storeId, name: storeName(p.storeId)!, gp: home }, other: { id: top.storeId, name: storeName(top.storeId)!, gp: top.gp } });
       }
     }
   }

@@ -5,7 +5,7 @@ import { useMemo, useState, useTransition } from "react";
 import type { Alert, PersonFig } from "@/lib/data";
 import { fmtInt, fmtPct } from "@/lib/format";
 import { InfoIcon, OkIcon, WarnIcon } from "@/components/ui";
-import { addPerson, dismissAlert, markLeft, mergeEmployees, renameEmployee, updatePerson, type PersonPatch } from "./actions";
+import { addPerson, answerSupport, dismissAlert, markLeft, mergeEmployees, renameEmployee, updatePerson, type PersonPatch } from "./actions";
 
 type Store = { id: number; code: string; name: string };
 const LEVELS = ["零階", "一階", "二階", "三階"];
@@ -232,12 +232,13 @@ function AlertRow({ a, month, stores, run, storeName }: {
     btns = <button className="btn sm" onClick={() => dismiss("已確認")}>不需要目標</button>;
   } else if (a.type === "support") {
     t = `毛利額比較高在其他門市，是否有調店？${p.name}`;
-    d = `本店 ${a.home.name} 毛利 ${fmtInt(a.home.gp)}／${a.other.name} 毛利 ${fmtInt(a.other.gp)}。如果已經調店，請按「改歸屬 ${a.other.name}」；只是去支援，請按「維持本店」。`;
-    const other = stores.find((s) => s.name === a.other.name);
+    d = `本店 ${a.home.name} 毛利 ${fmtInt(a.home.gp)}／${a.other.name} 毛利 ${fmtInt(a.other.gp)}。他是哪間店的人？按「${a.home.name}店」＝已調店到${a.home.name}；按「${a.other.name}店」＝是${a.other.name}的人來${a.home.name}支援。`;
     btns = (
       <>
-        {other && <button className="btn sm" onClick={() => run(() => updatePerson(month, p.id, { store_id: other.id }), `已改為 ${other.name}`)}>改歸屬 {other.name}</button>}
-        <button className="btn sm primary" onClick={() => dismiss("維持本店")}>維持本店</button>
+        <button className="btn sm primary" title={`已調店到${a.home.name}`}
+          onClick={() => run(() => answerSupport(month, p.id, a.home.id), `已記錄：調店到${a.home.name}`)}>{a.home.name}店</button>
+        <button className="btn sm" title={`${a.other.name}的人，來${a.home.name}支援`}
+          onClick={() => run(() => answerSupport(month, p.id, a.other.id), `已記錄：${a.other.name}來支援`)}>{a.other.name}店</button>
       </>
     );
   }
