@@ -2,7 +2,7 @@ import "server-only";
 import { sql } from "./db";
 import { activeBonusItems, getRules, peopleFigures, rosterAlerts, storeFigures, type PersonFig } from "./data";
 import { daysInMonth, monthStart } from "./dates";
-import { payDate } from "./rules";
+import { BONUS_REGIONS, payDate } from "./rules";
 
 export type Check = { state: "done" | "warn" | "todo"; title: string; detail: string; link?: { href: string; label: string } };
 
@@ -18,8 +18,22 @@ export async function bonusContext(month: string, view?: BonusView) {
       from uploads where kind = 'bonus_item' and month = ${monthStart(month)}`,
     rosterAlerts(month),
   ]);
-  const people = view ? allPeople.filter(view.person) : allPeople;
-  const stores = figs.stores.filter((s) => !view || view.storeIds.has(s.id));
+  // 獎金目前只有部分區（BONUS_REGIONS）使用：只列這些區的門市；
+  // 其他區的人如果有獎金（例如美妝、單品檔裡出現支援人員），放到「沒有本店」，不算團體獎金。
+  const regionRows = BONUS_REGIONS ? await sql<{ id: number }[]>`select id from regions where name = any(${BONUS_REGIONS})` : [];
+  const bonusRegionIds = new Set(regionRows.map((r) => r.id));
+  const inBonus = (storeId: number | null) => !BONUS_REGIONS || (storeId != null && bonusRegionIds.has(figs.stores.find((s) => s.id === storeId)?.region_id ?? -1));
+  const extrasSum = (p: PersonFig) => Object.values(p.extras).reduce((a, v) => a + v, 0);
+  const linked = (p: PersonFig) => p.byStore.some((b) => inBonus(b.storeId)) || inBonus(p.homeStoreId);
+  const scoped = allPeople
+    .map((p) => p.storeId != null && !inBonus(p.storeId)
+      ? { ...p, storeId: null, eligible: false, teamBonus: 0, achievement: null, rate: null, total: extrasSum(p) }
+      : p)
+    // 沒有本店的人：有獎金、或跟這幾區有關（在這幾區賣過東西、所屬門市在這幾區）才列
+    .filter((p) => p.storeId != null || extrasSum(p) !== 0 || linked(p));
+  // 看某一區時：跟這幾區都沒關係、只有獎金的人，每個獎金區都列出來，免得找不到
+  const people = view ? scoped.filter((p) => view.person(p) || (p.storeId == null && extrasSum(p) !== 0 && !linked(p))) : scoped;
+  const stores = figs.stores.filter((s) => (!view || view.storeIds.has(s.id)) && inBonus(s.id));
   const ids = new Set(people.map((p) => p.id));
   const alerts = view ? allAlerts.filter((a) => a.type === "duplicate" ? a.people.some((x) => ids.has(x.id)) : ids.has(a.person.id)) : allAlerts;
 
