@@ -26,11 +26,11 @@ export async function bonusContext(month: string, view?: BonusView) {
   const extrasSum = (p: PersonFig) => Object.values(p.extras).reduce((a, v) => a + v, 0);
   const linked = (p: PersonFig) => p.byStore.some((b) => inBonus(b.storeId)) || inBonus(p.homeStoreId);
   const scoped = allPeople
+    // 沒有本店的人：名冊裡本來就排「沒有本店」、有獎金、或跟這幾區有關（在這幾區賣過東西、所屬門市在這幾區）才列
+    .filter((p) => inBonus(p.storeId) || (p.storeId == null && p.inRoster) || extrasSum(p) !== 0 || linked(p))
     .map((p) => p.storeId != null && !inBonus(p.storeId)
       ? { ...p, storeId: null, eligible: false, teamBonus: 0, achievement: null, rate: null, total: extrasSum(p) }
-      : p)
-    // 沒有本店的人：有獎金、或跟這幾區有關（在這幾區賣過東西、所屬門市在這幾區）才列
-    .filter((p) => p.storeId != null || extrasSum(p) !== 0 || linked(p));
+      : p);
   // 看某一區時：跟這幾區都沒關係、只有獎金的人，每個獎金區都列出來，免得找不到
   const people = view ? scoped.filter((p) => view.person(p) || (p.storeId == null && extrasSum(p) !== 0 && !linked(p))) : scoped;
   const stores = figs.stores.filter((s) => (!view || view.storeIds.has(s.id)) && inBonus(s.id));
