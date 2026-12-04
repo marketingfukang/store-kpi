@@ -79,10 +79,11 @@ export function assertStores(sc: Scope, storeIds: (number | null | undefined)[])
 }
 
 /** 人員是否屬於目前區域：本店在區內；沒有本店的人（督導／支援／離職）看全部時都列，看某一區時只列有在區內門市做業績的 */
-export function personInView(sc: Scope, p: Pick<PersonFig, "storeId" | "byStore">) {
+export function personInView(sc: Scope, p: Pick<PersonFig, "storeId" | "byStore" | "homeStoreId">) {
   if (!sc.view) return true;
   if (p.storeId != null) return sc.viewStoreIds.has(p.storeId);
-  return p.byStore.some((b) => sc.viewStoreIds.has(b.storeId));
+  // 沒有本店：有在這區賣東西，或所屬門市在這區（例如已離職、只剩獎金的人）
+  return p.byStore.some((b) => sc.viewStoreIds.has(b.storeId)) || (p.homeStoreId != null && sc.viewStoreIds.has(p.homeStoreId));
 }
 
 /**
