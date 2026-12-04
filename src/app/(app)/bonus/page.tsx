@@ -40,6 +40,7 @@ export default async function BonusPage({ searchParams }: { searchParams: Promis
         <div className="actions">
           <MonthSelect month={month} months={months} suffix="業績獎金" />
           <a className="btn" href={`/api/export/bonus?month=${month}`}>匯出 Excel</a>
+          <a className="btn" href={`/api/export/bonus-hr?month=${month}`} title="店號 0054–0063：工號／科目代碼（FK206 團體獎金、FK207 單品獎金）／金額">匯出給人資</a>
         </div>
       </div>
 
