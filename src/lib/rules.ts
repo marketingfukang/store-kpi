@@ -136,3 +136,6 @@ export function payDate(month: string, rules: Rules) {
 // from：從哪個月份開始套用（之前的月份目標維持當時手填的，不回頭改）
 export const CARRY_TARGET = { pattern: "(Google評論|社群)", step: 100, metAt: 500, from: "2026-12" };
 export const isCarryItem = (name: string) => new RegExp(CARRY_TARGET.pattern).test(name);
+
+/** 獎金功能暫時只開放給這幾區的督導（管理者一律可用）。要開放給全部督導，改成 null。 */
+export const BONUS_REGIONS: string[] | null = ["阿棉區", "家妃區"];

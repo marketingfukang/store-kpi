@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { actionScope, assertEmployees, importRegionId, importStoreIds, type Scope } from "@/lib/scope";
+import { actionScope, assertBonus, assertEmployees, importRegionId, importStoreIds, type Scope } from "@/lib/scope";
 import { sql, type Tx } from "@/lib/db";
 import { ensureMonth } from "@/lib/data";
 import { daysInMonth, isMonth, monthStart } from "@/lib/dates";
@@ -77,6 +77,7 @@ async function newUpload(tx: Tx, kind: string, month: string, asOf: string | nul
 export async function importPos(month: string, asOf: string, fileName: string, allRows: PosRow[]): Promise<ImportResult> {
   try {
     const { sc, allowed, regionId } = await importScope();
+    assertBonus(sc);
     const user = sc.user;
     const bad = checkPeriod(month, asOf);
     if (bad) return { ok: false, error: bad };

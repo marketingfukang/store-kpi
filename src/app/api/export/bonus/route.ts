@@ -9,7 +9,7 @@ const LV = ["零階", "一階", "二階", "三階"];
 
 export async function GET(req: NextRequest) {
   const sc = await actionScope().catch(() => null);
-  if (!sc) return new Response("沒有權限", { status: 403 });
+  if (!sc || !sc.canBonus) return new Response("沒有權限", { status: 403 });
   const p = req.nextUrl.searchParams.get("month");
   const month = isMonth(p) ? p : await defaultMonth();
   const [ctx, stores] = await Promise.all([bonusContext(month, { storeIds: sc.viewStoreIds, person: (p) => personInView(sc, p) }), listStores()]);

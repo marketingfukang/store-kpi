@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getScope, personInView } from "@/lib/scope";
+import { BonusClosed } from "@/components/BonusClosed";
 import { availableMonths, defaultMonth, ensureMonth } from "@/lib/data";
 import { bonusContext } from "@/lib/bonus";
 import { daysInMonth, isMonth } from "@/lib/dates";
@@ -10,6 +11,7 @@ import { BonusTable } from "./BonusTable";
 
 export default async function BonusPage({ searchParams }: { searchParams: Promise<{ month?: string }> }) {
   const sc = await getScope();
+  if (!sc.canBonus) return <BonusClosed />;
   const sp = await searchParams;
   const month = isMonth(sp.month) ? sp.month : await defaultMonth();
   await ensureMonth(month);

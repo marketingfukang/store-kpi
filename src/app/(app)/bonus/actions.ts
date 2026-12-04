@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { actionScope, assertEmployees } from "@/lib/scope";
+import { actionScope, assertBonus, assertEmployees } from "@/lib/scope";
 import { sql } from "@/lib/db";
 import { isMonth, monthStart } from "@/lib/dates";
 
@@ -9,7 +9,9 @@ import { isMonth, monthStart } from "@/lib/dates";
 export async function setBonusAmount(month: string, itemId: number, employeeId: number, amount: number | null): Promise<{ ok: boolean; error?: string }> {
   try {
     if (!isMonth(month)) return { ok: false, error: "月份錯誤" };
-    await assertEmployees(await actionScope(), [employeeId], month);
+    const sc = await actionScope();
+    assertBonus(sc);
+    await assertEmployees(sc, [employeeId], month);
     if (amount != null && !Number.isFinite(amount)) return { ok: false, error: "金額必須是數字" };
     if (!amount) {
       await sql`delete from bonus_amounts where month = ${monthStart(month)} and item_id = ${itemId} and employee_id = ${employeeId}`;

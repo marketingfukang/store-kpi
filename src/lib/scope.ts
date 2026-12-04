@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { sql } from "./db";
 import { getCurrentUser, requireUser, type AppUser } from "./auth";
 import { listStores, type PersonFig, type Store } from "./data";
+import { BONUS_REGIONS } from "@/lib/rules";
 
 export type Region = { id: number; name: string; sort_order: number };
 export const REGION_COOKIE = "kpi_region";
@@ -26,6 +27,7 @@ export type Scope = {
   canEdit: boolean;                 // 目前畫面能不能改（看別區時唯讀）
   label: string;                    // 「阿棉區」或「全公司」
   isAdmin: boolean;
+  canBonus: boolean;                // 能不能使用獎金功能（暫時只開放部分區）
 };
 
 async function build(user: AppUser): Promise<Scope> {
@@ -38,7 +40,9 @@ async function build(user: AppUser): Promise<Scope> {
   const viewStoreIds = new Set(stores.filter((s) => !view || s.region_id === view.id).map((s) => s.id));
   const editStoreIds = new Set(stores.filter((s) => isAdmin || (user.region_id != null && s.region_id === user.region_id)).map((s) => s.id));
   const canEdit = isAdmin || (user.region_id != null && view?.id === user.region_id);
-  return { user, regions, stores, view, viewStoreIds, editStoreIds, canEdit, label: view?.name ?? "全公司", isAdmin };
+  const myRegion = regions.find((r) => r.id === user.region_id);
+  const canBonus = isAdmin || BONUS_REGIONS == null || (!!myRegion && BONUS_REGIONS.includes(myRegion.name));
+  return { user, regions, stores, view, viewStoreIds, editStoreIds, canEdit, label: view?.name ?? "全公司", isAdmin, canBonus };
 }
 
 /** 頁面用：沒登入會導向登入頁 */
@@ -49,6 +53,11 @@ export async function actionScope(): Promise<Scope> {
   const user = await getCurrentUser();
   if (!user || (user.role !== "admin" && user.role !== "member")) throw new Error("沒有權限");
   return build(user);
+}
+
+/** 獎金功能：沒開放的區丟錯誤 */
+export function assertBonus(sc: Scope) {
+  if (!sc.canBonus) throw new Error("獎金功能目前尚未開放給你的區域");
 }
 
 /** 匯入範圍：督導＝自己區；管理者＝目前選的區（全部＝全公司） */

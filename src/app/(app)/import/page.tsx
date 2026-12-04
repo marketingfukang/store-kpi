@@ -54,8 +54,8 @@ export default async function ImportPage({ searchParams }: { searchParams: Promi
         scopeLabel={scopeLabel}
         canImport={sc.isAdmin || (sc.user.region_id != null && sc.canEdit)}
         knownCodes={codes.map((c) => c.code)}
-        bonusItems={items.filter((i) => i.source !== "manual").map((i) => ({ id: i.id, label: i.label }))}
-        uploads={uploads}
+        bonusItems={items.filter((i) => sc.canBonus && i.source !== "manual").map((i) => ({ id: i.id, label: i.label }))}
+        uploads={sc.canBonus ? uploads : uploads.filter((u) => u.kind !== "bonus_item")}
         initialKind={sp.kind}
       />
     </>

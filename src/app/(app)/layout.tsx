@@ -13,7 +13,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     { href: "/kpi", label: "KPI 追蹤" },
     { href: "/stores", label: "單店檢視" },
     { href: "/roster", label: "人員名冊" },
-    { href: "/bonus", label: "獎金" },
+    ...(sc.canBonus ? [{ href: "/bonus", label: "獎金" }] : []),
     { href: "/import", label: "資料匯入" },
     { href: "/settings", label: "設定" },
   ];
