@@ -401,7 +401,8 @@ export type Alert =
 export async function rosterAlerts(month: string): Promise<{ alerts: Alert[]; supportCheck: number }> {
   const [people, stores, dismissed, figs] = await Promise.all([
     peopleFigures(month), listStores(),
-    sql<{ alert_key: string }[]>`select alert_key from alert_dismissals where month = ${monthStart(month)}`,
+    // 「不是同一人」(dup:) 一次確認、每個月都有效；其他提醒只算當月
+    sql<{ alert_key: string }[]>`select alert_key from alert_dismissals where month = ${monthStart(month)} or alert_key like 'dup:%'`,
     storeFigures(month),
   ]);
   const hasPos = !!figs.uploads.pos_cashier;
