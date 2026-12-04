@@ -270,6 +270,11 @@ export function ImportClient(props: {
             月底請選 {md(props.lastDay)}；月中（例如 10 日、20 日）選當天，系統會用截止日算天數與日均。不同截止日的資料會分開保存。
           </div>
         )}
+        {kind === "pos" && (
+          <div className="notice warn small">
+            💡 小提醒：匯出 2B個人績效統計後，記得先在 Excel 的<b>「門市別」</b>欄位按<b>右鍵 →「解除資料群組設定」</b>，再上傳或複製貼上。
+          </div>
+        )}
 
         {mode === "file" ? (
           <label
