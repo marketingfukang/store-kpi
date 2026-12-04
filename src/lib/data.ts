@@ -4,7 +4,7 @@ import { sql, type Tx } from "./db";
 import { addMonths, currentMonth, daysInMonth, monthStart } from "./dates";
 import { ratio } from "./format";
 import {
-  CARRY_TARGET, DEFAULT_RULES, bonusItemActive, bonusLabel, kpiAdjust, personBonus, teamBase, tierOf,
+  BONUS_REGIONS, CARRY_TARGET, DEFAULT_RULES, bonusItemActive, bonusLabel, kpiAdjust, personBonus, teamBase, tierOf,
   type KpiAdjust, type Rules, type TierResult,
 } from "./rules";
 
@@ -410,6 +410,8 @@ export async function rosterAlerts(month: string): Promise<{ alerts: Alert[]; su
     storeFigures(month),
   ]);
   const hasPos = !!figs.uploads.pos_cashier;
+  const bonusRegionRows = BONUS_REGIONS ? await sql<{ id: number }[]>`select id from regions where name = any(${BONUS_REGIONS})` : [];
+  const bonusStores = new Set(stores.filter((s) => bonusRegionRows.some((r) => r.id === s.region_id)).map((s) => s.id));
   const done = new Set(dismissed.map((d) => d.alert_key));
   const storeName = (id: number | null) => stores.find((s) => s.id === id)?.name ?? null;
   const alerts: Alert[] = [];
@@ -428,8 +430,10 @@ export async function rosterAlerts(month: string): Promise<{ alerts: Alert[]; su
   for (const p of people) {
     if (p.needsReview && !done.has(`new:${p.id}`)) alerts.push({ key: `new:${p.id}`, type: "new", person: p });
     if (!hasPos) continue;
-    if (p.eligible && p.storeId && !p.hasPos && !done.has(`nopos:${p.id}`)) alerts.push({ key: `nopos:${p.id}`, type: "nopos", person: p });
-    if (p.eligible && !p.needsReview && p.storeId && p.hasPos && !p.target && !done.has(`notarget:${p.id}`)) alerts.push({ key: `notarget:${p.id}`, type: "notarget", person: p });
+    // 「沒有毛利」「沒有目標」只跟獎金有關：只提醒有開放獎金的區
+    const bonusArea = !BONUS_REGIONS || bonusStores.has(p.storeId ?? -1);
+    if (bonusArea && p.eligible && p.storeId && !p.hasPos && !done.has(`nopos:${p.id}`)) alerts.push({ key: `nopos:${p.id}`, type: "nopos", person: p });
+    if (bonusArea && p.eligible && !p.needsReview && p.storeId && p.hasPos && !p.target && !done.has(`notarget:${p.id}`)) alerts.push({ key: `notarget:${p.id}`, type: "notarget", person: p });
     // 毛利最高的門市不是本店（含整個月都在別店、本店沒有毛利）→ 提醒是否調店
     const top = p.byStore[0];
     if (p.storeId && top && (p.byStore.length > 1 || top.storeId !== p.storeId)) {

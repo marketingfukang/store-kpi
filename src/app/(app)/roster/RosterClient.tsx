@@ -9,7 +9,7 @@ import { addPerson, dismissAlert, markLeft, mergeEmployees, renameEmployee, upda
 
 type Store = { id: number; code: string; name: string };
 const LEVELS = ["零階", "一階", "二階", "三階"];
-const TITLES = ["店長", "副店長", "藥師", "門市人員", "兼職人員", "督導", "支援"];
+const TITLES = ["老闆", "店長", "副店長", "主任", "組長", "專員", "行政", "藥師", "門市人員", "兼職人員", "督導", "支援"];
 const SHIFTS = ["早班", "晚班", "大夜", "輪班", "早班PT", "晚班PT"];
 
 export function RosterClient({ month, stores, editStores, readOnly, people, gone, alerts, supportCheck, posInfo, hasPos }: {
