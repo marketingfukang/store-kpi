@@ -371,7 +371,8 @@ export const peopleFigures = cache(async (month: string): Promise<PersonFig[]> =
     const more = await sql<{ id: number; code: string; name: string; left_on: string | null; home_store_id: number | null; home_store: string | null }[]>`
       select e.id, e.code, e.name, e.left_on, e.home_store_id, hs.name as home_store
       from employees e left join stores hs on hs.id = e.home_store_id where e.id = any(${missing})`;
-    for (const e of more) rows.push({ ...e, in_roster: false, store_id: null, title: null, shift: null, level: 0, ratio_override: null, target: null, eligible: false, needs_review: false, note: null });
+    // 已離職、只因獎金才列出的人：放回原本的店（所屬門市），不計團體獎金
+    for (const e of more) rows.push({ ...e, in_roster: false, store_id: e.left_on && e.home_store_id ? e.home_store_id : null, title: null, shift: null, level: 0, ratio_override: null, target: null, eligible: false, needs_review: false, note: null });
   }
 
   return rows.map((r) => {
