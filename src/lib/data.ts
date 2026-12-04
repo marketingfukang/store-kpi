@@ -315,6 +315,8 @@ export type PersonFig = {
   leftOn: string | null;
   inRoster: boolean;   // false＝這個月不在名冊（例如已離職），只因為有獎金或 POS 毛利才列出
   storeId: number | null;
+  homeStore: string | null;   // 人力表上的所屬門市（跟這個月歸屬不同時顯示）
+  homeStoreId: number | null;
   title: string | null;
   shift: string | null;
   level: number;
@@ -340,9 +342,9 @@ export const peopleFigures = cache(async (month: string): Promise<PersonFig[]> =
   const posPairs = [...src.pos_cashier.entries()];
 
   const [rows, aliases, gpRows, extras] = await Promise.all([
-    sql<{ id: number; code: string; name: string; left_on: string | null; store_id: number | null; title: string | null; shift: string | null; level: number; ratio_override: number | null; target: number | null; eligible: boolean; needs_review: boolean; note: string | null; in_roster: boolean }[]>`
-      select e.id, e.code, e.name, e.left_on, true as in_roster, em.store_id, em.title, em.shift, em.level, em.ratio_override, em.target, em.eligible, em.needs_review, em.note
-      from employee_months em join employees e on e.id = em.employee_id
+    sql<{ id: number; code: string; name: string; left_on: string | null; home_store_id: number | null; home_store: string | null; store_id: number | null; title: string | null; shift: string | null; level: number; ratio_override: number | null; target: number | null; eligible: boolean; needs_review: boolean; note: string | null; in_roster: boolean }[]>`
+      select e.id, e.code, e.name, e.left_on, e.home_store_id, hs.name as home_store, true as in_roster, em.store_id, em.title, em.shift, em.level, em.ratio_override, em.target, em.eligible, em.needs_review, em.note
+      from employee_months em join employees e on e.id = em.employee_id left join stores hs on hs.id = e.home_store_id
       where em.month = ${m}`,
     sql<{ alias_code: string; employee_id: number }[]>`select alias_code, employee_id from employee_aliases`,
     posPairs.length ? sql<{ employee_id: number; store_id: number; gp: number }[]>`
@@ -366,8 +368,9 @@ export const peopleFigures = cache(async (month: string): Promise<PersonFig[]> =
   const ids = new Set(rows.map((r) => r.id));
   const missing = [...new Set([...gpRows.map((g) => g.employee_id), ...extras.map((x) => x.employee_id)])].filter((id) => !ids.has(id));
   if (missing.length) {
-    const more = await sql<{ id: number; code: string; name: string; left_on: string | null }[]>`
-      select id, code, name, left_on from employees where id = any(${missing})`;
+    const more = await sql<{ id: number; code: string; name: string; left_on: string | null; home_store_id: number | null; home_store: string | null }[]>`
+      select e.id, e.code, e.name, e.left_on, e.home_store_id, hs.name as home_store
+      from employees e left join stores hs on hs.id = e.home_store_id where e.id = any(${missing})`;
     for (const e of more) rows.push({ ...e, in_roster: false, store_id: null, title: null, shift: null, level: 0, ratio_override: null, target: null, eligible: false, needs_review: false, note: null });
   }
 
@@ -381,7 +384,7 @@ export const peopleFigures = cache(async (month: string): Promise<PersonFig[]> =
     const total = pb.bonus + Object.values(ex).reduce((a, v) => a + v, 0);
     return {
       id: r.id, code: r.code, name: r.name, aliases: aliasBy.get(r.id) ?? [], leftOn: r.left_on, inRoster: r.in_roster,
-      storeId: r.store_id, title: r.title, shift: r.shift, level: r.level, ratioOverride: r.ratio_override,
+      storeId: r.store_id, homeStore: r.home_store, homeStoreId: r.home_store_id, title: r.title, shift: r.shift, level: r.level, ratioOverride: r.ratio_override,
       target: r.target, eligible: r.eligible, needsReview: r.needs_review, note: r.note,
       crossGp, hasPos: mine.length > 0, byStore: mine.map((g) => ({ storeId: g.store_id, gp: g.gp })),
       achievement: pb.achievement, rate: pb.rate, ratio: pb.ratio, teamBonus: pb.bonus, extras: ex, total,

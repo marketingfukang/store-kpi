@@ -227,3 +227,6 @@ alter table stores add column if not exists region_id int references regions(id)
 alter table stores add column if not exists is_franchise boolean not null default false;
 alter table app_users add column if not exists region_id int references regions(id) on delete set null;
 alter table uploads add column if not exists region_id int references regions(id) on delete set null;
+
+-- 人員所屬門市（依人力分配表；獎金、名冊顯示「所屬 ○○」）
+alter table employees add column if not exists home_store_id int references stores(id) on delete set null;
