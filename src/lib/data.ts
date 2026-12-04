@@ -425,10 +425,11 @@ export async function rosterAlerts(month: string): Promise<{ alerts: Alert[]; su
     if (!hasPos) continue;
     if (p.eligible && p.storeId && !p.hasPos && !done.has(`nopos:${p.id}`)) alerts.push({ key: `nopos:${p.id}`, type: "nopos", person: p });
     if (p.eligible && !p.needsReview && p.storeId && p.hasPos && !p.target && !done.has(`notarget:${p.id}`)) alerts.push({ key: `notarget:${p.id}`, type: "notarget", person: p });
-    if (p.storeId && p.byStore.length > 1) {
+    // 毛利最高的門市不是本店（含整個月都在別店、本店沒有毛利）→ 提醒是否調店
+    const top = p.byStore[0];
+    if (p.storeId && top && (p.byStore.length > 1 || top.storeId !== p.storeId)) {
       supportCheck++;
       const home = p.byStore.find((b) => b.storeId === p.storeId)?.gp ?? 0;
-      const top = p.byStore[0];
       if (top.storeId !== p.storeId && top.gp > home && !done.has(`support:${p.id}`)) {
         alerts.push({ key: `support:${p.id}`, type: "support", person: p, home: { name: storeName(p.storeId)!, gp: home }, other: { name: storeName(top.storeId)!, gp: top.gp } });
       }

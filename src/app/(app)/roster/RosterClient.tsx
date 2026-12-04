@@ -60,7 +60,7 @@ export function RosterClient({ month, stores, editStores, readOnly, people, gone
         <fieldset className="ro alerts" disabled={readOnly}>
           {alerts.map((a) => <AlertRow key={a.key} a={a} month={month} stores={stores} run={run} storeName={storeName} />)}
           {hasPos && !alerts.some((a) => a.type === "support") && (
-            <div className="alert ok"><OkIcon size={20} /><div><div className="t">本月沒有「支援店毛利高於本店」的人</div><div className="d">有跨店支援的 {supportCheck} 人，歸屬都等於本店</div></div><div /></div>
+            <div className="alert ok"><OkIcon size={20} /><div><div className="t">本月沒有「毛利額比較高在其他門市」的人</div><div className="d">有跨店支援的 {supportCheck} 人，歸屬都等於本店</div></div><div /></div>
           )}
           {!hasPos && alerts.length === 0 && <div className="alert info"><InfoIcon /><div className="d">本月還沒有 POS 資料，匯入後會檢查同一人兩個員編、支援店毛利、沒有毛利或目標的人。</div><div /></div>}
         </fieldset>
@@ -231,8 +231,8 @@ function AlertRow({ a, month, stores, run, storeName }: {
     d = `跨店毛利 ${fmtInt(p.crossGp)}，沒有目標就無法計算團體獎金。請在下方名冊填目標，或關閉計獎。`;
     btns = <button className="btn sm" onClick={() => dismiss("已確認")}>不需要目標</button>;
   } else if (a.type === "support") {
-    t = `支援店毛利高於本店：${p.name}`;
-    d = `本店 ${a.home.name} ${fmtInt(a.home.gp)}／支援 ${a.other.name} ${fmtInt(a.other.gp)}。歸屬維持本店，如需改到支援店請按右側按鈕。`;
+    t = `毛利額比較高在其他門市，是否有調店？${p.name}`;
+    d = `本店 ${a.home.name} 毛利 ${fmtInt(a.home.gp)}／${a.other.name} 毛利 ${fmtInt(a.other.gp)}。如果已經調店，請按「改歸屬 ${a.other.name}」；只是去支援，請按「維持本店」。`;
     const other = stores.find((s) => s.name === a.other.name);
     btns = (
       <>
