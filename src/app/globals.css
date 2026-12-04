@@ -204,3 +204,19 @@ tfoot td { font-weight: 700; border-top: 1.5px solid #CFC8BB; border-bottom: non
 .readonly-note { background: #FBF1DC; border: 1px solid #EBD9AE; color: var(--ink); border-radius: 10px; padding: 9px 14px; font-size: 13.5px; margin-bottom: 14px; }
 fieldset.ro { border: 0; padding: 0; margin: 0; min-width: 0; }
 fieldset.ro input, fieldset.ro select, fieldset.ro button.switch { opacity: .75; cursor: not-allowed; }
+
+/* 人力配置（拖拉排班） */
+.staff-board { width: 100%; min-width: 760px; border-collapse: separate; border-spacing: 0; }
+.staff-board th { text-align: left; font-size: 13px; color: var(--ink-2); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.staff-board td { border-bottom: 1px solid var(--grid); vertical-align: top; }
+.staff-board .sb-store { padding: 8px; white-space: nowrap; }
+.staff-board .sb-region td { background: var(--soft); font-weight: 700; font-size: 13px; padding: 6px 8px; color: var(--primary); }
+.sb-cell { padding: 6px; min-width: 150px; transition: background .12s; }
+.sb-cell.target { background: #FBFAF6; cursor: pointer; }
+.sb-cell.over { background: var(--primary-wash); outline: 2px dashed var(--primary); outline-offset: -3px; }
+.sb-chip { display: inline-flex; flex-direction: column; margin: 3px; padding: 4px 9px; border-radius: 9px; background: #fff; border: 1px solid var(--line); box-shadow: 0 1px 0 rgba(0,0,0,.03); cursor: grab; line-height: 1.25; user-select: none; }
+.sb-chip b { font-size: 14px; font-weight: 600; }
+.sb-chip small { font-size: 11px; color: var(--ink-2); }
+.sb-chip.pt { background: var(--accent-wash); border-color: #EBD3C7; }
+.sb-chip.picked { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-wash); }
+.sb-chip:active { cursor: grabbing; }
