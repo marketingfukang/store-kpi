@@ -58,10 +58,12 @@ export async function addPerson(month: string, p: { code: string; name: string; 
       select count(*)::int as n from (select code from employees where code = ${code} union select alias_code from employee_aliases where alias_code = ${code}) x`;
     if (exists.n) return { ok: false, error: `員編 ${code} 已經在名冊裡` };
     await sql.begin(async (tx) => {
-      const [e] = await tx<{ id: number }[]>`insert into employees (code, name) values (${code}, ${p.name.trim()}) returning id`;
+      const [e] = await tx<{ id: number }[]>`insert into employees (code, name, home_store_id) values (${code}, ${p.name.trim()}, ${p.storeId}) returning id`;
+      // 這個月，以及之後已經建立的月份（例如已經開了下個月）都加上
       await tx`
         insert into employee_months (employee_id, month, store_id, title, shift, level, target, eligible)
-        values (${e.id}, ${monthStart(month)}, ${p.storeId}, ${p.title || null}, ${p.shift || null}, ${p.level}, ${p.target}, ${p.eligible})`;
+        select ${e.id}, m, ${p.storeId}, ${p.title || null}, ${p.shift || null}, ${p.level}, ${p.target}, ${p.eligible}
+        from (select ${monthStart(month)}::date as m union select distinct month from employee_months where month > ${monthStart(month)}) x`;
     });
     return done();
   } catch (e) { return fail(e); }

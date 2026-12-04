@@ -224,3 +224,9 @@ fieldset.ro input, fieldset.ro select, fieldset.ro button.switch { opacity: .75;
 .sb-chip.pt { background: var(--accent-wash); border-color: #EBD3C7; }
 .sb-chip.picked { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-wash); }
 .sb-chip:active { cursor: grabbing; }
+.sb-add { gap: 6px; padding: 10px 12px; margin-bottom: 10px; background: var(--soft); border: 1px dashed var(--line); border-radius: 12px; }
+.sb-add .input, .sb-add .select { height: 34px; }
+.sb-plus { margin: 3px; width: 28px; height: 28px; border-radius: 8px; border: 1px dashed var(--line); background: transparent; color: var(--ink-3); cursor: pointer; opacity: 0; transition: opacity .12s; vertical-align: top; }
+.sb-cell:hover .sb-plus { opacity: 1; }
+.sb-plus:hover { color: var(--primary); border-color: var(--primary); }
+@media (hover: none) { .sb-plus { opacity: .6; } }

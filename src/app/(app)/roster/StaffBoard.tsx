@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, useTransition } from "react";
 import type { PersonFig } from "@/lib/data";
-import { updatePerson } from "./actions";
+import { addPerson, updatePerson } from "./actions";
 
 type BoardStore = { id: number; code: string; name: string; region: string; editable: boolean };
 type Col = { key: string; label: string; match: (shift: string | null) => boolean };
@@ -15,6 +15,9 @@ const COLS: Col[] = [
   { key: "", label: "未排班", match: () => true },
 ];
 const LV = ["零階", "一階", "二階", "三階"];
+const TITLES = ["店長", "副店長", "主任", "組長", "專員", "行政", "藥師", "兼職人員"];
+const SHIFT_OPTS = ["大夜", "早班", "晚班", "輪班", "早班PT", "晚班PT"];
+type Draft = { code: string; name: string; storeId: string; shift: string; title: string; level: string };
 const colOf = (shift: string | null) => COLS.find((c) => c.match(shift))!.key;
 const isPT = (p: PersonFig) => /PT/i.test(p.code) || /PT/i.test(p.shift ?? "") || /兼職/.test(p.title ?? "");
 
@@ -32,6 +35,26 @@ export function StaffBoard({ month, stores, people, readOnly }: {
   const [over, setOver] = useState<string | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [open, setOpen] = useState(true);
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const editableStores = stores.filter((s) => s.editable);
+  const newDraft = (storeId?: number, col?: string) => setDraft({
+    code: "", name: "", storeId: String(storeId ?? editableStores[0]?.id ?? ""), shift: col ?? "", title: "專員", level: "0",
+  });
+  const submitDraft = () => {
+    if (!draft) return;
+    if (!draft.code.trim() || !draft.name.trim()) { setMsg({ ok: false, text: "員編與姓名都要填" }); return; }
+    const d = draft;
+    setMsg({ ok: true, text: "新增中…" });
+    start(async () => {
+      const r = await addPerson(month, {
+        code: d.code, name: d.name, storeId: Number(d.storeId), title: d.title.trim(), shift: d.shift,
+        level: Number(d.level), target: null, eligible: !/PT/i.test(d.shift) && !/兼職/.test(d.title),
+      });
+      setMsg(r.ok ? { ok: true, text: `已新增 ${d.name}` } : { ok: false, text: r.error ?? "新增失敗" });
+      if (r.ok) setDraft(null);
+      router.refresh();
+    });
+  };
 
   // 伺服器資料更新後，清掉暫時的位置
   useEffect(() => { setPlace({}); }, [people]);
@@ -83,8 +106,29 @@ export function StaffBoard({ month, stores, people, readOnly }: {
         <div className="row">
           {msg && <span className={`saving${pending ? " busy" : ""}`} style={msg.ok ? undefined : { color: "var(--bad-text)" }}><i />{msg.text}</span>}
           <span className="muted small">{canEdit ? "把人拖到別格就會換班別或調店（手機：點人，再點格子）" : "只能檢視"}</span>
+          {canEdit && open && <button className="btn sm primary" onClick={() => (draft ? setDraft(null) : newDraft())}>{draft ? "取消新增" : "＋ 新增人員"}</button>}
         </div>
       </div>
+      {open && draft && (
+        <div className="row sb-add" onKeyDown={(e) => { if (e.key === "Enter") submitDraft(); if (e.key === "Escape") setDraft(null); }}>
+          <input className="input" placeholder="員編（例如 FK1301）" value={draft.code} autoFocus onChange={(e) => setDraft({ ...draft, code: e.target.value })} style={{ width: 150 }} />
+          <input className="input" placeholder="姓名" value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} style={{ width: 110 }} />
+          <select className="select" value={draft.storeId} onChange={(e) => setDraft({ ...draft, storeId: e.target.value })} aria-label="門市">
+            {editableStores.map((s) => <option key={s.id} value={s.id}>{s.code} {s.name}</option>)}
+          </select>
+          <select className="select" value={draft.shift} onChange={(e) => setDraft({ ...draft, shift: e.target.value })} aria-label="班別">
+            <option value="">未排班</option>
+            {SHIFT_OPTS.map((t) => <option key={t} value={t}>{t}</option>)}
+          </select>
+          <input className="input" list="sb-titles" placeholder="職稱" value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} style={{ width: 96 }} />
+          <datalist id="sb-titles">{TITLES.map((t) => <option key={t} value={t} />)}</datalist>
+          <select className="select" value={draft.level} onChange={(e) => setDraft({ ...draft, level: e.target.value })} aria-label="考核">
+            {LV.map((l, i) => <option key={l} value={i}>{l}</option>)}
+          </select>
+          <button className="btn primary" disabled={pending} onClick={submitDraft}>新增</button>
+          <span className="faint small">個人目標之後在下方名冊填</span>
+        </div>
+      )}
       {open && (
         <div className="table-wrap">
           <table className="staff-board">
@@ -129,6 +173,10 @@ export function StaffBoard({ month, stores, people, readOnly }: {
                                   <small>{[p.title, isPT(p) ? "PT" : LV[p.level]].filter(Boolean).join("・")}</small>
                                 </span>
                               ))}
+                              {droppable && picked == null && (
+                                <button type="button" className="sb-plus" title={`新增人員到 ${s.name}・${c.label}`}
+                                  onClick={(e) => { e.stopPropagation(); newDraft(s.id, c.key === "晚班" ? "晚班" : c.key); }}>＋</button>
+                              )}
                             </td>
                           );
                         })}
