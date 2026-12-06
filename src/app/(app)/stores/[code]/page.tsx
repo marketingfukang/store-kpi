@@ -7,6 +7,7 @@ import { addMonths, daysInMonth, isMonth, monthLabel, monthStart, todayTW } from
 import { CARRY_TARGET, isCarryItem } from "@/lib/rules";
 import { DownloadButtons } from "@/components/DownloadButtons";
 import { TargetCard, type TargetCardData } from "./TargetCard";
+import { PerfCard, type PerfCardData } from "./PerfCard";
 import { fmtInt, fmtPct, ratio } from "@/lib/format";
 import { MonthSelect } from "@/components/MonthSelect";
 import { StoreSelect } from "@/components/StoreSelect";
@@ -78,6 +79,18 @@ export default async function StorePage({ params, searchParams }: { params: Prom
   const targetCard = (st: (typeof stores)[number], id: string) => (
     <TargetCard id={id} month={month} d={targetData(st)} tierStep={rules.tier_step} tierBonuses={rules.tier_bonuses} kpiStep={rules.kpi_step} generated={generated} />
   );
+  // ---- 個人業績圖：本店人員（計獎或有個人目標），依達成率排序
+  const perfData = (st: (typeof stores)[number]): PerfCardData => {
+    const cf = curFigs.stores.find((x) => x.id === st.id);
+    const ach = (p: (typeof people)[number]) => p.target && p.hasPos ? p.crossGp / p.target : p.target ? 0 : -1;
+    return {
+      code: st.code, name: st.name, days: daysInMonth(month), done: cf?.days ?? null, asOf: cf?.asOf ?? null,
+      staff: people.filter((p) => p.storeId === st.id && (p.eligible || p.target != null))
+        .sort((a, b) => ach(b) - ach(a) || a.code.localeCompare(b.code))
+        .map((p) => ({ id: p.id, code: p.code, name: p.name, title: p.title, eligible: p.eligible, target: p.target, gp: p.hasPos ? p.crossGp : null })),
+    };
+  };
+  const perfCard = (st: (typeof stores)[number], id: string) => <PerfCard id={id} month={month} d={perfData(st)} generated={generated} />;
   const cur = rows[rows.length - 1].s;
   const staff = people.filter((p) => p.storeId === store.id).sort((a, b) => a.code.localeCompare(b.code));
   const support = people.filter((p) => p.storeId !== store.id && p.byStore.some((b) => b.storeId === store.id));
@@ -245,6 +258,18 @@ export default async function StorePage({ params, searchParams }: { params: Prom
 
       <section className="card stack">
         <div className="row">
+          <h2 style={{ margin: 0 }}>{Number(month.slice(5))} 月個人業績圖（傳給門市）</h2>
+          <span className="muted small">每個人目前毛利、個人目標、達成率，跟依天數應該達到的進度比較。匯入新的 POS 後重新整理這頁就會更新。</span>
+          <span className="spacer" />
+          <DownloadButtons month={month} suffix="個人業績" zipName={`${sc.label}_門市個人業績`}
+            current={{ id: "perf-current", file: `${store.code}-${store.name}` }}
+            all={activeStores.map((s) => ({ id: `perf-all-${s.code}`, file: `${s.code}-${s.name}` }))} />
+        </div>
+        <div style={{ overflowX: "auto" }}>{perfCard(store, "perf-current")}</div>
+      </section>
+
+      <section className="card stack">
+        <div className="row">
           <h2 style={{ margin: 0 }}>{Number(month.slice(5))} 月目標圖（月初傳給門市）</h2>
           <span className="muted small">日均毛利目標與檻數、各項 KPI 目標、個人毛利目標，並依上個月結果加上勉勵。目標改完後重新整理這頁就會更新。</span>
           <span className="spacer" />
@@ -257,6 +282,7 @@ export default async function StorePage({ params, searchParams }: { params: Prom
       {/* 一次下載全部用：畫面外預先排好每家的目標圖 */}
       <div aria-hidden style={{ position: "fixed", left: -20000, top: 0, display: "grid", gap: 20 }}>
         {activeStores.map((s) => <div key={s.code}>{targetCard(s, `target-all-${s.code}`)}</div>)}
+        {activeStores.map((s) => <div key={`p${s.code}`}>{perfCard(s, `perf-all-${s.code}`)}</div>)}
       </div>
     </>
   );
