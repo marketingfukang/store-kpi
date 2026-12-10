@@ -4,7 +4,8 @@ import { Fragment, useEffect, useRef, useState, useTransition } from "react";
 import { WB_COLS, type WbColKey, type WbPerson, type Whiteboard as Board } from "@/lib/whiteboard-types";
 import { flushSync } from "react-dom";
 import { saveBlob, snap } from "@/lib/snap";
-import { saveWhiteboard } from "./actions";
+import { useRouter } from "next/navigation";
+import { loadRegionGroup, removeWhiteboard, saveWhiteboard } from "./actions";
 
 const uid = () => Math.random().toString(36).slice(2, 10);
 const emptyCells = (): Record<WbColKey, WbPerson[]> => ({ night: [], early: [], late: [], other: [] });
@@ -42,7 +43,11 @@ type Editing = { g: number; s: number; c: WbColKey; i: number | null; text: stri
  * 人力白板：標題、門市、人員都是手打的文字，可以拖拉、刪改，按「儲存」才會存。
  * 跟名冊資料沒有連動。
  */
-export function Whiteboard({ initial, readOnly }: { initial: Board; readOnly: boolean }) {
+export function Whiteboard({ initial, regions, readOnly, deletable }: {
+  initial: Board; regions: { id: number; name: string }[]; readOnly: boolean; deletable: boolean;
+}) {
+  const router = useRouter();
+  const snapId = `wb-snap-${initial.key.replace(/[^a-z0-9]/g, "-")}`;
   const [saved, setSaved] = useState<Board>(initial);
   const [b, setB] = useState<Board>(() => clone(initial));
   const [dirty, setDirty] = useState(false);
@@ -96,11 +101,11 @@ export function Whiteboard({ initial, readOnly }: { initial: Board; readOnly: bo
   const save = () => {
     setMsg({ ok: true, text: "儲存中…" });
     start(async () => {
-      const r = await saveWhiteboard(b, saved.savedAt);
-      if (r.ok && r.board) {
+      const r = await saveWhiteboard(b.key, b, saved.savedAt);
+      if (r.ok) {
         setSaved(r.board); setB(clone(r.board)); setDirty(false);
         setMsg({ ok: true, text: "已儲存" });
-      } else setMsg({ ok: false, text: r.error ?? "儲存失敗" });
+      } else setMsg({ ok: false, text: r.error });
     });
   };
 
@@ -115,7 +120,7 @@ export function Whiteboard({ initial, readOnly }: { initial: Board; readOnly: bo
     try {
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       const name = (b.title.trim() || "人力白板").replace(/[\\/:*?"<>|]/g, "-");
-      saveBlob(await snap("wb-snap", 3), `${name}.png`);
+      saveBlob(await snap(snapId, 3), `${name}.png`);
     } catch (e) {
       setMsg({ ok: false, text: (e as Error).message || "產生圖片失敗" });
     } finally {
@@ -127,29 +132,65 @@ export function Whiteboard({ initial, readOnly }: { initial: Board; readOnly: bo
     ? `上次儲存 ${twTime(saved.savedAt)}${saved.savedBy ? `・${saved.savedBy}` : ""}`
     : "";
 
+  const regionOn = (id: number) => b.groups.some((g) => g.regionId === id);
+  const order = (g: { regionId?: number | null }) => { const i = regions.findIndex((r) => r.id === g.regionId); return i < 0 ? 999 : i; };
+  const toggleRegion = (r: { id: number; name: string }, on: boolean) => {
+    if (!on) {
+      if (!confirm(`拿掉「${r.name}」這一塊？裡面的門市和人也會從這塊白板拿掉（按儲存後才生效）`)) return;
+      change((d) => { d.groups = d.groups.filter((g) => g.regionId !== r.id); });
+      return;
+    }
+    setMsg({ ok: true, text: `帶入${r.name}…` });
+    start(async () => {
+      const res = await loadRegionGroup(r.id);
+      if (!res.ok || !res.group) { setMsg({ ok: false, text: res.ok ? "這個區沒有門市" : res.error }); return; }
+      const g = res.group;
+      change((d) => { d.groups = [...d.groups.filter((x) => x.regionId !== r.id), g].sort((x, y) => order(x) - order(y)); });
+    });
+  };
+
+  const del = () => {
+    if (!confirm(`刪除整塊白板「${b.title || "未命名"}」？刪除後不能復原`)) return;
+    start(async () => {
+      const r = await removeWhiteboard(b.key);
+      if (!r.ok) { setMsg({ ok: false, text: r.error }); return; }
+      setDirty(false);
+      router.refresh();
+    });
+  };
+
   return (
-    <div className="wb">
-      <div className="head">
-        <div style={{ flex: 1, minWidth: 280 }}>
+    <section className="card wb">
+      <div className="wb-head">
+        <div style={{ flex: 1, minWidth: 260 }}>
           {readOnly
-            ? <h1>{b.title || "人力白板"}</h1>
+            ? <h2 className="wb-title-text">{b.title || "人力白板"}</h2>
             : <input className="wb-title" value={b.title} placeholder="輸入白板標題" maxLength={60}
                 onChange={(e) => change((d) => { d.title = e.target.value; })} aria-label="白板標題" />}
-          <p className="sub">
-            {readOnly ? "只能檢視。" : "這是白板，只記文字，不會改到名冊。按格子裡的「＋」打名字，名字後面空一格可以加標示和考核階數（例如「黃意文 藥師 二階」）；點名字可以修改或刪除，拖拉可以換格子（手機：點名字，再點要放的格子）。改完記得按「儲存」。"}
-          </p>
         </div>
-        <div className="actions">
+        <div className="row">
           {msg ? <span className={`saving${pending ? " busy" : ""}`} style={msg.ok ? undefined : { color: "var(--bad-text)" }}><i />{msg.text}</span>
             : dirty ? <span className="saving busy"><i />有修改還沒儲存</span>
             : <span className="muted small">{saved.savedAt ? savedInfo : "還沒儲存過（目前是照名冊帶入的人員）"}</span>}
-          {!readOnly && dirty && <button className="btn" onClick={discard} disabled={pending}>放棄修改</button>}
-          <button className="btn" onClick={download} disabled={snapping}>{snapping ? "產生圖片中…" : "⤓ 下載圖片"}</button>
-          {!readOnly && <button className="btn primary" onClick={save} disabled={(!dirty && !!saved.savedAt) || pending}>💾 儲存</button>}
+          {!readOnly && dirty && <button className="btn sm" onClick={discard} disabled={pending}>放棄修改</button>}
+          {!readOnly && deletable && <button className="btn sm danger" onClick={del} disabled={pending}>刪除白板</button>}
+          <button className="btn sm" onClick={download} disabled={snapping}>{snapping ? "產生圖片中…" : "⤓ 下載圖片"}</button>
+          {!readOnly && <button className="btn sm primary" onClick={save} disabled={(!dirty && !!saved.savedAt) || pending}>💾 儲存</button>}
         </div>
       </div>
+      {!readOnly && (
+        <div className="wb-regions">
+          <span className="muted small">顯示的區：</span>
+          {regions.map((r) => (
+            <label key={r.id} className="wb-check">
+              <input type="checkbox" checked={regionOn(r.id)} disabled={pending} onChange={(e) => toggleRegion(r, e.target.checked)} />
+              {r.name}
+            </label>
+          ))}
+        </div>
+      )}
 
-      <section className={`card${snapping ? " wb-snapping" : ""}`} id="wb-snap">
+      <div className={`wb-sheet${snapping ? " wb-snapping" : ""}`} id={snapId}>
         {snapping && <div className="wb-snap-title"><b>{b.title || "人力白板"}</b><span>{savedInfo}</span></div>}
         <div className="table-wrap">
           <table className="wb-table">
@@ -158,9 +199,10 @@ export function Whiteboard({ initial, readOnly }: { initial: Board; readOnly: bo
               {b.groups.map((g, gi) => <Fragment key={g.id}>{groupRows(gi)}</Fragment>)}
             </tbody>
           </table>
+          {b.groups.length === 0 && <div className="muted small" style={{ padding: 14 }}>還沒有任何區，請在上面勾選要顯示的區</div>}
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 
   // 區塊（例如阿棉區）的標題列＋各門市列

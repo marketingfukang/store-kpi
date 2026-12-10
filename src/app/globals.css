@@ -206,7 +206,7 @@ fieldset.ro { border: 0; padding: 0; margin: 0; min-width: 0; }
 fieldset.ro input, fieldset.ro select, fieldset.ro button.switch { opacity: .75; cursor: not-allowed; }
 
 /* 人力白板（獨立頁面，只是白板） */
-.wb .wb-title { width: 100%; max-width: 560px; font-size: 26px; font-weight: 700; border: 1px dashed transparent; border-radius: 8px; padding: 4px 8px; background: transparent; }
+.wb .wb-title { width: 100%; max-width: 560px; font-size: 21px; font-weight: 700; border: 1px dashed transparent; border-radius: 8px; padding: 4px 8px; background: transparent; }
 .wb .wb-title:hover { border-color: var(--line); }
 .wb .wb-title:focus { outline: none; border: 1px solid var(--primary); background: #fff; }
 .wb-table { width: 100%; min-width: 820px; border-collapse: separate; border-spacing: 0; }
@@ -240,7 +240,7 @@ fieldset.ro input, fieldset.ro select, fieldset.ro button.switch { opacity: .75;
 .wb-add.drop { border-style: solid; border-color: var(--primary); color: var(--primary); background: var(--primary-wash); }
 /* 下載圖片時：整張表展開、不捲動 */
 /* 寬度固定、字放大，傳到手機上縮小看也清楚 */
-.wb-snapping { width: 1240px; }
+.wb-snapping { width: 1240px; background: #fff; padding: 16px; }
 .wb-snapping .table-wrap { overflow: visible; }
 .wb-snapping .wb-table { min-width: 0; table-layout: fixed; }
 .wb-snapping .wb-table th { font-size: 17px; color: var(--ink); padding: 8px; }
@@ -255,3 +255,9 @@ fieldset.ro input, fieldset.ro select, fieldset.ro button.switch { opacity: .75;
 .wb-snap-title { display: flex; align-items: baseline; gap: 12px; padding: 2px 2px 14px; }
 .wb-snap-title b { font-size: 30px; }
 .wb-snap-title span { font-size: 12.5px; color: var(--ink-2); }
+.wb + .wb { margin-top: 18px; }
+.wb-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.wb-title-text { font-size: 21px; }
+.wb-regions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-bottom: 12px; }
+.wb-check { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; cursor: pointer; }
+.wb-new { margin-top: 18px; }

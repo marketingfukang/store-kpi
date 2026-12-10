@@ -8,5 +8,5 @@ export const WB_COLS = [
 export type WbColKey = (typeof WB_COLS)[number]["key"];
 export type WbPerson = { id: string; name: string; note: string; level?: string };   // level：考核階數，例如「二階」
 export type WbStore = { id: string; name: string; cells: Record<WbColKey, WbPerson[]> };
-export type WbGroup = { id: string; name: string; stores: WbStore[] };
-export type Whiteboard = { title: string; groups: WbGroup[]; savedAt: string | null; savedBy: string | null };
+export type WbGroup = { id: string; name: string; regionId?: number | null; stores: WbStore[] };   // regionId：照哪個區帶入的
+export type Whiteboard = { key: string; title: string; groups: WbGroup[]; savedAt: string | null; savedBy: string | null; createdAt: string | null };
