@@ -3,7 +3,7 @@ export const WB_COLS = [
   { key: "night", label: "大夜" },
   { key: "early", label: "早班" },
   { key: "late", label: "晚班／輪班" },
-  { key: "other", label: "其他" },
+  { key: "other", label: "未排班／其他" },
 ] as const;
 export type WbColKey = (typeof WB_COLS)[number]["key"];
 export type WbPerson = { id: string; name: string; note: string };

@@ -215,7 +215,8 @@ fieldset.ro input, fieldset.ro select, fieldset.ro button.switch { opacity: .75;
 .wb-table th + th, .wb-table td.wb-cell { border-left: 1px solid var(--line); }
 .wb-table td { border-bottom: 1px solid var(--grid); vertical-align: top; }
 .wb-group td { background: var(--primary-wash); padding: 6px 8px; color: var(--primary); }
-.wb-store { padding: 6px 8px; white-space: nowrap; }
+.wb-store { padding: 6px 8px; white-space: nowrap; width: 150px; min-width: 150px; }
+.wb-store .wb-input { width: 118px; }
 .wb-input { border: 1px solid transparent; border-radius: 6px; padding: 3px 6px; background: transparent; width: 100%; min-width: 0; font-weight: 600; }
 .wb-input:hover { border-color: var(--line); background: #fff; }
 .wb-input:focus { outline: none; border-color: var(--primary); background: #fff; }
