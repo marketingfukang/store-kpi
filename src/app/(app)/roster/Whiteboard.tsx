@@ -27,7 +27,7 @@ export function Whiteboard({ initial, readOnly }: { initial: Board; readOnly: bo
   const [saved, setSaved] = useState<Board>(initial);
   const [b, setB] = useState<Board>(() => clone(initial));
   const [dirty, setDirty] = useState(false);
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);   // 預設收起來
   const [picked, setPicked] = useState<Pos | null>(null);
   const [drag, setDrag] = useState<Pos | null>(null);
   const [over, setOver] = useState<string | null>(null);
