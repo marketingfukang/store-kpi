@@ -194,7 +194,7 @@ export function Whiteboard({ initial, regions, readOnly, deletable }: {
         {snapping && <div className="wb-snap-title"><b>{b.title || "人力白板"}</b><span>{savedInfo}</span></div>}
         <div className="table-wrap">
           <table className="wb-table">
-            <thead><tr><th className="wb-store-th">門市</th>{WB_COLS.map((c) => <th key={c.key}>{c.label}</th>)}</tr></thead>
+            <thead><tr><th className="wb-store-th">門市</th>{WB_COLS.map((c) => <th key={c.key} className={`wb-th-${c.key}`}>{c.label}</th>)}</tr></thead>
             <tbody>
               {b.groups.map((g, gi) => <Fragment key={g.id}>{groupRows(gi)}</Fragment>)}
             </tbody>

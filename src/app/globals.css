@@ -212,7 +212,8 @@ fieldset.ro input, fieldset.ro select, fieldset.ro button.switch { opacity: .75;
 /* 表格寬度跟著畫面，不用左右捲；格子裡的名字自動換行 */
 /* 欄寬依人數自動分配（人多的欄比較寬），盡量不換行 */
 .wb-table { width: 100%; table-layout: auto; border-collapse: separate; border-spacing: 0; }
-.page:has(.wb) { max-width: none; }
+.page:has(.wb) { max-width: 1380px; }
+.wb-table .wb-th-night, .wb-table .wb-th-early { width: 210px; }
 .wb-table .wb-store-th { width: 100px; }
 .wb-box { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 3px; min-height: 26px; }
 .wb-box > * { margin: 0 !important; }
@@ -246,11 +247,12 @@ fieldset.ro input, fieldset.ro select, fieldset.ro button.switch { opacity: .75;
 .wb-add.drop { border-style: solid; border-color: var(--primary); color: var(--primary); background: var(--primary-wash); }
 /* 下載圖片時：整張表展開、不捲動 */
 /* 寬度固定、字放大，傳到手機上縮小看也清楚 */
-.wb-snapping { width: 1640px; background: #fff; padding: 16px; }
+.wb-snapping { width: 1600px; background: #fff; padding: 16px; }
 .wb-snapping .table-wrap { overflow: visible; }
 .wb-snapping .wb-box { gap: 4px; }
 .wb-snapping .wb-table th { font-size: 17px; color: var(--ink); padding: 8px; }
 .wb-snapping .wb-table .wb-store-th { width: 104px; }
+.wb-snapping .wb-table .wb-th-night, .wb-snapping .wb-table .wb-th-early { width: 265px; }
 .wb-snapping .wb-store { white-space: normal; }
 .wb-snapping .wb-store b { font-size: 17px; }
 .wb-snapping .wb-group td { font-size: 17px; }
