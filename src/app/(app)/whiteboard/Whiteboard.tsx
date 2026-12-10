@@ -55,7 +55,7 @@ export function Whiteboard({ initial, readOnly }: { initial: Board; readOnly: bo
     setPicked(null);
   };
 
-  const commitEdit = () => {
+  const commitEdit = (again = false) => {
     if (!edit) return;
     const { name, note } = parse(edit.text);
     const e = edit;
@@ -67,7 +67,7 @@ export function Whiteboard({ initial, readOnly }: { initial: Board; readOnly: bo
         if (name) list[e.i!] = { ...list[e.i!], name, note }; else list.splice(e.i!, 1);
       });
     }
-    setEdit(null);
+    setEdit(again ? { ...e, text: "" } : null);   // 新增時按 Enter：留著輸入框接著打下一個
   };
 
   const removePerson = (p: Pos) => { change((d) => { d.groups[p.g].stores[p.s].cells[p.c].splice(p.i, 1); }); setPicked(null); };
@@ -204,9 +204,9 @@ export function Whiteboard({ initial, readOnly }: { initial: Board; readOnly: bo
     return (
       <input ref={editRef} className="wb-input wb-edit" value={edit.text} placeholder="姓名 標示" maxLength={42}
         onChange={(e) => setEdit({ ...edit, text: e.target.value })}
-        onBlur={commitEdit}
+        onBlur={() => commitEdit()}
         onKeyDown={(e) => {
-          if (e.key === "Enter") { e.preventDefault(); const again = edit.i == null; commitEdit(); if (again) setTimeout(() => setEdit({ ...edit, text: "" }), 0); }
+          if (e.key === "Enter") { e.preventDefault(); commitEdit(edit.i == null); }
           if (e.key === "Escape") setEdit(null);
         }} />
     );
