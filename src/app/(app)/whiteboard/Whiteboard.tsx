@@ -8,13 +8,23 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 const emptyCells = (): Record<WbColKey, WbPerson[]> => ({ night: [], early: [], late: [], other: [] });
 const clone = (b: Board): Board => JSON.parse(JSON.stringify(b));
 
-/** 「黃意文 藥師」「黃意文"藥師"」「黃意文（藥師）」→ 姓名＋標示 */
-function parse(text: string): { name: string; note: string } {
-  const t = text.trim();
-  const m = t.match(/^([^\s"'“”「」(（]+)[\s"'“”「」(（]*(.*?)[\s"'“”「」)）]*$/);
-  return m ? { name: m[1].slice(0, 20), note: m[2].trim().slice(0, 20) } : { name: t.slice(0, 20), note: "" };
+/**
+ * 「黃意文 藥師 二階」「黃意文"藥師"」「黃意文（藥師）」→ 姓名＋標示＋考核階數。
+ * 「二階」「2階」這種字會當成階數，其他的字當成標示。
+ */
+function parse(text: string): { name: string; note: string; level: string } {
+  const tokens = text.replace(/["'“”「」()（）]/g, " ").trim().split(/\s+/).filter(Boolean);
+  const name = (tokens.shift() ?? "").slice(0, 20);
+  let level = "";
+  const rest: string[] = [];
+  for (const t of tokens) {
+    const m = t.match(/^([零一二三0-3])階$/);
+    if (m && !level) level = `${"零一二三"["0123".indexOf(m[1])] ?? m[1]}階`;
+    else rest.push(t);
+  }
+  return { name, note: rest.join(" ").slice(0, 20), level };
 }
-const unparse = (p: WbPerson) => (p.note ? `${p.name} ${p.note}` : p.name);
+const unparse = (p: WbPerson) => [p.name, p.note, p.level].filter(Boolean).join(" ");
 
 type Pos = { g: number; s: number; c: WbColKey; i: number };
 type Editing = { g: number; s: number; c: WbColKey; i: number | null; text: string };
@@ -57,14 +67,14 @@ export function Whiteboard({ initial, readOnly }: { initial: Board; readOnly: bo
 
   const commitEdit = (again = false) => {
     if (!edit) return;
-    const { name, note } = parse(edit.text);
+    const { name, note, level } = parse(edit.text);
     const e = edit;
     if (e.i == null) {
-      if (name) change((d) => { d.groups[e.g].stores[e.s].cells[e.c].push({ id: uid(), name, note }); });
+      if (name) change((d) => { d.groups[e.g].stores[e.s].cells[e.c].push({ id: uid(), name, note, level }); });
     } else {
       change((d) => {
         const list = d.groups[e.g].stores[e.s].cells[e.c];
-        if (name) list[e.i!] = { ...list[e.i!], name, note }; else list.splice(e.i!, 1);
+        if (name) list[e.i!] = { ...list[e.i!], name, note, level }; else list.splice(e.i!, 1);
       });
     }
     setEdit(again ? { ...e, text: "" } : null);   // 新增時按 Enter：留著輸入框接著打下一個
@@ -101,7 +111,7 @@ export function Whiteboard({ initial, readOnly }: { initial: Board; readOnly: bo
             : <input className="wb-title" value={b.title} placeholder="輸入白板標題" maxLength={60}
                 onChange={(e) => change((d) => { d.title = e.target.value; })} aria-label="白板標題" />}
           <p className="sub">
-            {readOnly ? "只能檢視。" : "這是白板，只記文字，不會改到名冊。按格子裡的「＋」打名字，名字後面空一格可以加標示（例如「黃意文 藥師」）；點名字可以修改或刪除，拖拉可以換格子（手機：點名字，再點要放的格子）。改完記得按「儲存」。"}
+            {readOnly ? "只能檢視。" : "這是白板，只記文字，不會改到名冊。按格子裡的「＋」打名字，名字後面空一格可以加標示和考核階數（例如「黃意文 藥師 二階」）；點名字可以修改或刪除，拖拉可以換格子（手機：點名字，再點要放的格子）。改完記得按「儲存」。"}
           </p>
         </div>
         <div className="actions">
@@ -173,7 +183,7 @@ export function Whiteboard({ initial, readOnly }: { initial: Board; readOnly: bo
                         onDragStart={(e) => { setDrag(pos); e.dataTransfer.effectAllowed = "move"; }}
                         onDragEnd={() => { setDrag(null); setOver(null); }}
                         onClick={() => { if (readOnly) return; setEdit(null); setPicked(isPicked ? null : pos); }}>
-                        <b>{p.name}</b>{p.note && <span className="wb-note">{p.note}</span>}
+                        <span className="wb-who"><b>{p.name}</b>{p.note && <small className="wb-note">{p.note}</small>}</span>{p.level && <span className="wb-level">{p.level}</span>}
                         {isPicked && (
                           <>
                             <button className="wb-mini" title="修改" onClick={(e) => { e.stopPropagation(); setPicked(null); setEdit({ g: gi, s: si, c, i, text: unparse(p) }); }}>✎</button>
@@ -202,7 +212,7 @@ export function Whiteboard({ initial, readOnly }: { initial: Board; readOnly: bo
   function editBox() {
     if (!edit) return null;
     return (
-      <input ref={editRef} className="wb-input wb-edit" value={edit.text} placeholder="姓名 標示" maxLength={42}
+      <input ref={editRef} className="wb-input wb-edit" value={edit.text} placeholder="姓名 標示 階數" maxLength={42}
         onChange={(e) => setEdit({ ...edit, text: e.target.value })}
         onBlur={() => commitEdit()}
         onKeyDown={(e) => {

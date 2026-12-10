@@ -6,7 +6,7 @@ export const WB_COLS = [
   { key: "other", label: "未排班／其他" },
 ] as const;
 export type WbColKey = (typeof WB_COLS)[number]["key"];
-export type WbPerson = { id: string; name: string; note: string };
+export type WbPerson = { id: string; name: string; note: string; level?: string };   // level：考核階數，例如「二階」
 export type WbStore = { id: string; name: string; cells: Record<WbColKey, WbPerson[]> };
 export type WbGroup = { id: string; name: string; stores: WbStore[] };
 export type Whiteboard = { title: string; groups: WbGroup[]; savedAt: string | null; savedBy: string | null };

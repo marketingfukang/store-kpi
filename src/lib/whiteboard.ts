@@ -10,6 +10,7 @@ import { WB_COLS, type WbColKey, type WbPerson, type Whiteboard } from "@/lib/wh
 export type { Whiteboard } from "@/lib/whiteboard-types";
 
 const KEY = "whiteboard";
+const LEVELS = ["零階", "一階", "二階", "三階"];
 const uid = () => Math.random().toString(36).slice(2, 10);
 const emptyCells = (): Record<WbColKey, WbPerson[]> => ({ night: [], early: [], late: [], other: [] });
 
@@ -49,7 +50,8 @@ async function fillPeople(b: Whiteboard): Promise<Whiteboard> {
         const pt = /PT/i.test(p.shift ?? "") || /PT/i.test(p.code);
         let note = p.title && p.title !== "專員" ? p.title : "";
         if (pt && !/PT|兼職/.test(note)) note = note ? `${note} PT` : "PT";
-        st.cells[colOf(p.shift)].push({ id: uid(), name: p.name.slice(0, 20), note: note.slice(0, 20) });
+        const level = p.eligible ? LEVELS[p.level] ?? "" : "";
+        st.cells[colOf(p.shift)].push({ id: uid(), name: p.name.slice(0, 20), note: note.slice(0, 20), level });
       });
   }
   return b;
@@ -77,7 +79,7 @@ export function clean(v: unknown, savedAt: string | null, savedBy: string | null
         id: str(s?.id, 20) || uid(),
         name: str(s?.name, 30),
         cells: Object.fromEntries(WB_COLS.map((c) => [c.key, (Array.isArray(s?.cells?.[c.key]) ? s.cells[c.key].slice(0, 40) : [])
-          .map((p: WbPerson) => ({ id: str(p?.id, 20) || uid(), name: str(p?.name, 20), note: str(p?.note, 20) }))
+          .map((p: WbPerson) => ({ id: str(p?.id, 20) || uid(), name: str(p?.name, 20), note: str(p?.note, 20), level: str(p?.level, 4) }))
           .filter((p: WbPerson) => p.name)])) as Record<WbColKey, WbPerson[]>,
       })),
     })),

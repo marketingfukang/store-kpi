@@ -226,10 +226,12 @@ fieldset.ro input, fieldset.ro select, fieldset.ro button.switch { opacity: .75;
 .wb-cell { padding: 6px; min-width: 150px; }
 .wb-cell.can-drop { background: #FBFAF7; cursor: copy; }
 .wb-cell.over { background: var(--primary-wash); }
-.wb-chip { display: inline-flex; align-items: center; gap: 4px; margin: 0 4px 4px 0; padding: 2px 8px; border-radius: 14px; background: #fff; border: 1px solid var(--line); font-size: 13.5px; cursor: pointer; user-select: none; }
+.wb-chip { display: inline-flex; align-items: center; gap: 5px; margin: 0 4px 4px 0; padding: 3px 9px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 13.5px; cursor: pointer; user-select: none; }
 .wb-chip[draggable="true"] { cursor: grab; }
 .wb-chip.picked { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-wash); }
-.wb-note { font-size: 11.5px; padding: 0 6px; border-radius: 8px; background: var(--accent-wash); color: var(--ink); }
+.wb-who { display: inline-flex; flex-direction: column; line-height: 1.25; }
+.wb-note { font-size: 11px; color: var(--ink-2); font-weight: 400; }
+.wb-level { font-size: 11.5px; padding: 0 6px; border-radius: 8px; background: #E1ECF5; color: #3C6383; white-space: nowrap; }
 .wb-mini { border: none; background: var(--soft); border-radius: 6px; cursor: pointer; font-size: 11px; padding: 0 5px; color: var(--ink-2); }
 .wb-mini:hover { background: var(--primary-wash); color: var(--ink); }
 .wb-add { border: 1px dashed var(--line); background: none; border-radius: 14px; color: var(--ink-3); cursor: pointer; font-size: 13px; padding: 1px 10px; margin-bottom: 4px; }
