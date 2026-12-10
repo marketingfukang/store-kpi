@@ -205,9 +205,8 @@ tfoot td { font-weight: 700; border-top: 1.5px solid #CFC8BB; border-bottom: non
 fieldset.ro { border: 0; padding: 0; margin: 0; min-width: 0; }
 fieldset.ro input, fieldset.ro select, fieldset.ro button.switch { opacity: .75; cursor: not-allowed; }
 
-/* 人力白板（名冊最上方，只是白板） */
-.wb .wb-toggle { border: none; background: none; cursor: pointer; font-size: 16px; color: var(--ink-2); padding: 0 4px; }
-.wb .wb-title { flex: 1; min-width: 200px; max-width: 520px; font-size: 18px; font-weight: 700; border: 1px dashed transparent; border-radius: 8px; padding: 4px 8px; background: transparent; }
+/* 人力白板（獨立頁面，只是白板） */
+.wb .wb-title { width: 100%; max-width: 560px; font-size: 26px; font-weight: 700; border: 1px dashed transparent; border-radius: 8px; padding: 4px 8px; background: transparent; }
 .wb .wb-title:hover { border-color: var(--line); }
 .wb .wb-title:focus { outline: none; border: 1px solid var(--primary); background: #fff; }
 .wb-table { width: 100%; min-width: 820px; border-collapse: separate; border-spacing: 0; }

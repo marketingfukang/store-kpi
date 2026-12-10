@@ -1,6 +1,7 @@
 import "server-only";
 import { sql } from "@/lib/db";
 import { BONUS_REGIONS } from "@/lib/rules";
+import { defaultMonth, peopleFigures } from "@/lib/data";
 
 // 人力白板：只是白板，內容是手打的文字，跟名冊、獎金資料完全沒有連動。
 // 存在 settings 表的 'whiteboard' 這一筆（整塊 JSON）。
@@ -12,7 +13,7 @@ const KEY = "whiteboard";
 const uid = () => Math.random().toString(36).slice(2, 10);
 const emptyCells = (): Record<WbColKey, WbPerson[]> => ({ night: [], early: [], late: [], other: [] });
 
-/** 第一次打開：放阿棉區、家妃區的門市（空白，人自己手打） */
+/** 第一次打開：放阿棉區、家妃區的門市 */
 async function initial(): Promise<Whiteboard> {
   const names = BONUS_REGIONS ?? ["阿棉區", "家妃區"];
   const rows = await sql<{ region: string; code: string; name: string }[]>`
@@ -28,9 +29,37 @@ async function initial(): Promise<Whiteboard> {
   };
 }
 
+const colOf = (shift: string | null): WbColKey =>
+  !shift ? "other" : shift.includes("大夜") ? "night" : shift.startsWith("早") ? "early" : shift.startsWith("晚") || shift.startsWith("輪") ? "late" : "other";
+
+/**
+ * 白板上還沒有任何人時，照目前名冊把人「抄」進去（只是起始內容，之後跟名冊無關）。
+ * 依門市名稱前面的店號對應；班別決定放哪一格；標示預設放職稱（專員不標）。
+ */
+async function fillPeople(b: Whiteboard): Promise<Whiteboard> {
+  const people = await peopleFigures(await defaultMonth());
+  const stores = await sql<{ id: number; code: string }[]>`select id, code from stores`;
+  const idOf = new Map(stores.map((s) => [s.code, s.id]));
+  for (const g of b.groups) for (const st of g.stores) {
+    const id = idOf.get(st.name.trim().slice(0, 4));
+    if (id == null) continue;
+    people.filter((p) => p.inRoster && p.storeId === id)
+      .sort((x, y) => y.level - x.level || x.code.localeCompare(y.code))
+      .forEach((p) => {
+        const pt = /PT/i.test(p.shift ?? "") || /PT/i.test(p.code);
+        let note = p.title && p.title !== "專員" ? p.title : "";
+        if (pt && !/PT|兼職/.test(note)) note = note ? `${note} PT` : "PT";
+        st.cells[colOf(p.shift)].push({ id: uid(), name: p.name.slice(0, 20), note: note.slice(0, 20) });
+      });
+  }
+  return b;
+}
+
 export async function getWhiteboard(): Promise<Whiteboard> {
   const [row] = await sql<{ value: Whiteboard }[]>`select value from settings where key = ${KEY}`;
-  return row ? clean(row.value, row.value.savedAt, row.value.savedBy) : initial();
+  const b = row ? clean(row.value, row.value.savedAt, row.value.savedBy) : await initial();
+  const empty = b.groups.every((g) => g.stores.every((s) => WB_COLS.every((c) => s.cells[c.key].length === 0)));
+  return empty ? fillPeople(b) : b;
 }
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v : "").trim().slice(0, max);

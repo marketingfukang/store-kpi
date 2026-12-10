@@ -27,7 +27,6 @@ export function Whiteboard({ initial, readOnly }: { initial: Board; readOnly: bo
   const [saved, setSaved] = useState<Board>(initial);
   const [b, setB] = useState<Board>(() => clone(initial));
   const [dirty, setDirty] = useState(false);
-  const [open, setOpen] = useState(false);   // 預設收起來
   const [picked, setPicked] = useState<Pos | null>(null);
   const [drag, setDrag] = useState<Pos | null>(null);
   const [over, setOver] = useState<string | null>(null);
@@ -91,43 +90,40 @@ export function Whiteboard({ initial, readOnly }: { initial: Board; readOnly: bo
 
   const savedInfo = saved.savedAt
     ? `上次儲存 ${new Date(saved.savedAt).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })}${saved.savedBy ? `・${saved.savedBy}` : ""}`
-    : "還沒儲存過";
+    : "";
 
   return (
-    <section className="card wb">
-      <div className="card-head" style={{ alignItems: "center" }}>
-        <div className="row" style={{ gap: 8, flex: 1, minWidth: 260 }}>
-          <button className="wb-toggle" onClick={() => setOpen((o) => !o)} aria-label={open ? "收起白板" : "打開白板"}>{open ? "▾" : "▸"}</button>
+    <div className="wb">
+      <div className="head">
+        <div style={{ flex: 1, minWidth: 280 }}>
           {readOnly
-            ? <h2>{b.title || "人力白板"}</h2>
+            ? <h1>{b.title || "人力白板"}</h1>
             : <input className="wb-title" value={b.title} placeholder="輸入白板標題" maxLength={60}
                 onChange={(e) => change((d) => { d.title = e.target.value; })} aria-label="白板標題" />}
+          <p className="sub">
+            {readOnly ? "只能檢視。" : "這是白板，只記文字，不會改到名冊。按格子裡的「＋」打名字，名字後面空一格可以加標示（例如「黃意文 藥師」）；點名字可以修改或刪除，拖拉可以換格子（手機：點名字，再點要放的格子）。改完記得按「儲存」。"}
+          </p>
         </div>
-        <div className="row">
+        <div className="actions">
           {msg ? <span className={`saving${pending ? " busy" : ""}`} style={msg.ok ? undefined : { color: "var(--bad-text)" }}><i />{msg.text}</span>
             : dirty ? <span className="saving busy"><i />有修改還沒儲存</span>
-            : <span className="muted small">{savedInfo}</span>}
-          {!readOnly && dirty && <button className="btn sm" onClick={discard} disabled={pending}>放棄修改</button>}
-          {!readOnly && <button className="btn sm primary" onClick={save} disabled={!dirty || pending}>💾 儲存</button>}
+            : <span className="muted small">{saved.savedAt ? savedInfo : "還沒儲存過（目前是照名冊帶入的人員）"}</span>}
+          {!readOnly && dirty && <button className="btn" onClick={discard} disabled={pending}>放棄修改</button>}
+          {!readOnly && <button className="btn primary" onClick={save} disabled={(!dirty && !!saved.savedAt) || pending}>💾 儲存</button>}
         </div>
       </div>
 
-      {open && (
-        <>
-          <div className="muted small" style={{ margin: "-4px 0 10px" }}>
-            {readOnly ? "只能檢視。" : "這是白板，只記文字，不會改到名冊。按格子裡的「＋」打名字，名字後面空一格可以加標示（例如「黃意文 藥師」）；點名字可以修改或刪除，拖拉可以換格子（手機：點名字，再點要放的格子）。改完記得按「儲存」。"}
-          </div>
-          <div className="table-wrap">
-            <table className="wb-table">
-              <thead><tr><th style={{ width: 150 }}>門市</th>{WB_COLS.map((c) => <th key={c.key}>{c.label}</th>)}</tr></thead>
-              <tbody>
-                {b.groups.map((g, gi) => <Fragment key={g.id}>{groupRows(gi)}</Fragment>)}
-              </tbody>
-            </table>
-          </div>
-        </>
-      )}
-    </section>
+      <section className="card">
+        <div className="table-wrap">
+          <table className="wb-table">
+            <thead><tr><th style={{ width: 150 }}>門市</th>{WB_COLS.map((c) => <th key={c.key}>{c.label}</th>)}</tr></thead>
+            <tbody>
+              {b.groups.map((g, gi) => <Fragment key={g.id}>{groupRows(gi)}</Fragment>)}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
   );
 
   // 區塊（例如阿棉區）的標題列＋各門市列
