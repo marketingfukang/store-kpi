@@ -194,7 +194,7 @@ export function Whiteboard({ initial, regions, readOnly, deletable }: {
         {snapping && <div className="wb-snap-title"><b>{b.title || "人力白板"}</b><span>{savedInfo}</span></div>}
         <div className="table-wrap">
           <table className="wb-table">
-            <thead><tr><th style={{ width: 150 }}>門市</th>{WB_COLS.map((c) => <th key={c.key}>{c.label}</th>)}</tr></thead>
+            <thead><tr><th className="wb-store-th">門市</th>{WB_COLS.map((c) => <th key={c.key}>{c.label}</th>)}</tr></thead>
             <tbody>
               {b.groups.map((g, gi) => <Fragment key={g.id}>{groupRows(gi)}</Fragment>)}
             </tbody>
@@ -238,10 +238,11 @@ export function Whiteboard({ initial, regions, readOnly, deletable }: {
               const target = !ro && (picked || drag);
               return (
                 <td key={c} className={`wb-cell${over === cellKey ? " over" : ""}${picked && target ? " can-drop" : ""}`}
-                  onClick={(e) => { if (picked && e.target === e.currentTarget) move(picked, gi, si, c); }}
+                  onClick={(e) => { if (picked && (e.target === e.currentTarget || (e.target as HTMLElement).classList.contains("wb-box"))) move(picked, gi, si, c); }}
                   onDragOver={(e) => { if (drag) { e.preventDefault(); setOver(cellKey); } }}
                   onDragLeave={() => setOver((o) => (o === cellKey ? null : o))}
                   onDrop={(e) => { e.preventDefault(); setOver(null); if (drag) move(drag, gi, si, c); setDrag(null); }}>
+                  <div className="wb-box">
                   {list.map((p, i) => {
                     const pos: Pos = { g: gi, s: si, c, i };
                     const isEdit = edit && edit.g === gi && edit.s === si && edit.c === c && edit.i === i;
@@ -268,6 +269,7 @@ export function Whiteboard({ initial, regions, readOnly, deletable }: {
                       ? (picked.g === gi && picked.s === si && picked.c === c ? null : <button className="wb-add drop" onClick={() => move(picked, gi, si, c)}>放這裡</button>)
                       : <button className="wb-add" title="新增人員" onClick={() => setEdit({ g: gi, s: si, c, i: null, text: "" })}>＋</button>
                   )}
+                  </div>
                 </td>
               );
             })}

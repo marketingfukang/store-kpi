@@ -209,24 +209,28 @@ fieldset.ro input, fieldset.ro select, fieldset.ro button.switch { opacity: .75;
 .wb .wb-title { width: 100%; max-width: 560px; font-size: 21px; font-weight: 700; border: 1px dashed transparent; border-radius: 8px; padding: 4px 8px; background: transparent; }
 .wb .wb-title:hover { border-color: var(--line); }
 .wb .wb-title:focus { outline: none; border: 1px solid var(--primary); background: #fff; }
-.wb-table { width: 100%; min-width: 820px; border-collapse: separate; border-spacing: 0; }
+/* 表格寬度跟著畫面，不用左右捲；格子裡的名字自動換行 */
+.wb-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+.wb-table .wb-store-th { width: 132px; }
+.wb-box { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px; min-height: 26px; }
+.wb-box > * { margin: 0 !important; }
 .wb-table th { background: var(--soft); font-size: 13px; color: var(--ink-2); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: center; }
 .wb-table th:first-child { text-align: left; }
 .wb-table th + th, .wb-table td.wb-cell { border-left: 1px solid var(--line); }
 .wb-table td { border-bottom: 1px solid var(--grid); vertical-align: top; }
 .wb-group td { background: var(--primary-wash); padding: 6px 8px; color: var(--primary); }
-.wb-store { padding: 6px 8px; white-space: nowrap; width: 150px; min-width: 150px; }
-.wb-store .wb-input { width: 118px; }
+.wb-store { padding: 6px 8px; white-space: nowrap; }
+.wb-store .wb-input { width: 100px; }
 .wb-input { border: 1px solid transparent; border-radius: 6px; padding: 3px 6px; background: transparent; width: 100%; min-width: 0; font-weight: 600; }
 .wb-input:hover { border-color: var(--line); background: #fff; }
 .wb-input:focus { outline: none; border-color: var(--primary); background: #fff; }
 .wb-group-name { width: 140px; color: var(--primary); font-weight: 700; }
 .wb-x { border: none; background: none; color: var(--ink-3); cursor: pointer; font-size: 12px; padding: 2px 4px; border-radius: 6px; }
 .wb-x:hover { color: var(--bad-text); background: var(--bad-wash); }
-.wb-cell { padding: 6px; min-width: 150px; }
+.wb-cell { padding: 6px; overflow: hidden; }
 .wb-cell.can-drop { background: #FBFAF7; cursor: copy; }
 .wb-cell.over { background: var(--primary-wash); }
-.wb-chip { display: inline-flex; align-items: center; gap: 5px; margin: 0 4px 4px 0; padding: 3px 9px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 13.5px; cursor: pointer; user-select: none; }
+.wb-chip { max-width: 100%; display: inline-flex; align-items: center; gap: 5px; margin: 0 4px 4px 0; padding: 3px 9px; border-radius: 12px; background: #fff; border: 1px solid var(--line); font-size: 13.5px; cursor: pointer; user-select: none; }
 .wb-chip[draggable="true"] { cursor: grab; }
 .wb-chip.picked { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-wash); }
 .wb-who { display: inline-flex; flex-direction: column; line-height: 1.25; }
@@ -242,14 +246,14 @@ fieldset.ro input, fieldset.ro select, fieldset.ro button.switch { opacity: .75;
 /* 寬度固定、字放大，傳到手機上縮小看也清楚 */
 .wb-snapping { width: 1240px; background: #fff; padding: 16px; }
 .wb-snapping .table-wrap { overflow: visible; }
-.wb-snapping .wb-table { min-width: 0; table-layout: fixed; }
+.wb-snapping .wb-box { gap: 5px; }
 .wb-snapping .wb-table th { font-size: 17px; color: var(--ink); padding: 8px; }
-.wb-snapping .wb-table th:first-child { width: 120px !important; }
-.wb-snapping .wb-store { width: 120px; min-width: 0; white-space: normal; }
+.wb-snapping .wb-table .wb-store-th { width: 120px; }
+.wb-snapping .wb-store { white-space: normal; }
 .wb-snapping .wb-store b { font-size: 17px; }
 .wb-snapping .wb-group td { font-size: 17px; }
-.wb-snapping .wb-cell { min-width: 0; padding: 7px; }
-.wb-snapping .wb-chip { font-size: 18px; padding: 4px 11px; gap: 6px; margin: 0 5px 5px 0; }
+.wb-snapping .wb-cell { padding: 7px; }
+.wb-snapping .wb-chip { font-size: 18px; padding: 4px 11px; gap: 6px; }
 .wb-snapping .wb-note { font-size: 13.5px; }
 .wb-snapping .wb-level { font-size: 14px; padding: 1px 7px; }
 .wb-snap-title { display: flex; align-items: baseline; gap: 12px; padding: 2px 2px 14px; }
@@ -261,3 +265,4 @@ fieldset.ro input, fieldset.ro select, fieldset.ro button.switch { opacity: .75;
 .wb-regions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-bottom: 12px; }
 .wb-check { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; cursor: pointer; }
 .wb-new { margin-top: 18px; }
+.wb-box .wb-edit { max-width: 100%; }
