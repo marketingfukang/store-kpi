@@ -26,6 +26,13 @@ function parse(text: string): { name: string; note: string; level: string } {
 }
 const unparse = (p: WbPerson) => [p.name, p.note, p.level].filter(Boolean).join(" ");
 
+/** 台灣時間「12/10 14:03」：伺服器和瀏覽器算出來一樣，避免畫面對不上 */
+function twTime(iso: string) {
+  const d = new Date(new Date(iso).getTime() + 8 * 3600_000);
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getUTCMonth() + 1}/${d.getUTCDate()} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
+}
+
 type Pos = { g: number; s: number; c: WbColKey; i: number };
 type Editing = { g: number; s: number; c: WbColKey; i: number | null; text: string };
 
@@ -99,7 +106,7 @@ export function Whiteboard({ initial, readOnly }: { initial: Board; readOnly: bo
   };
 
   const savedInfo = saved.savedAt
-    ? `上次儲存 ${new Date(saved.savedAt).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false })}${saved.savedBy ? `・${saved.savedBy}` : ""}`
+    ? `上次儲存 ${twTime(saved.savedAt)}${saved.savedBy ? `・${saved.savedBy}` : ""}`
     : "";
 
   return (
