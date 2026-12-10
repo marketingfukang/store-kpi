@@ -211,7 +211,7 @@ fieldset.ro input, fieldset.ro select, fieldset.ro button.switch { opacity: .75;
 .wb .wb-title:focus { outline: none; border: 1px solid var(--primary); background: #fff; }
 /* 表格寬度跟著畫面，不用左右捲；格子裡的名字自動換行 */
 .wb-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
-.wb-table .wb-store-th { width: 132px; }
+.wb-table .wb-store-th { width: 100px; }
 .wb-box { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px; min-height: 26px; }
 .wb-box > * { margin: 0 !important; }
 .wb-table th { background: var(--soft); font-size: 13px; color: var(--ink-2); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: center; }
@@ -219,13 +219,13 @@ fieldset.ro input, fieldset.ro select, fieldset.ro button.switch { opacity: .75;
 .wb-table th + th, .wb-table td.wb-cell { border-left: 1px solid var(--line); }
 .wb-table td { border-bottom: 1px solid var(--grid); vertical-align: top; }
 .wb-group td { background: var(--primary-wash); padding: 6px 8px; color: var(--primary); }
-.wb-store { padding: 6px 8px; white-space: nowrap; }
-.wb-store .wb-input { width: 100px; }
+.wb-store { padding: 6px 4px 6px 6px; white-space: nowrap; }
+.wb-store .wb-input { width: 76px; padding: 3px 2px; font-size: 14px; }
 .wb-input { border: 1px solid transparent; border-radius: 6px; padding: 3px 6px; background: transparent; width: 100%; min-width: 0; font-weight: 600; }
 .wb-input:hover { border-color: var(--line); background: #fff; }
 .wb-input:focus { outline: none; border-color: var(--primary); background: #fff; }
 .wb-group-name { width: 140px; color: var(--primary); font-weight: 700; }
-.wb-x { border: none; background: none; color: var(--ink-3); cursor: pointer; font-size: 12px; padding: 2px 4px; border-radius: 6px; }
+.wb-x { border: none; background: none; color: var(--ink-3); cursor: pointer; font-size: 11px; padding: 2px 2px; border-radius: 6px; }
 .wb-x:hover { color: var(--bad-text); background: var(--bad-wash); }
 .wb-cell { padding: 6px; overflow: hidden; }
 .wb-cell.can-drop { background: #FBFAF7; cursor: copy; }
@@ -248,7 +248,7 @@ fieldset.ro input, fieldset.ro select, fieldset.ro button.switch { opacity: .75;
 .wb-snapping .table-wrap { overflow: visible; }
 .wb-snapping .wb-box { gap: 5px; }
 .wb-snapping .wb-table th { font-size: 17px; color: var(--ink); padding: 8px; }
-.wb-snapping .wb-table .wb-store-th { width: 120px; }
+.wb-snapping .wb-table .wb-store-th { width: 104px; }
 .wb-snapping .wb-store { white-space: normal; }
 .wb-snapping .wb-store b { font-size: 17px; }
 .wb-snapping .wb-group td { font-size: 17px; }

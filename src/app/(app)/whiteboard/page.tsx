@@ -15,7 +15,7 @@ export default async function WhiteboardPage() {
       <div className="head">
         <div>
           <h1>人力白板</h1>
-          <p className="sub">這是白板，只記文字，不會改到名冊。勾選要顯示的區，會照目前名冊帶入門市與人員。按格子裡的「＋」打名字，名字後面空一格可以加標示和考核階數（例如「黃意文 藥師 二階」）；點名字可以修改或刪除，拖拉可以換格子（手機：點名字，再點要放的格子）。每塊白板各自按「儲存」。</p>
+          <p className="sub">這是白板，只記文字，不會改到名冊。勾選要顯示的區，會照目前名冊帶入門市與人員。按每列最後一格（未排班／其他）的「＋」打名字，再拖到正確的班別；名字後面空一格可以加標示和考核階數（例如「黃意文 藥師 二階」）；點名字可以修改或刪除，拖拉可以換格子（手機：點名字，再點要放的格子）。每塊白板各自按「儲存」。</p>
         </div>
       </div>
       {boards.map((b) => <Whiteboard key={b.key} initial={b} regions={regions} readOnly={false} deletable={b.key !== "whiteboard"} />)}

@@ -267,7 +267,9 @@ export function Whiteboard({ initial, regions, readOnly, deletable }: {
                   {!ro && !(edit && edit.g === gi && edit.s === si && edit.c === c) && (
                     picked
                       ? (picked.g === gi && picked.s === si && picked.c === c ? null : <button className="wb-add drop" onClick={() => move(picked, gi, si, c)}>放這裡</button>)
-                      : <button className="wb-add" title="新增人員" onClick={() => setEdit({ g: gi, s: si, c, i: null, text: "" })}>＋</button>
+                      : c === WB_COLS[WB_COLS.length - 1].key   // ＋ 只放在每列最後一格，打好再拖到正確的班別
+                        ? <button className="wb-add" title="新增人員" onClick={() => setEdit({ g: gi, s: si, c, i: null, text: "" })}>＋</button>
+                        : null
                   )}
                   </div>
                 </td>
