@@ -2,6 +2,8 @@
 
 import { Fragment, useEffect, useRef, useState, useTransition } from "react";
 import { WB_COLS, type WbColKey, type WbPerson, type Whiteboard as Board } from "@/lib/whiteboard-types";
+import { flushSync } from "react-dom";
+import { saveBlob, snap } from "@/lib/snap";
 import { saveWhiteboard } from "./actions";
 
 const uid = () => Math.random().toString(36).slice(2, 10);
@@ -51,6 +53,8 @@ export function Whiteboard({ initial, readOnly }: { initial: Board; readOnly: bo
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [pending, start] = useTransition();
   const editRef = useRef<HTMLInputElement>(null);
+  const [snapping, setSnapping] = useState(false);   // 產生圖片中：隱藏按鈕、輸入框改成文字
+  const ro = readOnly || snapping;
 
   // 有沒存的修改時，離開頁面前提醒
   useEffect(() => {
@@ -105,6 +109,20 @@ export function Whiteboard({ initial, readOnly }: { initial: Board; readOnly: bo
     setB(clone(saved)); setDirty(false); setEdit(null); setPicked(null); setMsg(null);
   };
 
+  // 下載成圖片（畫面上目前的樣子，包含還沒儲存的修改）
+  const download = async () => {
+    flushSync(() => { setPicked(null); setEdit(null); setSnapping(true); });
+    try {
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const name = (b.title.trim() || "人力白板").replace(/[\\/:*?"<>|]/g, "-");
+      saveBlob(await snap("wb-snap"), `${name}.png`);
+    } catch (e) {
+      setMsg({ ok: false, text: (e as Error).message || "產生圖片失敗" });
+    } finally {
+      setSnapping(false);
+    }
+  };
+
   const savedInfo = saved.savedAt
     ? `上次儲存 ${twTime(saved.savedAt)}${saved.savedBy ? `・${saved.savedBy}` : ""}`
     : "";
@@ -126,11 +144,13 @@ export function Whiteboard({ initial, readOnly }: { initial: Board; readOnly: bo
             : dirty ? <span className="saving busy"><i />有修改還沒儲存</span>
             : <span className="muted small">{saved.savedAt ? savedInfo : "還沒儲存過（目前是照名冊帶入的人員）"}</span>}
           {!readOnly && dirty && <button className="btn" onClick={discard} disabled={pending}>放棄修改</button>}
+          <button className="btn" onClick={download} disabled={snapping}>{snapping ? "產生圖片中…" : "⤓ 下載圖片"}</button>
           {!readOnly && <button className="btn primary" onClick={save} disabled={(!dirty && !!saved.savedAt) || pending}>💾 儲存</button>}
         </div>
       </div>
 
-      <section className="card">
+      <section className={`card${snapping ? " wb-snapping" : ""}`} id="wb-snap">
+        {snapping && <div className="wb-snap-title"><b>{b.title || "人力白板"}</b><span>{savedInfo}</span></div>}
         <div className="table-wrap">
           <table className="wb-table">
             <thead><tr><th style={{ width: 150 }}>門市</th>{WB_COLS.map((c) => <th key={c.key}>{c.label}</th>)}</tr></thead>
@@ -151,17 +171,17 @@ export function Whiteboard({ initial, readOnly }: { initial: Board; readOnly: bo
         <tr className="wb-group">
           <td colSpan={WB_COLS.length + 1}>
             <div className="row" style={{ gap: 8 }}>
-              {readOnly ? <b>{g.name}</b> : <input className="wb-input wb-group-name" value={g.name} placeholder="區塊名稱" maxLength={30}
+              {ro ? <b>{g.name}</b> : <input className="wb-input wb-group-name" value={g.name} placeholder="區塊名稱" maxLength={30}
                 onChange={(e) => change((d) => { d.groups[gi].name = e.target.value; })} aria-label="區塊名稱" />}
               <span className="muted small">{g.stores.length} 間</span>
-              {!readOnly && <button className="btn sm" onClick={() => change((d) => { d.groups[gi].stores.push({ id: uid(), name: "", cells: emptyCells() }); })}>＋ 新增門市</button>}
+              {!ro && <button className="btn sm" onClick={() => change((d) => { d.groups[gi].stores.push({ id: uid(), name: "", cells: emptyCells() }); })}>＋ 新增門市</button>}
             </div>
           </td>
         </tr>
         {g.stores.map((st, si) => (
           <tr key={st.id}>
             <td className="wb-store">
-              {readOnly ? <b>{st.name}</b> : (
+              {ro ? <b>{st.name}</b> : (
                 <div className="row" style={{ gap: 4, flexWrap: "nowrap" }}>
                   <input className="wb-input" value={st.name} placeholder="門市名稱" maxLength={30} autoFocus={!st.name}
                     onChange={(e) => change((d) => { d.groups[gi].stores[si].name = e.target.value; })} aria-label="門市名稱" />
@@ -173,7 +193,7 @@ export function Whiteboard({ initial, readOnly }: { initial: Board; readOnly: bo
             {WB_COLS.map(({ key: c }) => {
               const cellKey = `${gi}|${si}|${c}`;
               const list = st.cells[c];
-              const target = !readOnly && (picked || drag);
+              const target = !ro && (picked || drag);
               return (
                 <td key={c} className={`wb-cell${over === cellKey ? " over" : ""}${picked && target ? " can-drop" : ""}`}
                   onClick={(e) => { if (picked && e.target === e.currentTarget) move(picked, gi, si, c); }}
@@ -186,10 +206,10 @@ export function Whiteboard({ initial, readOnly }: { initial: Board; readOnly: bo
                     const isPicked = picked && picked.g === gi && picked.s === si && picked.c === c && picked.i === i;
                     if (isEdit) return <Fragment key={p.id}>{editBox()}</Fragment>;
                     return (
-                      <span key={p.id} className={`wb-chip${isPicked ? " picked" : ""}`} draggable={!readOnly}
+                      <span key={p.id} className={`wb-chip${isPicked ? " picked" : ""}`} draggable={!ro}
                         onDragStart={(e) => { setDrag(pos); e.dataTransfer.effectAllowed = "move"; }}
                         onDragEnd={() => { setDrag(null); setOver(null); }}
-                        onClick={() => { if (readOnly) return; setEdit(null); setPicked(isPicked ? null : pos); }}>
+                        onClick={() => { if (ro) return; setEdit(null); setPicked(isPicked ? null : pos); }}>
                         <span className="wb-who"><b>{p.name}</b>{p.note && <small className="wb-note">{p.note}</small>}</span>{p.level && <span className="wb-level">{p.level}</span>}
                         {isPicked && (
                           <>
@@ -201,7 +221,7 @@ export function Whiteboard({ initial, readOnly }: { initial: Board; readOnly: bo
                     );
                   })}
                   {edit && edit.g === gi && edit.s === si && edit.c === c && edit.i == null && editBox()}
-                  {!readOnly && !(edit && edit.g === gi && edit.s === si && edit.c === c) && (
+                  {!ro && !(edit && edit.g === gi && edit.s === si && edit.c === c) && (
                     picked
                       ? (picked.g === gi && picked.s === si && picked.c === c ? null : <button className="wb-add drop" onClick={() => move(picked, gi, si, c)}>放這裡</button>)
                       : <button className="wb-add" title="新增人員" onClick={() => setEdit({ g: gi, s: si, c, i: null, text: "" })}>＋</button>

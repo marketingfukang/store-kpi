@@ -238,3 +238,9 @@ fieldset.ro input, fieldset.ro select, fieldset.ro button.switch { opacity: .75;
 .wb-add:hover { border-color: var(--primary); color: var(--primary); }
 .wb-edit { width: 150px; display: inline-block; margin: 0 4px 4px 0; border-color: var(--primary); background: #fff; font-weight: 400; }
 .wb-add.drop { border-style: solid; border-color: var(--primary); color: var(--primary); background: var(--primary-wash); }
+/* 下載圖片時：整張表展開、不捲動 */
+.wb-snapping { width: max-content; }
+.wb-snapping .table-wrap { overflow: visible; }
+.wb-snap-title { display: flex; align-items: baseline; gap: 12px; padding: 2px 2px 12px; }
+.wb-snap-title b { font-size: 22px; }
+.wb-snap-title span { font-size: 12.5px; color: var(--ink-2); }
