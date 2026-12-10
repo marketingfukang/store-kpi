@@ -238,3 +238,4 @@ fieldset.ro input, fieldset.ro select, fieldset.ro button.switch { opacity: .75;
 .wb-add:hover { border-color: var(--primary); color: var(--primary); }
 .wb-edit { width: 150px; display: inline-block; margin: 0 4px 4px 0; border-color: var(--primary); background: #fff; font-weight: 400; }
 .wb-add.drop { border-style: solid; border-color: var(--primary); color: var(--primary); background: var(--primary-wash); }
+.wb-note.boss { align-self: flex-start; background: #F8E1DE; color: #A24A3F; padding: 0 6px; border-radius: 6px; margin-top: 1px; }

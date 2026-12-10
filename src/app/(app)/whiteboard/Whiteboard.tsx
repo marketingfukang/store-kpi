@@ -183,7 +183,7 @@ export function Whiteboard({ initial, readOnly }: { initial: Board; readOnly: bo
                         onDragStart={(e) => { setDrag(pos); e.dataTransfer.effectAllowed = "move"; }}
                         onDragEnd={() => { setDrag(null); setOver(null); }}
                         onClick={() => { if (readOnly) return; setEdit(null); setPicked(isPicked ? null : pos); }}>
-                        <span className="wb-who"><b>{p.name}</b>{p.note && <small className="wb-note">{p.note}</small>}</span>{p.level && <span className="wb-level">{p.level}</span>}
+                        <span className="wb-who"><b>{p.name}</b>{p.note && <small className={`wb-note${/(^|\s)店長/.test(p.note) ? " boss" : ""}`}>{p.note}</small>}</span>{p.level && <span className="wb-level">{p.level}</span>}
                         {isPicked && (
                           <>
                             <button className="wb-mini" title="修改" onClick={(e) => { e.stopPropagation(); setPicked(null); setEdit({ g: gi, s: si, c, i, text: unparse(p) }); }}>✎</button>
