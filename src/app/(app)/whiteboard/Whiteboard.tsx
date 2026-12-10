@@ -115,7 +115,7 @@ export function Whiteboard({ initial, readOnly }: { initial: Board; readOnly: bo
     try {
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       const name = (b.title.trim() || "人力白板").replace(/[\\/:*?"<>|]/g, "-");
-      saveBlob(await snap("wb-snap"), `${name}.png`);
+      saveBlob(await snap("wb-snap", 3), `${name}.png`);
     } catch (e) {
       setMsg({ ok: false, text: (e as Error).message || "產生圖片失敗" });
     } finally {
