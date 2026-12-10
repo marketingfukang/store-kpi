@@ -5,6 +5,7 @@ import { actionScope, assertEmployees, assertStores } from "@/lib/scope";
 import { sql } from "@/lib/db";
 import { isMonth, monthStart } from "@/lib/dates";
 import { rosterAlerts } from "@/lib/data";
+import { putWhiteboard, type Whiteboard } from "@/lib/whiteboard";
 
 type R = { ok: boolean; error?: string };
 const done = (): R => { revalidatePath("/", "layout"); return { ok: true }; };
@@ -143,5 +144,18 @@ export async function dismissAlert(month: string, key: string): Promise<R> {
       await sql`insert into alert_dismissals (month, alert_key, created_by) values (${monthStart(month)}, ${key}, ${user.id}) on conflict do nothing`;
     }
     return done();
+  } catch (e) { return fail(e); }
+}
+
+/** 儲存人力白板（只是白板，不會改名冊資料） */
+export async function saveWhiteboard(board: unknown, baseSavedAt: string | null): Promise<R & { board?: Whiteboard }> {
+  try {
+    const sc = await actionScope();
+    if (!sc.canBonus) return { ok: false, error: "沒有權限修改白板" };
+    if (JSON.stringify(board ?? null).length > 300_000) return { ok: false, error: "白板內容太多" };
+    const r = await putWhiteboard(board, baseSavedAt, sc.user.display_name ?? "某人");
+    if (!r.ok) return r;
+    revalidatePath("/roster");
+    return { ok: true, board: r.board };
   } catch (e) { return fail(e); }
 }

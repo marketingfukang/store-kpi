@@ -3,14 +3,17 @@ import { availableMonths, defaultMonth, ensureMonth, listStores, peopleFigures, 
 import { isMonth, monthLabel } from "@/lib/dates";
 import { MonthSelect } from "@/components/MonthSelect";
 import { RosterClient } from "./RosterClient";
+import { Whiteboard } from "./Whiteboard";
+import { getWhiteboard } from "@/lib/whiteboard";
 
 export default async function RosterPage({ searchParams }: { searchParams: Promise<{ month?: string }> }) {
   const sc = await getScope();
   const sp = await searchParams;
   const month = isMonth(sp.month) ? sp.month : await defaultMonth();
   await ensureMonth(month);
-  const [months, stores, people, { alerts, supportCheck }, figs] = await Promise.all([
+  const [months, stores, people, { alerts, supportCheck }, figs, board] = await Promise.all([
     availableMonths(), listStores(), peopleFigures(month), rosterAlerts(month), storeFigures(month),
+    sc.canBonus ? getWhiteboard() : null,
   ]);
   const viewFigs = figs.stores.filter((s) => sc.viewStoreIds.has(s.id));
   const posAsOf = viewFigs.map((s) => s.asOf).filter((v): v is string => !!v).sort().pop() ?? null;
@@ -30,6 +33,8 @@ export default async function RosterPage({ searchParams }: { searchParams: Promi
         </div>
         <div className="actions"><MonthSelect month={month} months={months} /></div>
       </div>
+      {/* 人力白板：阿棉區、家妃區督導與管理者看得到；只是白板，不會改名冊 */}
+      {board && <Whiteboard initial={board} readOnly={!sc.canBonus} />}
       <RosterClient
         month={month}
         stores={stores.filter((s) => s.is_active && sc.viewStoreIds.has(s.id)).map((s) => ({ id: s.id, code: s.code, name: s.name }))}
