@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { actionScope } from "@/lib/scope";
-import { putSpring, type Spring } from "@/lib/spring";
+import { getSpring, putSpring, type Spring } from "@/lib/spring";
 
 type R<T = object> = ({ ok: true } & T) | { ok: false; error: string };
 
@@ -18,5 +18,16 @@ export async function saveSpring(board: unknown, baseSavedAt: string | null): Pr
   } catch (e) {
     console.error(e);
     return { ok: false, error: (e as Error).message || "儲存失敗" };
+  }
+}
+
+/** 按「修改」時先拿最新版本，避免改到舊的 */
+export async function loadSpring(): Promise<R<{ board: Spring }>> {
+  try {
+    await actionScope();
+    return { ok: true, board: await getSpring() };
+  } catch (e) {
+    console.error(e);
+    return { ok: false, error: (e as Error).message || "讀取失敗" };
   }
 }

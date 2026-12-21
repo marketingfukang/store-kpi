@@ -318,3 +318,10 @@ fieldset.ro input, fieldset.ro select, fieldset.ro button.switch { opacity: .75;
 .sp-snapping .sp-td { padding: 2px 4px; height: 1px; }
 .sp-snap-title { padding: 2px 2px 14px; }
 .sp-snap-title b { font-size: 30px; }
+.sp-bar { position: sticky; top: var(--sp-bar-top, 64px); z-index: 12; background: var(--surface); margin: -18px -20px 0; padding: 14px 20px 4px; border-radius: 16px 16px 0 0; }
+.sp .table-wrap { overflow: visible; }
+.sp-table thead th { position: sticky; top: var(--sp-head-top, 180px); z-index: 11; box-shadow: 0 1px 0 var(--line); }
+.sp-title-text { border-color: transparent !important; }
+.sp:not(.sp-editing) .sp-cell { cursor: default; }
+.sp:not(.sp-editing) .sp-cell:hover { box-shadow: none; }
+.sp-snapping .sp-table thead th { position: static; box-shadow: none; }

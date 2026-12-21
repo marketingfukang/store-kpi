@@ -1,10 +1,10 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState, useTransition } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, useTransition } from "react";
 import { flushSync } from "react-dom";
 import { saveBlob, snap } from "@/lib/snap";
 import { CITY_ORDER, CLOSED, NORMAL, cellColor, grouped, lines, type SpStore, type Spring } from "@/lib/spring-types";
-import { saveSpring } from "./actions";
+import { loadSpring, saveSpring } from "./actions";
 
 const TYPE = "__type";   // 「打字」模式
 const clone = (b: Spring): Spring => JSON.parse(JSON.stringify(b));
@@ -42,7 +42,26 @@ export function SpringBoard({ initial, preset }: { initial: Spring; preset: Spri
   const [snapping, setSnapping] = useState(false);
   const painting = useRef(false);
   const editRef = useRef<HTMLInputElement>(null);
-  const ro = snapping;
+  const [editing, setEditing] = useState(false);   // 平常只能看，按「修改」才能改
+  const ro = snapping || !editing;
+  const sectionRef = useRef<HTMLElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+
+  // 凍結：上方工具列固定在頂端選單下面，表頭再固定在工具列下面
+  useLayoutEffect(() => {
+    const sec = sectionRef.current, bar = barRef.current;
+    if (!sec || !bar) return;
+    const set = () => {
+      const top = (document.querySelector(".topbar") as HTMLElement | null)?.offsetHeight ?? 0;
+      sec.style.setProperty("--sp-bar-top", `${top}px`);
+      sec.style.setProperty("--sp-head-top", `${top + bar.offsetHeight}px`);
+    };
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(bar);
+    window.addEventListener("resize", set);
+    return () => { ro.disconnect(); window.removeEventListener("resize", set); };
+  }, []);
 
   useEffect(() => {
     if (!dirty) return;
@@ -104,14 +123,27 @@ export function SpringBoard({ initial, preset }: { initial: Spring; preset: Spri
     setMsg({ ok: true, text: "儲存中…" });
     start(async () => {
       const r = await saveSpring(b, saved.savedAt);
-      if (r.ok) { setSaved(r.board); setB(clone(r.board)); setDirty(false); setMsg({ ok: true, text: "已儲存" }); }
+      if (r.ok) { setSaved(r.board); setB(clone(r.board)); setDirty(false); setEditing(false); setEdit(null); setAdding(null); setMsg({ ok: true, text: "已儲存" }); }
       else setMsg({ ok: false, text: r.error });
     });
   };
 
-  const discard = () => {
-    if (!confirm("放棄還沒儲存的修改，回到上次儲存的樣子？")) return;
-    setB(clone(saved)); setDirty(false); setEdit(null); setMsg(null);
+  // 按「修改」：先拿最新版本（可能別人剛改過），再開始改
+  const startEdit = () => {
+    setMsg({ ok: true, text: "讀取最新版本…" });
+    start(async () => {
+      const r = await loadSpring();
+      if (!r.ok) { setMsg({ ok: false, text: r.error }); return; }
+      const changed = r.board.savedAt !== saved.savedAt;
+      setSaved(r.board); setB(clone(r.board)); setDirty(false); setEditing(true);
+      setMsg(changed ? { ok: true, text: `已更新成最新版本（${r.board.savedBy ?? "別人"} ${r.board.savedAt ? twTime(r.board.savedAt) : ""} 改過）` } : null);
+    });
+  };
+
+  // 取消：放棄這次的修改，回到只能看
+  const cancel = () => {
+    if (dirty && !confirm("放棄這次還沒儲存的修改？")) return;
+    setB(clone(saved)); setDirty(false); setEdit(null); setAdding(null); setEditing(false); setMsg(null);
   };
 
   const reset = () => {
@@ -141,19 +173,28 @@ export function SpringBoard({ initial, preset }: { initial: Spring; preset: Spri
   const cellBody = (v: string) => (v ? lines(v).map((l, i) => <div key={i}>{l}</div>) : <span className="sp-todo">{ro ? "" : "待填"}</span>);
 
   return (
-    <section className="card sp">
+    <section ref={sectionRef} className={`card sp${editing ? " sp-editing" : ""}`}>
+      <div ref={barRef} className="sp-bar">
       <div className="wb-head">
         <div style={{ flex: 1, minWidth: 260 }}>
-          <input className="wb-title" value={b.title} onChange={(e) => change((d) => { d.title = e.target.value; })} placeholder="輸入標題" aria-label="標題" />
+          {editing
+            ? <input className="wb-title" value={b.title} onChange={(e) => change((d) => { d.title = e.target.value; })} placeholder="輸入標題" aria-label="標題" />
+            : <div className="wb-title sp-title-text">{b.title || "春節營業時間"}</div>}
           <div className="sp-status">
-            {msg ? <span style={{ color: msg.ok ? "var(--ink-2)" : "var(--bad-text)" }}>{msg.text}</span> : dirty ? <span className="saving">有修改還沒儲存</span> : <span>{savedInfo}</span>}
+            {msg ? <span style={{ color: msg.ok ? "var(--ink-2)" : "var(--bad-text)" }}>{msg.text}</span> : dirty ? <span className="saving">有修改還沒儲存</span> : editing ? <span>修改中：改完按「儲存」，不改了按「取消」</span> : <span>{savedInfo}</span>}
           </div>
         </div>
         <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-          <button className="btn sm" onClick={reset} disabled={pending}>重新帶入</button>
-          {dirty && <button className="btn sm" onClick={discard} disabled={pending}>放棄修改</button>}
+          {editing && <button className="btn sm" onClick={reset} disabled={pending}>重新帶入</button>}
           <button className="btn sm" onClick={download} disabled={snapping}>{snapping ? "產生圖片中…" : "⤓ 下載圖片"}</button>
-          <button className="btn sm primary" onClick={save} disabled={(!dirty && !!saved.savedAt) || pending}>💾 儲存</button>
+          {editing ? (
+            <>
+              <button className="btn sm" onClick={cancel} disabled={pending}>取消</button>
+              <button className="btn sm primary" onClick={save} disabled={pending}>💾 儲存</button>
+            </>
+          ) : (
+            <button className="btn sm primary" onClick={startEdit} disabled={pending}>✎ 修改</button>
+          )}
         </div>
       </div>
 
@@ -163,7 +204,7 @@ export function SpringBoard({ initial, preset }: { initial: Spring; preset: Spri
         <span>跟去年不同 <b>{diff}</b> 格</span>
       </div>
 
-      <div className="sp-tools">
+      {editing && <div className="sp-tools">
         <span className="sp-hint">先選時段：</span>
         {b.presets.map((p) => {
           const c = cellColor(p, b.presets);
@@ -181,6 +222,7 @@ export function SpringBoard({ initial, preset }: { initial: Spring; preset: Spri
           <input className="input" value={newPreset} onChange={(e) => setNewPreset(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") addPreset(); }} placeholder="新增時段，例如 10:30-17:30" />
           <button className="btn sm" onClick={addPreset}>加入</button>
         </span>
+      </div>}
       </div>
 
       <div className="table-wrap">
@@ -243,7 +285,7 @@ export function SpringBoard({ initial, preset }: { initial: Spring; preset: Spri
         </div>
       </div>
 
-      {adding ? (
+      {!editing ? null : adding ? (
         <div className="sp-add">
           <select className="select" value={adding.city} onChange={(e) => setAdding({ ...adding, city: e.target.value })}>
             {cities.map((c) => <option key={c} value={c}>{c}</option>)}
