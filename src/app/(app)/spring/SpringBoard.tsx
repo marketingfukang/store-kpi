@@ -46,6 +46,7 @@ export function SpringBoard({ initial, preset }: { initial: Spring; preset: Spri
   const ro = snapping || !editing;
   const sectionRef = useRef<HTMLElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
+  const measure = useRef<(() => void) | null>(null);
 
   // 凍結：上方工具列固定在頂端選單下面，表頭再固定在工具列下面
   useLayoutEffect(() => {
@@ -57,11 +58,14 @@ export function SpringBoard({ initial, preset }: { initial: Spring; preset: Spri
       sec.style.setProperty("--sp-head-top", `${top + bar.offsetHeight}px`);
     };
     set();
+    measure.current = set;
     const ro = new ResizeObserver(set);
     ro.observe(bar);
     window.addEventListener("resize", set);
     return () => { ro.disconnect(); window.removeEventListener("resize", set); };
   }, []);
+  // 工具列高度會變（進入修改、訊息、按鈕增減），每次都重量一次
+  useLayoutEffect(() => { measure.current?.(); }, [editing, msg, dirty, b.presets.length]);
 
   useEffect(() => {
     if (!dirty) return;
