@@ -16,6 +16,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     ...(sc.canBonus ? [{ href: "/bonus", label: "獎金" }] : []),
     { href: "/import", label: "資料匯入" },
     ...(sc.canBonus ? [{ href: "/whiteboard", label: "人力白板" }] : []),
+    { href: "/spring", label: "春節營業" },
     { href: "/settings", label: "設定" },
   ];
   return (
