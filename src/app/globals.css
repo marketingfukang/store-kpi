@@ -313,6 +313,7 @@ fieldset.ro input, fieldset.ro select, fieldset.ro button.switch { opacity: .75;
 .sp-snapping .sp-dist { font-size: 16px; }
 .sp-snapping .sp-store { font-size: 17px; padding: 5px 4px; }
 .sp-snapping .sp-code { font-size: 12.5px; }
+.sp-snapping .sp-cell:hover { box-shadow: none; }
 .sp-snapping .sp-cell { font-size: 17px; height: 100%; min-height: 34px; border: none; }
 .sp-snapping .sp-td { padding: 2px 4px; height: 1px; }
 .sp-snap-title { padding: 2px 2px 14px; }
