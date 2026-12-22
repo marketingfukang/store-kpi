@@ -58,3 +58,23 @@ export function cellColor(v: string, presets: string[]): { bg: string; fg: strin
   const [bg, fg] = PALETTE[i % PALETTE.length];
   return { bg, fg };
 }
+
+/**
+ * 時段按鈕的順序：先比開始時間，再比結束時間；不是時間的文字排後面，「正常營業」「不營業」放最後。
+ * 只影響顯示順序，存的順序不動（格子顏色是照存的順序決定的，動了顏色會全部換掉）。
+ */
+export function sortPresets(presets: string[]): string[] {
+  const key = (v: string): number[] => {
+    if (v === CLOSED) return [3];
+    if (v === NORMAL) return [2];
+    const t = [...v.matchAll(/(\d{1,2})[:：](\d{2})/g)].map((m) => Number(m[1]) * 60 + Number(m[2]));
+    return t.length ? [0, ...t] : [1];
+  };
+  return presets.map((v) => ({ v, k: key(v) })).sort((a, b) => {
+    for (let i = 0; i < Math.max(a.k.length, b.k.length); i++) {
+      const d = (a.k[i] ?? -1) - (b.k[i] ?? -1);
+      if (d) return d;
+    }
+    return a.v.localeCompare(b.v);
+  }).map((x) => x.v);
+}

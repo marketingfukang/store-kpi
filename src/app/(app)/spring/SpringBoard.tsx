@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useTransition } from "react";
 import { flushSync } from "react-dom";
 import { saveBlob, snap } from "@/lib/snap";
-import { CITY_ORDER, CLOSED, NORMAL, cellColor, grouped, lines, type SpStore, type Spring } from "@/lib/spring-types";
+import { CITY_ORDER, CLOSED, NORMAL, cellColor, grouped, lines, sortPresets, type SpStore, type Spring } from "@/lib/spring-types";
 import { loadSpring, saveSpring } from "./actions";
 
 const TYPE = "__type";   // 「打字」模式
@@ -210,7 +210,7 @@ export function SpringBoard({ initial, preset }: { initial: Spring; preset: Spri
 
       {editing && <div className="sp-tools">
         <span className="sp-hint">先選時段：</span>
-        {b.presets.map((p) => {
+        {sortPresets(b.presets).map((p) => {
           const c = cellColor(p, b.presets);
           const on = brush === p;
           return (
