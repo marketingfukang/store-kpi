@@ -103,7 +103,11 @@ export function SpringBoard({ initial, preset }: { initial: Spring; preset: Spri
     setBrush(v); setNewPreset("");
   };
 
+  // 表格裡有幾格正在用這個時段；有在用就不能從按鈕刪掉
+  const usedCount = (v: string) => b.stores.reduce((a, s) => a + s.hours.filter((h) => lines(h).join("、") === lines(v).join("、")).length, 0);
+
   const removePreset = (v: string) => {
+    if (usedCount(v) > 0) { setMsg({ ok: false, text: "這個時段還有格子在使用，不能刪除" }); return; }
     change((d) => { d.presets = d.presets.filter((p) => p !== v); });
     setBrush(TYPE);
   };
@@ -213,10 +217,13 @@ export function SpringBoard({ initial, preset }: { initial: Spring; preset: Spri
         {sortPresets(b.presets).map((p) => {
           const c = cellColor(p, b.presets);
           const on = brush === p;
+          const used = on ? usedCount(p) : 0;
           return (
             <span key={p} className={`sp-chip${on ? " on" : ""}`} style={{ background: c.bg === "transparent" ? "#fff" : c.bg, color: c.fg }}>
               <button onClick={() => setBrush(p)}>{lines(p).join("、")}</button>
-              {on && p !== NORMAL && p !== CLOSED && <button className="sp-chip-x" title="從按鈕拿掉這個時段" onClick={() => removePreset(p)}>×</button>}
+              {on && p !== NORMAL && p !== CLOSED && (used > 0
+                ? <span className="sp-chip-used" title="下面還有格子在使用，不能刪除">{used} 格使用中</span>
+                : <button className="sp-chip-x" title="從按鈕拿掉這個時段" onClick={() => removePreset(p)}>×</button>)}
             </span>
           );
         })}
